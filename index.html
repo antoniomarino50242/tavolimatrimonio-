@@ -231,34 +231,49 @@ const CFG=Object.freeze({url:"https://etldmvxzjkfwjsrxqlag.supabase.co",key:"sb_
 try{localStorage.removeItem("inv-cfg")}catch(e){}
 const DB_OK=/^https:\/\/.+/.test(CFG.url)&&!CFG.url.includes("INSERISCI")&&!CFG.key.includes("INSERISCI")&&CFG.key.length>20;
 const TBL="matrimonio_stato",ROW="principale";let cloudTimer=null;
-const dbst=t=>{$("#dbst").textContent=t;$("#dbchip").textContent=(DB_OK?"☁ ":"⚠ ")+t};
+const dbst=(t,bad)=>{$("#dbst").textContent=t;$("#dbchip").textContent=(DB_OK&&!bad?"☁ ":"⚠ ")+t};
 const hdr=()=>{const h={apikey:CFG.key,"Content-Type":"application/json"};if(CFG.key.startsWith("eyJ"))h.Authorization="Bearer "+CFG.key;return h};
 let pT=null;
 const persist=()=>{pT=null;try{localStorage.setItem("inv-tavoli",JSON.stringify(S))}catch(e){}};
-const save=()=>{rev++;clearTimeout(pT);pT=setTimeout(persist,200);clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudSave,900)};
-const flush=()=>{if(pT){clearTimeout(pT);persist()}if(cloudTimer){clearTimeout(cloudTimer);cloudTimer=null;cloudSave()}};
-addEventListener("pagehide",flush);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
-async function cloudSave(){
+let lastTs=null,pend=false,retryT=null;
+const save=()=>{rev++;pend=true;clearTimeout(pT);pT=setTimeout(persist,200);clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudSave(),900)};
+const flush=()=>{if(pT){clearTimeout(pT);persist()}if(cloudTimer){clearTimeout(cloudTimer);cloudTimer=null;cloudSave(true)}};
+addEventListener("pagehide",flush);
+const errTxt=async r=>{let m="";try{const j=await r.json();m=j.message||j.hint||""}catch(e){}return r.status+(m?" – "+m:"")};
+async function cloudSave(ka){
   if(!DB_OK)return;
+  clearTimeout(retryT);const r0=rev,ts=new Date().toISOString(),body=JSON.stringify({id:ROW,data:S,updated_at:ts});
   try{dbst("Salvataggio…");
-    const r=await fetch(`${CFG.url}/rest/v1/${TBL}?on_conflict=id`,{method:"POST",headers:{...hdr(),Prefer:"resolution=merge-duplicates,return=minimal"},keepalive:true,body:JSON.stringify({id:ROW,data:S,updated_at:new Date().toISOString()})});
-    if(!r.ok)throw new Error(r.status);
+    const r=await fetch(`${CFG.url}/rest/v1/${TBL}?on_conflict=id`,{method:"POST",headers:{...hdr(),Prefer:"resolution=merge-duplicates,return=minimal"},keepalive:!!ka&&body.length<60000,body});
+    if(!r.ok)throw new Error(await errTxt(r));
+    lastTs=ts;if(rev===r0)pend=false;
     dbst("Salvato nel database ✓");
-  }catch(e){dbst("Salvataggio non riuscito: i dati restano nel browser. Controlla la connessione.")}
+  }catch(e){dbst("Salvataggio non riuscito ("+(e.message||"rete")+"). Riprovo tra poco: non chiudere la pagina.",true);retryT=setTimeout(()=>cloudSave(),8000)}
 }
 async function cloudLoad(){
   if(!DB_OK){dbst("Database non configurato nel file: i dati restano solo in questo browser.");return}
   try{dbst("Carico dal database…");
-    const r=await fetch(`${CFG.url}/rest/v1/${TBL}?id=eq.${ROW}&select=data`,{headers:hdr()});
-    if(!r.ok)throw new Error(r.status);
+    const r=await fetch(`${CFG.url}/rest/v1/${TBL}?id=eq.${ROW}&select=data,updated_at`,{headers:hdr()});
+    if(!r.ok)throw new Error(await errTxt(r));
     const j=await r.json();
     const remote=j.length&&j[0].data&&j[0].data.guests?j[0].data:null;
     if(remote&&(remote.guests.length||remote.tables.length||!(S.guests.length||S.tables.length))){
-      S=remote;rev++;ensureCats();editing=null;try{localStorage.setItem("inv-tavoli",JSON.stringify(S))}catch(e){}
+      S=remote;lastTs=j[0].updated_at;rev++;pend=false;ensureCats();editing=null;try{localStorage.setItem("inv-tavoli",JSON.stringify(S))}catch(e){}
       render();dbst("Dati caricati dal database ✓");
     }else await cloudSave();
-  }catch(e){dbst("Database non raggiungibile: controlla la connessione.")}
+  }catch(e){dbst("Database non raggiungibile ("+(e.message||"rete")+").",true)}
 }
+/* tornando sulla pagina, se nessuno ha modifiche in sospeso, ricarica quanto salvato da altri dispositivi */
+async function cloudRefresh(){
+  if(!DB_OK||pend||cloudTimer||sh||pT)return;
+  try{const r=await fetch(`${CFG.url}/rest/v1/${TBL}?id=eq.${ROW}&select=data,updated_at`,{headers:hdr()});
+    if(!r.ok)return;const j=await r.json();
+    if(j.length&&j[0].data&&j[0].data.guests&&j[0].updated_at!==lastTs&&!pend&&!cloudTimer&&!sh&&!pT){
+      S=j[0].data;lastTs=j[0].updated_at;rev++;ensureCats();editing=null;try{localStorage.setItem("inv-tavoli",JSON.stringify(S))}catch(e){}
+      render();dbst("Aggiornato con le ultime modifiche ✓")}
+  }catch(e){}
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush();else cloudRefresh()});
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const NEG=/\b(no|senza|evita|evitare|non mangia|niente)\s+(carne|pesce|maiale)\b/gi;
@@ -637,7 +652,8 @@ document.addEventListener("click",e=>{
   else if(a==="unlist"){flt="un";$("#search").value="";showTab("vG");render()}
   else if(a==="flt"){flt=b.dataset.v;render()}
   else if(a==="gdel2"){const g=S.guests.find(x=>x.id===id);if(g&&confirmTap("g"+id,b,"Sicuro?")){S.guests=S.guests.filter(x=>x.id!==id);save();render()}}
-  else if(a==="gmenu"){sh.menu=b.dataset.m;document.querySelectorAll('[data-act="gmenu"]').forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)})}
+  else if(a==="gmenu"){sh.menu=b.dataset.m;document.querySelectorAll('[data-act="gmenu"]').forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});
+    const g=S.guests.find(x=>x.id===sh.id);if(g){g.menu=sh.menu;save();render()}}
   else if(a==="gnew")openSheet({k:"guest",id:null});
   else if(a==="gopen")openSheet({k:"guest",id});
   else if(a==="topen")openSheet({k:"table",id});

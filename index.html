@@ -210,24 +210,6 @@ button.ib.tog.on{background:hsl(var(--h) 40% var(--il));color:hsl(var(--h) 45% v
     <button class="wide" data-act="mmsg" style="margin-top:8px">Messaggio con menù e intolleranze</button>
     <h3>Database</h3>
     <div class="stats" id="dbst"></div>
-    <div class="row"><button id="dbBtn">Collega o scollega Supabase</button></div>
-    <section id="dbp" hidden>
-      <p class="hint">1. In Supabase apri <b>SQL Editor</b>, incolla ed esegui questo codice (una volta sola).</p>
-      <pre id="sql">create table if not exists matrimonio_stato (
-  id text primary key,
-  data jsonb not null,
-  updated_at timestamptz default now()
-);
-alter table matrimonio_stato enable row level security;
-create policy "anon_all" on matrimonio_stato
-  for all to anon using (true) with check (true);</pre>
-      <div class="row"><button id="copySql">Copia il codice SQL</button></div>
-      <p class="hint">2. In <b>Project Settings → API</b> copia il Project URL e la chiave <b>anon public</b>, poi incollali qui.</p>
-      <div class="row"><input id="dbUrl" placeholder="https://xxxx.supabase.co" aria-label="Project URL" autocapitalize="off" autocorrect="off"></div>
-      <div class="row"><input id="dbKey" placeholder="Chiave anon public" aria-label="Chiave anon" autocapitalize="off" autocorrect="off"></div>
-      <div class="row"><button class="pri" id="dbSave">Salva e collega</button><button id="dbOff">Scollega</button></div>
-      <p class="hint">Ogni modifica viene salvata nel database. Chi conosce URL e chiave può leggere e modificare questi dati: usali solo per questo progetto.</p>
-    </section>
     <h3>Zona pericolosa</h3>
     <button class="dg wide" id="reset">Svuota tutto</button>
   </div>
@@ -242,25 +224,30 @@ const $=s=>document.querySelector(s);
 let S={guests:[],tables:[]},editing=null,confirmReset=false,rev=0,D={rev:-1};
 const COL=new Intl.Collator("it",{numeric:true});
 try{const x=JSON.parse(localStorage.getItem("inv-tavoli")||"null");if(x&&x.guests)S=x}catch(e){}
-let CFG={};try{CFG=JSON.parse(localStorage.getItem("inv-cfg")||"{}")||{}}catch(e){}
+/* ====== DATABASE FISSO ======
+   Incolla qui sotto Project URL e chiave "anon public" di Supabase.
+   Non esiste più nessun pulsante per cambiarli o scollegarli. */
+const CFG=Object.freeze({url:"https://etldmvxzjkfwjsrxqlag.supabase.co",key:"sb_publishable_rh6W-ouOQue8cX15znMhSA_FACBm_yI"});
+try{localStorage.removeItem("inv-cfg")}catch(e){}
+const DB_OK=/^https:\/\/.+/.test(CFG.url)&&!CFG.url.includes("INSERISCI")&&!CFG.key.includes("INSERISCI")&&CFG.key.length>20;
 const TBL="matrimonio_stato",ROW="principale";let cloudTimer=null;
-const dbst=t=>{$("#dbst").textContent=t;$("#dbchip").textContent=(CFG.url&&CFG.key?"☁ ":"⚠ ")+t};
-const hdr=()=>({apikey:CFG.key,Authorization:"Bearer "+CFG.key,"Content-Type":"application/json"});
+const dbst=t=>{$("#dbst").textContent=t;$("#dbchip").textContent=(DB_OK?"☁ ":"⚠ ")+t};
+const hdr=()=>{const h={apikey:CFG.key,"Content-Type":"application/json"};if(CFG.key.startsWith("eyJ"))h.Authorization="Bearer "+CFG.key;return h};
 let pT=null;
 const persist=()=>{pT=null;try{localStorage.setItem("inv-tavoli",JSON.stringify(S))}catch(e){}};
 const save=()=>{rev++;clearTimeout(pT);pT=setTimeout(persist,200);clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudSave,900)};
 const flush=()=>{if(pT){clearTimeout(pT);persist()}if(cloudTimer){clearTimeout(cloudTimer);cloudTimer=null;cloudSave()}};
 addEventListener("pagehide",flush);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
 async function cloudSave(){
-  if(!CFG.url||!CFG.key)return;
+  if(!DB_OK)return;
   try{dbst("Salvataggio…");
     const r=await fetch(`${CFG.url}/rest/v1/${TBL}?on_conflict=id`,{method:"POST",headers:{...hdr(),Prefer:"resolution=merge-duplicates,return=minimal"},keepalive:true,body:JSON.stringify({id:ROW,data:S,updated_at:new Date().toISOString()})});
     if(!r.ok)throw new Error(r.status);
     dbst("Salvato nel database ✓");
-  }catch(e){dbst("Salvataggio non riuscito: i dati restano nel browser. Controlla URL, chiave e tabella.")}
+  }catch(e){dbst("Salvataggio non riuscito: i dati restano nel browser. Controlla la connessione.")}
 }
 async function cloudLoad(){
-  if(!CFG.url||!CFG.key){dbst("Database non collegato: i dati restano solo in questo browser (Menu → Database)");return}
+  if(!DB_OK){dbst("Database non configurato nel file: i dati restano solo in questo browser.");return}
   try{dbst("Carico dal database…");
     const r=await fetch(`${CFG.url}/rest/v1/${TBL}?id=eq.${ROW}&select=data`,{headers:hdr()});
     if(!r.ok)throw new Error(r.status);
@@ -270,7 +257,7 @@ async function cloudLoad(){
       S=remote;rev++;ensureCats();editing=null;try{localStorage.setItem("inv-tavoli",JSON.stringify(S))}catch(e){}
       render();dbst("Dati caricati dal database ✓");
     }else await cloudSave();
-  }catch(e){dbst("Database non raggiungibile: controlla URL, chiave e tabella.")}
+  }catch(e){dbst("Database non raggiungibile: controlla la connessione.")}
 }
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -825,12 +812,6 @@ $("#csvList").onclick=()=>{
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
   a.download="lista-invitati-completa.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 };
-$("#dbBtn").onclick=()=>{$("#dbp").hidden=!$("#dbp").hidden};
-$("#dbUrl").value=CFG.url||"";$("#dbKey").value=CFG.key||"";
-$("#copySql").onclick=async()=>{try{await navigator.clipboard.writeText($("#sql").textContent);$("#copySql").textContent="Copiato ✓"}catch(e){const r=document.createRange();r.selectNodeContents($("#sql"));getSelection().removeAllRanges();getSelection().addRange(r)}};
-$("#dbSave").onclick=()=>{CFG={url:$("#dbUrl").value.trim().replace(/\/+$/,""),key:$("#dbKey").value.trim()};
-  try{localStorage.setItem("inv-cfg",JSON.stringify(CFG))}catch(e){}cloudLoad()};
-$("#dbOff").onclick=()=>{CFG={};try{localStorage.removeItem("inv-cfg")}catch(e){}$("#dbUrl").value="";$("#dbKey").value="";dbst("Database scollegato: i dati restano solo in questo browser.")};
 ensureCats();render();cloudLoad();
 </script>
 </body>

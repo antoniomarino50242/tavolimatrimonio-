@@ -245,8 +245,7 @@ header{z-index:30}
     <h3>Esporta</h3>
     <button class="pri wide" id="pdfAll">Scarica il PDF riepilogativo</button>
     <button class="wide" id="pdfTables" style="margin-top:8px">Tutti i tavoli in un unico PDF (un tavolo per pagina)</button>
-    <button class="wide" id="pdfList" style="margin-top:8px">Lista completa in PDF (con tavolo e intolleranze)</button>
-    <button class="wide" id="csvList" style="margin-top:8px">Lista completa in CSV (si apre con Excel)</button>
+    <button class="wide" data-act="lst" style="margin-top:8px">Lista completa (PDF o CSV)…</button>
     <button class="wide" data-act="mmsg" style="margin-top:8px">Messaggio da inviare con menù e intolleranze</button>
     <h3>Database</h3>
     <div class="stats" id="dbst"></div>
@@ -655,6 +654,12 @@ function renderSheet(){
     <p class="hint">Ogni categoria ha un solo nome e un solo colore, usati ovunque: badge, conteggi, PDF e messaggio.</p>
     <div class="row"><input id="cNew" placeholder="Nuova categoria (es. Sedano)" aria-label="Nuova categoria" autocomplete="off"><button class="pri" data-act="cadd" style="flex:none">Aggiungi</button></div>`+
     (S.cats.map(c=>`<div class="cr" style="--h:${c.h}"><button class="sw" data-act="ccol" data-c="${c.id}" aria-label="Cambia colore"></button><input data-cren="${c.id}" value="${esc(c.name)}" aria-label="Nome categoria"><span class="n" title="Invitati">${catCount(c)}</span><button class="dg" data-act="cdel" data-c="${c.id}" aria-label="Elimina categoria">✕</button></div>`).join("")||'<div class="empty">Nessuna categoria.</div>');
+  }else if(sh.k==="lst"){
+    const o=sh.ord||"tav",ob=(k,l)=>`<button class="ib tog ${o===k?"on":""}" style="--h:340" data-act="lstord" data-o="${k}" aria-pressed="${o===k}">${l}</button>`;
+    b.innerHTML=`<div class="ph"><h2>Lista completa</h2>${X}</div>
+    <h3>Ordine</h3><div>${ob("tav","Per tavolo")}${ob("alf","Alfabetico")}</div>
+    <p class="hint">In entrambi i casi gli sposi sono sempre in alto e gli invitati del tavolo staff sempre in fondo. ${o==="alf"?"Gli altri sono in ordine alfabetico.":"Gli altri sono raggruppati per tavolo, in ordine alfabetico dentro ogni tavolo."}</p>
+    <div class="row"><button class="pri" data-act="lstpdf">Scarica PDF</button><button data-act="lstcsv">Scarica CSV (Excel)</button></div>`;
   }else if(sh.k==="msg"){
     b.innerHTML=`<div class="ph"><h2>Messaggio menù</h2>${X}</div>
     <label class="chk"><input type="checkbox" id="mNames" ${sh.names?"checked":""}> Includi i nomi</label>
@@ -714,6 +719,10 @@ document.addEventListener("click",e=>{
   else if(a==="padd"){const g=S.guests.find(x=>x.id===id),t=S.tables.find(x=>x.id===sh.id);
     if(!canAdd(t,g)){toast("Tavolo al completo: serve un bambino per il posto in più.");return}
     g.table=t.id;save();render();renderSheet()}
+  else if(a==="lst"){$("#sMenu").hidden=true;openSheet({k:"lst",ord:"tav"})}
+  else if(a==="lstord"){sh.ord=b.dataset.o;renderSheet()}
+  else if(a==="lstpdf")pdfListGo(sh.ord||"tav");
+  else if(a==="lstcsv")csvListGo(sh.ord||"tav");
   else if(a==="mmsg"){$("#sMenu").hidden=true;openSheet({k:"msg",names:false})}
   else if(a==="mshare"){const t=$("#mText").value;if(navigator.share)navigator.share({text:t}).catch(()=>{});else copyTxt(t)}
   else if(a==="mcopy")copyTxt($("#mText").value);
@@ -869,29 +878,30 @@ $("#pdfAll").onclick=()=>{
   if(un.length)y=section(doc,"Senza tavolo",un,y);
   finale(doc);footers(doc);doc.save("riepilogo-matrimonio.pdf");
 };
-function fullRows(){
+function fullRows(ord){
   const d=getD(),ix=new Map(S.tables.map((t,i)=>[t.id,i])),ti=g=>ix.has(g.table)?ix.get(g.table):1e6;
-  return[...S.guests].sort((a,b)=>ti(a)-ti(b)||COL.compare(a.name,b.name)).map((g,i)=>{
+  const rk=g=>{const t=d.tm.get(g.table);return g.spouse?0:t&&isStaff(t)?2:1};
+  return[...S.guests].sort((a,b)=>rk(a)-rk(b)||(ord==="alf"?0:ti(a)-ti(b))||COL.compare(a.name,b.name)).map((g,i)=>{
     const t=d.tm.get(g.table),tg=tagsOf(g.notes);
     return[i+1,g.name+(g.spouse?" (sposi)":""),t?t.name:"Da assegnare",
       menuOf(g)||NEOTXT,
       [...ints(g).map(c=>c.name),...(status(g)==="todo"?["(da classificare)"]:[])].join(", ")||"—",g.notes||""]});
 }
 const FH=["#","Cognome e nome","Tavolo","Menù","Intolleranze / allergie / altro","Note"];
-$("#pdfList").onclick=()=>{
-  if(noLib())return;
-  const doc=newDoc("Lista invitati completa",`${S.guests.filter(g=>!isNeo(g)).length} invitati · ${S.tables.length} tavoli · ${S.guests.filter(g=>!g.table&&!isNeo(g)).length} da assegnare`,true);
-  doc.autoTable({...TS,startY:36,head:[FH],body:fullRows(),
+function pdfListGo(ord){
+  if(noLib()){toast("Libreria PDF in caricamento: riprova tra un istante");return}
+  const doc=newDoc("Lista invitati completa",`${S.guests.filter(g=>!isNeo(g)).length} invitati · ${S.tables.length} tavoli · ${S.guests.filter(g=>!g.table&&!isNeo(g)).length} da assegnare · ordinata ${ord==="alf"?"in ordine alfabetico":"per tavolo"}`,true);
+  doc.autoTable({...TS,startY:36,head:[FH],body:fullRows(ord),
     columnStyles:{0:{cellWidth:10,halign:"center"},1:{cellWidth:58,fontStyle:"bold"},2:{cellWidth:32},3:{cellWidth:34},4:{cellWidth:50}},
     didParseCell:h=>{if(h.section==="body"&&h.column.index===2){h.cell.styles.fontStyle="bold";h.cell.styles.textColor=h.cell.raw==="Da assegnare"?GOLD:BORD}}});
-  finale(doc);footers(doc);doc.save("lista-invitati-completa.pdf");
-};
-$("#csvList").onclick=()=>{
+  finale(doc);footers(doc);doc.save(`lista-invitati-${ord==="alf"?"alfabetica":"per-tavolo"}.pdf`);
+}
+function csvListGo(ord){
   const q=v=>`"${String(v).replace(/"/g,'""')}"`;
-  const csv="\uFEFF"+[FH,...fullRows()].map(r=>r.map(q).join(";")).join("\r\n");
+  const csv="\uFEFF"+[FH,...fullRows(ord)].map(r=>r.map(q).join(";")).join("\r\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
-  a.download="lista-invitati-completa.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-};
+  a.download=`lista-invitati-${ord==="alf"?"alfabetica":"per-tavolo"}.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
 ensureCats();render();cloudLoad();
 
 /* ---------- librerie on-demand, affidabilità ---------- */

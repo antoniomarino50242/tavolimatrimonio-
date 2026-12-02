@@ -244,6 +244,7 @@ header{z-index:30}
     <div id="msg" role="status"></div>
     <h3>Esporta</h3>
     <button class="pri wide" id="pdfAll">Scarica il PDF riepilogativo</button>
+    <button class="wide" id="pdfTables" style="margin-top:8px">Tutti i tavoli in un unico PDF (un tavolo per pagina)</button>
     <button class="wide" id="pdfList" style="margin-top:8px">Lista completa in PDF (con tavolo e intolleranze)</button>
     <button class="wide" id="csvList" style="margin-top:8px">Lista completa in CSV (si apre con Excel)</button>
     <button class="wide" data-act="mmsg" style="margin-top:8px">Messaggio da inviare con menù e intolleranze</button>
@@ -262,6 +263,12 @@ header{z-index:30}
 const $=s=>document.querySelector(s);
 let S={guests:[],tables:[]},editing=null,confirmReset=false,rev=0,D={rev:-1};
 const COL=new Intl.Collator("it",{numeric:true});
+/* ordine fisso: tavolo sposi, poi gli altri in ordine, ultimo il tavolo staff */
+const isSp=t=>!!t.sp||/\bsposi\b/i.test(t.name||"");
+const isStaff=t=>!isSp(t)&&(!!t.staff||/\bstaff\b/i.test(t.name||""));
+const trank=t=>isSp(t)?0:isStaff(t)?2:1;
+const tcmp=(a,b)=>trank(a)-trank(b)||COL.compare(a.name,b.name);
+const gcmp=(a,b)=>COL.compare(a.name,b.name);
 try{const x=JSON.parse(localStorage.getItem("inv-tavoli")||"null");if(x&&x.guests)S=x}catch(e){}
 /* ====== DATABASE FISSO ======
    Incolla qui sotto Project URL e chiave "anon public" di Supabase.
@@ -350,6 +357,7 @@ function getD(){
   S.tables.forEach(t=>{tm.set(t.id,t);by.set(t.id,[])});
   (S.cats||[]).forEach(c=>cm.set(c.id,c));
   S.guests.forEach(g=>{const a=by.get(g.table);if(a)a.push(g)});
+  by.forEach(a=>a.sort(gcmp));
   return D={rev,by,tm,cm,st:new Map(),sg:new Map(),h:new Map()};
 }
 const cnt=id=>(getD().by.get(id)||[]).length;
@@ -478,7 +486,7 @@ function importRows(rows,replace){
     else{S.guests.push({id:uid(),name,notes,table:tid,spouse,num:/^\d+$/.test(u)?+u:null});add++}
     seen.add(key);if(tid)placed++;if(spouse)spouses++;
   });
-  S.tables.sort((a,b)=>COL.compare(a.name,b.name));rev++;
+  S.tables.sort(tcmp);rev++;
   const bad=S.tables.filter(t=>{const i=info(t);return i.over||i.under}).length;
   lastImp=`Invitati nuovi: ${add}${upd?`, aggiornati: ${upd}`:""}${spouses?` (sposi: ${spouses})`:""}.${made?` Tavoli creati: ${made}.`:""}${placed?` Con tavolo assegnato: ${placed}.`:""}${bad?` Attenzione: ${bad} tavoli fuori dai limiti di posti.`:""}`;
   save();render();return add+upd;
@@ -548,7 +556,7 @@ function stat(t){
 }
 function tSetup(t){
   const sz=t.size||2;
-  return `<label class="chk"><input type="checkbox" id="tSp" ${t.sp?"checked":""}> Tavolo sposi</label>`+(t.sp?
+  return `<label class="chk"><input type="checkbox" id="tSp" ${t.sp?"checked":""}> Tavolo sposi</label><label class="chk"><input type="checkbox" id="tStf" ${t.staff?"checked":""}> Tavolo staff (sempre in fondo)</label>`+(t.sp?
     `<div class="row"><button class="tb ${sz===2?"cur":""}" data-act="tsz2"><span>Solo sposi</span><small>2 posti</small></button><button class="tb ${sz!==2?"cur":""}" data-act="tszbig"><span>Più grande</span><small>${sz!==2?sz+" posti":"da 3 posti"}</small></button></div>`+
     (sz!==2?`<label class="hint">Posti del tavolo<input id="tSize" type="number" inputmode="numeric" min="3" max="16" value="${sz}"></label>`:""):"");
 }
@@ -589,6 +597,7 @@ function renderT(){
   $("#tHint").textContent=`Capienza dei tavoli rotondi da ${min} a ${max} posti, +1 se c’è un bambino. Tocca un tavolo per vedere chi c’è${FINE?" o trascina gli invitati sopra":""}.`;
 }
 function render(){
+  S.tables.sort(tcmp);
   const{min,max}=cfg(),P=S.guests.filter(g=>!isNeo(g)),all=P.filter(g=>!g.table),todoN=S.guests.filter(g=>status(g)==="todo").length;
   $("#cMin").value=min;$("#cMax").value=max;
   $("#stats").innerHTML=`<b>${P.length}</b> invitati · <b>${P.length-all.length}</b> a tavola · <b>${S.tables.length}</b> tavoli`+(all.length?`<button class="chipb" data-act="unlist">${all.length} da assegnare</button>`:"")+(todoN?`<button class="chipb" data-act="itab">${todoN} note da classificare</button>`:"");
@@ -730,7 +739,8 @@ document.addEventListener("change",e=>{
   else if(t.id==="aNone"&&sh&&sh.k==="assign"){const g=S.guests.find(x=>x.id===sh.id);if(!g)return;
     if(t.checked&&ints(g).length){t.checked=false;toast("Prima togli le intolleranze assegnate.");return}
     g.noInt=t.checked;save();render()}
-  else if(t.id==="tSp"&&sh&&sh.k==="table"){const x=S.tables.find(y=>y.id===sh.id);if(x){x.sp=t.checked;if(t.checked)x.size=x.size||2;save();render();renderSheet()}}
+  else if(t.id==="tSp"&&sh&&sh.k==="table"){const x=S.tables.find(y=>y.id===sh.id);if(x){x.sp=t.checked;if(t.checked){x.size=x.size||2;x.staff=false}save();render();renderSheet()}}
+  else if(t.id==="tStf"&&sh&&sh.k==="table"){const x=S.tables.find(y=>y.id===sh.id);if(x){x.staff=t.checked;if(t.checked)x.sp=false;save();render();renderSheet()}}
   else if(t.id==="tSize"&&sh&&sh.k==="table"){const x=S.tables.find(y=>y.id===sh.id);if(x){x.size=Math.min(16,Math.max(3,parseInt(t.value)||6));save();render();renderSheet()}}
   else if(t.dataset&&t.dataset.cren){const c=S.cats.find(x=>x.id===t.dataset.cren);if(!c)return;
     const v=t.value.replace(/\s+/g," ").trim();
@@ -780,11 +790,14 @@ const menuSummary=list=>{const c={},ic={};
 const menuLine=list=>menuSummary(list).map(([k,v])=>`${k}: ${v}`).join("   ");
 const TS={styles:{font:"helvetica",fontSize:9.5,cellPadding:2.2,textColor:INK,lineColor:LINE,lineWidth:.1,valign:"middle"},headStyles:{fillColor:BORD,textColor:255,fontStyle:"bold"},alternateRowStyles:{fillColor:ROSE},margin:{left:14,right:14,bottom:16},rowPageBreak:"avoid"};
 function newDoc(title,sub,land){
-  const doc=new window.jspdf.jsPDF({orientation:land?"landscape":"portrait",unit:"mm",format:"a4"}),W=doc.internal.pageSize.getWidth();
+  const doc=new window.jspdf.jsPDF({orientation:land?"landscape":"portrait",unit:"mm",format:"a4"});
+  head(doc,title,sub);return doc;
+}
+function head(doc,title,sub){
+  const W=doc.internal.pageSize.getWidth();
   doc.setFont("times","bold");doc.setFontSize(24);doc.setTextColor(...BORD);doc.text(title,14,20);
   doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(...MUT);doc.text(sub,14,27);
   doc.setDrawColor(...GOLD);doc.setLineWidth(.4);doc.line(14,30,W-14,30);
-  return doc;
 }
 function footers(doc){
   const n=doc.getNumberOfPages(),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
@@ -794,6 +807,7 @@ function footers(doc){
 const guestRow=(g,i)=>[i+1,g.name+(g.spouse?" (sposi)":""),menuOf(g)||NEOTXT,
   [...ints(g).map(c=>c.name),...(status(g)==="todo"?["da classificare"]:[])].join(", ")||"—",g.notes||""];
 function section(doc,title,list,y,seats){
+  list=[...list].sort(gcmp);
   const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
   if(y>H-60){doc.addPage();y=20}
   doc.setFont("times","bold");doc.setFontSize(16);doc.setTextColor(...BORD);doc.text(title,14,y);
@@ -806,13 +820,24 @@ function section(doc,title,list,y,seats){
   return doc.lastAutoTable.finalY+12;
 }
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"tavolo";
+function tablePage(doc,t){
+  const l=getD().by.get(t.id)||[];
+  head(doc,t.name,`${l.filter(g=>!isNeo(g)).length} invitati · ${t.sp?`tavolo sposi, ${tcfg(t).max} posti`:`tavolo rotondo, ${cfg().min}-${cfg().max} posti`}`);
+  section(doc,"Invitati",l,40,capOf(t));
+}
 function pdfTable(t){
   if(noLib())return;
-  const l=getD().by.get(t.id)||[];
-  const doc=newDoc(t.name,`${l.filter(g=>!isNeo(g)).length} invitati · ${t.sp?`tavolo sposi, ${tcfg(t).max} posti`:`tavolo rotondo, ${cfg().min}-${cfg().max} posti`}`);
-  section(doc,"Invitati",l,40,capOf(t));
-  footers(doc);doc.save(`tavolo-${slug(t.name)}.pdf`);
+  const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
+  tablePage(doc,t);footers(doc);doc.save(`tavolo-${slug(t.name)}.pdf`);
 }
+$("#pdfTables").onclick=()=>{
+  if(noLib())return;
+  if(!S.tables.length){msg("Non ci sono tavoli da esportare.");return}
+  S.tables.sort(tcmp);
+  const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
+  S.tables.forEach((t,i)=>{if(i)doc.addPage();tablePage(doc,t)});
+  footers(doc);doc.save("tavoli-tutti.pdf");
+};
 /* pagina finale: elenco menù, elenco intolleranze, conteggi adulti/bambini */
 function finale(doc){
   const H=doc.internal.pageSize.getHeight(),P=S.guests.filter(g=>!isNeo(g)),NN=S.guests.length-P.length,kids=P.filter(isKid).length;

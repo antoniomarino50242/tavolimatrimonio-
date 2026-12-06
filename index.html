@@ -3427,7 +3427,7 @@
             const o = x.guests.filter(i => i !== g.id).map(gname).filter(Boolean);
             return `<button class="tb" data-act="gf-open" data-id="${x.id}"><span>${esc(eur(x.amount))} · ${GT[x.type] || GT.cash}${o.length ? `<br><small>insieme a ${esc(o.join(", "))}</small>` : ""}</span><small>Modifica</small></button>`
         }).join("") +
-        `<button class="tb" data-act="gf-new" data-g="${g.id}"><span>+ Aggiungi dono</span><small></small></button>`;
+        (l.length ? "" : `<button class="tb" data-act="gf-new" data-g="${g.id}"><span>+ Aggiungi dono</span><small></small></button>`);
     }
     function dropG(g) {
         if (!g)
@@ -3494,15 +3494,21 @@
             d.note = $("#dNote").value
         }
         sh.live = 1;
-        const gs = [...S.guests].sort(gcmp).map(g => `<button class="ib tog ${d.guests.includes(g.id) ? "on" : ""}" style="--h:340" data-act="gf-g" data-id="${g.id}" data-n="${esc(g.name.toLowerCase())}" aria-pressed="${d.guests.includes(g.id)}">${esc(g.name)}</button>`).join("");
+        const used = new Set();
+        gifts().forEach(y => {
+            if (y.id !== sh.id)
+                y.guests.forEach(i => used.add(i))
+        });
+        const avail = S.guests.filter(g => !used.has(g.id) || d.guests.includes(g.id)).sort(gcmp);
+        const gs = avail.map(g => `<button class="ib tog ${d.guests.includes(g.id) ? "on" : ""}" style="--h:340" data-act="gf-g" data-id="${g.id}" data-n="${esc(g.name.toLowerCase())}" aria-pressed="${d.guests.includes(g.id)}">${esc(g.name)}</button>`).join("");
         b.innerHTML = `<div class="ph"><h2>${x ? "Dono" : "Nuovo dono"}</h2>${X}</div>
           <label class="hint">Importo in euro<input id="dAmt" type="text" inputmode="decimal" placeholder="0,00" value="${esc(d.amt)}" autocomplete="off"></label>
           <h3>Tipo</h3><div>${Object.keys(GT).map(k => `<button class="ib tog ${d.type === k ? "on" : ""}" style="--h:${GH[k]}" data-act="gf-type" data-m="${k}" aria-pressed="${d.type === k}">${GT[k]}</button>`).join("")}</div>
           <h3>Da parte di invitati</h3>
-          <p class="hint">Seleziona più invitati per collegarli allo stesso dono: l’importo viene contato una sola volta.</p>
+          <p class="hint">Seleziona più invitati per collegarli allo stesso dono: l’importo viene contato una sola volta. Gli invitati che hanno già un dono non compaiono in elenco.</p>
           <input id="dq" type="search" placeholder="Cerca invitato…" aria-label="Cerca invitato" autocomplete="off">
           <div class="n" id="dSel" style="margin-top:6px">${d.guests.length} selezionati</div>
-          <div class="dgl" id="dGuests">${gs || '<p class="hint">Nessun invitato in elenco.</p>'}</div>
+          <div class="dgl" id="dGuests">${gs || '<p class="hint">Tutti gli invitati hanno già un dono.</p>'}</div>
           <h3>Da persone non invitate</h3>
           <input id="dFrom" placeholder="Es. Zia Maria, Famiglia Rossi" value="${esc(d.from)}" aria-label="Persone non invitate" autocomplete="off">
           <h3>Nota</h3>

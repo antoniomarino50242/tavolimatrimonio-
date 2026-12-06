@@ -1,917 +1,3707 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#8a2c57">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<title>Invitati e tavoli</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap">
-<style>
-:root{color-scheme:light;--bg:#f7f3ee;--card:#fffefc;--ink:#221a21;--mut:#675a63;--line:#e6dcd8;--acc:#8a2c57;--accbg:#f6e6ed;--on:#fff;--warn:#b3261e;--warnbg:#fcebe8;--gold:#85600f;--goldbg:#f6ebd2;--drop:#ecd0dc;--il:92%;--ic:30%;--ib:80%;--serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141016;--card:#1e1820;--ink:#f6eef2;--mut:#b8a9b2;--line:#362b33;--acc:#f2b0c9;--accbg:#37242e;--on:#2a0f1c;--warn:#f5a99c;--warnbg:#40231f;--gold:#e6c277;--goldbg:#3a3020;--drop:#4c2e3c;--il:24%;--ic:84%;--ib:38%}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#141016;--card:#1e1820;--ink:#f6eef2;--mut:#b8a9b2;--line:#362b33;--acc:#f2b0c9;--accbg:#37242e;--on:#2a0f1c;--warn:#f5a99c;--warnbg:#40231f;--gold:#e6c277;--goldbg:#3a3020;--drop:#4c2e3c;--il:24%;--ic:84%;--ib:38%}
-*,*::before,*::after{box-sizing:border-box}
-[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}
-::selection{background:var(--accbg)}
-h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0}
-h2{font-size:27px;line-height:1.1}h3{font-size:21px;margin:20px 0 6px}
-button,input,textarea{font:inherit;color:inherit;touch-action:manipulation}
-button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:8px 16px;font-weight:500;transition:background .15s,border-color .15s,transform .1s}
-button:active{background:var(--accbg);transform:scale(.98)}
-@media(hover:hover){button:hover{border-color:var(--acc)}}
-button.pri{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
-button.pri:active{background:var(--acc);filter:brightness(.9)}
-button.dg{color:var(--warn);border-color:var(--warnbg)}
-button:disabled{opacity:.45}
-.wide{width:100%}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-input,textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:8px 12px;font-size:16px}
-.pn input,.pn textarea{background:var(--bg)}
-input[type=checkbox]{accent-color:var(--acc)}
-textarea{min-height:90px;resize:vertical}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.row>*{flex:1}
-.hint{color:var(--mut);font-size:13.5px;margin:6px 0}
-.cap{color:var(--mut);font:400 15px system-ui,sans-serif}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#8a2c57">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Invitati e tavoli</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap">
+    <style>
+    :root {
+        color-scheme: light;
+        --bg: #f7f3ee;
+        --card: #fffefc;
+        --ink: #221a21;
+        --mut: #675a63;
+        --line: #e6dcd8;
+        --acc: #8a2c57;
+        --accbg: #f6e6ed;
+        --on: #fff;
+        --warn: #b3261e;
+        --warnbg: #fcebe8;
+        --gold: #85600f;
+        --goldbg: #f6ebd2;
+        --drop: #ecd0dc;
+        --il: 92%;
+        --ic: 30%;
+        --ib: 80%;
+        --serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif
+    }
 
-header{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) 18px 12px;border-bottom:1px solid var(--line)}
-.ttl{flex:1;min-width:0}
-h1{font-size:34px;line-height:1;letter-spacing:.01em}
-.stats{color:var(--mut);font-size:13px;margin-top:4px}.stats b{color:var(--ink)}
-main{padding:16px 14px calc(92px + env(safe-area-inset-bottom,0px));max-width:1240px;margin:0 auto}
-.view{display:none}.view.on{display:block}
-.vh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.vh button{min-width:44px}
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+            color-scheme: dark;
+            --bg: #141016;
+            --card: #1e1820;
+            --ink: #f6eef2;
+            --mut: #b8a9b2;
+            --line: #362b33;
+            --acc: #f2b0c9;
+            --accbg: #37242e;
+            --on: #2a0f1c;
+            --warn: #f5a99c;
+            --warnbg: #40231f;
+            --gold: #e6c277;
+            --goldbg: #3a3020;
+            --drop: #4c2e3c;
+            --il: 24%;
+            --ic: 84%;
+            --ib: 38%
+        }
+    }
 
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:4px;background:var(--card);border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px))}
-.tabs button{flex:1;border:0;background:none;font-size:15px;padding:8px 4px;color:var(--mut)}
-.tabs button.on{background:var(--accbg);color:var(--acc);font-weight:700}
-.tabs span{font-weight:400;margin-left:4px}
-@media(min-width:900px){
-  .tabs{display:none}
-  main{display:grid;grid-template-columns:390px 1fr;gap:32px;padding-bottom:40px;align-items:start}
-  .view{display:block}
-  #vG{position:sticky;top:96px;max-height:calc(100vh - 116px);overflow:auto;padding-right:4px}
-}
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #141016;
+        --card: #1e1820;
+        --ink: #f6eef2;
+        --mut: #b8a9b2;
+        --line: #362b33;
+        --acc: #f2b0c9;
+        --accbg: #37242e;
+        --on: #2a0f1c;
+        --warn: #f5a99c;
+        --warnbg: #40231f;
+        --gold: #e6c277;
+        --goldbg: #3a3020;
+        --drop: #4c2e3c;
+        --il: 24%;
+        --ic: 84%;
+        --ib: 38%
+    }
 
-.g{display:flex;gap:12px;align-items:center;min-height:64px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);margin:8px 0;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 78px}
-.g:active{background:var(--accbg)}
-.g.dis{opacity:.45}
-.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accbg);color:var(--acc);font:700 18px/1 var(--serif)}
-.av.sp{background:var(--goldbg);color:var(--gold)}
-.gm{flex:1;min-width:0}.gm b{font-weight:600;margin-right:4px}
-.n{color:var(--mut);font-size:13.5px}
-.loc{font-weight:600;color:var(--acc);margin-right:6px}
-.chev{color:var(--mut);font-size:22px;line-height:1}
-.g button{min-width:44px;padding:0 10px}
-.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--accbg);color:var(--acc);margin-right:3px}
-.tag.w{background:var(--warnbg);color:var(--warn)}
-.tag.k{background:var(--goldbg);color:var(--gold)}
-.empty{color:var(--mut);padding:22px 8px;text-align:center}
-.empty button{margin-top:10px}
-.dz{transition:background .15s}.dz.over{background:var(--drop)}
+    *, *::before, *::after {
+        box-sizing: border-box
+    }
 
-#tables{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(min-width:560px){#tables{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}}
-.tc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px 8px 14px;text-align:center;cursor:pointer;contain:content;transition:border-color .15s,background .15s}
-.tc:active{background:var(--accbg)}
-.tc.w{border-color:var(--warn)}.tc.low{border-color:var(--gold)}
-.tc h3{margin:2px 6px;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st{font-size:13px;color:var(--mut)}.st.w{color:var(--warn);font-weight:600}.st.low{color:var(--gold);font-weight:600}
-.bar{height:4px;border-radius:2px;background:var(--line);margin:8px 24px 6px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--acc);border-radius:2px}
-.tc.w .bar i{background:var(--warn)}.tc.low .bar i{background:var(--gold)}
-svg.rt{display:block;width:100%;max-width:176px;height:auto;margin:0 auto}
-.pn svg.rt{max-width:250px;margin-bottom:4px}
-.cloth{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:1 3;stroke-linecap:round}
-.disc{fill:var(--accbg);stroke:var(--acc);stroke-opacity:.35;stroke-width:1.2}
-svg.w .disc{stroke:var(--warn);stroke-opacity:1}svg.low .disc{stroke:var(--gold);stroke-opacity:1}
-svg.sp .disc{fill:var(--goldbg);stroke:var(--gold);stroke-opacity:1}
-.seat{fill:var(--card);stroke:var(--line);stroke-width:1.4}
-.seat.f{fill:var(--acc);stroke:var(--acc)}.seat.k{fill:var(--gold);stroke:var(--gold)}.seat.o{fill:var(--warn);stroke:var(--warn)}
-.seat.x{stroke:var(--gold);stroke-dasharray:2.5 2}
-.si{font:700 5.4px system-ui,sans-serif;fill:var(--on);pointer-events:none}
-.cn{font:700 28px var(--serif);fill:var(--ink)}.cm{font:10px system-ui,sans-serif;fill:var(--mut)}
+    [hidden] {
+        display: none !important
+    }
 
-.sh{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.bd{position:absolute;inset:0;background:rgba(32,12,22,.5)}
-.pn{position:relative;width:100%;max-width:520px;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:26px 26px 0 0;padding:8px 18px calc(20px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
-.pn::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
-@keyframes up{from{transform:translateY(36px);opacity:0}}
-@media(min-width:700px){.sh{align-items:center}.pn{border-radius:26px;padding-bottom:20px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.ph{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.ph h2{flex:1}.ph input{font:700 24px var(--serif);flex:1}
-.ph button{flex:none}
-.tb{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;margin:6px 0;min-height:50px}
-.tb.cur{border-color:var(--acc);background:var(--accbg)}
-.tb small{color:var(--mut)}
-.row2{display:flex;gap:10px}.row2 label{flex:1;font-size:14px;color:var(--mut)}
-.drop{display:block;border:1.5px dashed var(--line);border-radius:14px;padding:16px;text-align:center;color:var(--mut);cursor:pointer}
-#msg{color:var(--acc);font-size:14px;min-height:18px;margin-top:6px}
-#dbp{margin-top:10px}
-#dbp pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto;font-size:12px}
-#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;max-width:90%;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
-#toast.on{opacity:1}
-.chipb{min-height:30px;padding:2px 10px;border-radius:99px;font-size:13px;margin-left:4px;border-color:var(--gold);color:var(--gold);background:var(--goldbg)}
-.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;height:22px;min-height:0}
+    html {
+        -webkit-text-size-adjust: 100%
+    }
 
-.ib{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;line-height:1.5;padding:1px 9px;border-radius:99px;margin:0 3px 3px 0;background:hsl(var(--h,340) 40% var(--il));color:hsl(var(--h,340) 45% var(--ic));border:1px solid hsl(var(--h,340) 35% var(--ib))}
-button.ib{min-height:32px;padding:2px 12px;cursor:pointer}
-.ib.todo{background:var(--goldbg);color:var(--gold);border:1px dashed var(--gold)}
-.ib.plain{background:var(--card);color:var(--mut);border:1px solid var(--line)}
-.ib.sug{background:transparent;border:1px dashed hsl(var(--h) 35% var(--ib));font-weight:600}
-button.ib.ibf{font-size:14px;min-height:36px;margin:0 6px 6px 0}
-.ibf b{font-weight:700}
-.ibf.sel{box-shadow:0 0 0 2px var(--ink)}
-.ibf.zero{opacity:.55}
-.isum{margin:6px 0}
-button.ib.tog{font-size:14px;min-height:40px;padding:4px 14px;margin:0 6px 8px 0;background:var(--card);color:var(--mut);border:1px dashed var(--line)}
-button.ib.tog.on{background:hsl(var(--h) 40% var(--il));color:hsl(var(--h) 45% var(--ic));border:1px solid hsl(var(--h) 35% var(--ib));font-weight:700}
-.ig{border:1px solid var(--line);border-left-width:5px;border-radius:16px;background:var(--card);padding:10px 12px;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 110px}
-.ig.todo{border-left-color:var(--gold)}.ig.ok{border-left-color:var(--acc)}.ig.none{border-left-color:var(--line)}
-.ig:active{background:var(--accbg)}
-.igh{display:flex;align-items:baseline;gap:8px}.igh b{font-weight:600}.igh .n{flex:1}.igh .chev{align-self:center}
-.ig .note{margin:4px 0 6px;font-size:14.5px}
-#iList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px;margin-top:10px}
-.cr{display:flex;gap:8px;align-items:center;margin:8px 0}.cr input{flex:1}.cr .n{min-width:24px;text-align:center}.cr button{flex:none}
-.sw{width:44px;padding:0;background:hsl(var(--h) 40% var(--il));border:2px solid hsl(var(--h) 35% var(--ib))}
-.tbb{text-align:center;margin:0 0 8px}
-@media(min-width:900px){#vI{grid-column:1/-1}}
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+        -webkit-tap-highlight-color: transparent;
+        overflow-wrap: anywhere
+    }
 
-/* ===== restyling ===== */
-:root{--r:18px;--sh1:0 1px 2px rgb(60 20 40/.05),0 6px 16px -8px rgb(60 20 40/.14);--sh2:0 2px 4px rgb(60 20 40/.06),0 18px 36px -14px rgb(60 20 40/.28);--ease:cubic-bezier(.2,.8,.2,1)}
-:root[data-theme="dark"],:root:not([data-theme="light"]){--sh1:0 1px 2px rgb(0 0 0/.3),0 6px 16px -8px rgb(0 0 0/.5)}
-@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--sh1:0 1px 2px rgb(60 20 40/.05),0 6px 16px -8px rgb(60 20 40/.14)}}
-body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;background:radial-gradient(800px 360px at 90% -60px,color-mix(in srgb,var(--acc) 10%,transparent),transparent) no-repeat,var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-header{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(16px);backdrop-filter:saturate(1.5) blur(16px);border-bottom-color:color-mix(in srgb,var(--line) 70%,transparent)}
-h1{font-size:clamp(26px,5.5vw,34px)}
-button{border-radius:14px;box-shadow:var(--sh1);transition:background .18s var(--ease),border-color .18s,transform .18s var(--ease),box-shadow .18s}
-button.pri{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 88%,#fff),var(--acc));box-shadow:0 1px 0 rgb(255 255 255/.18) inset,0 8px 18px -8px color-mix(in srgb,var(--acc) 70%,transparent)}
-button:active{transform:scale(.97)}
-.tabs button,.ib,button.ib,.chipb,.ph button.bare{box-shadow:none}
-@media(hover:hover){button:hover{box-shadow:var(--sh2)}.tabs button:hover,.ib:hover{box-shadow:none}.tc:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}.g:hover,.ig:hover{box-shadow:var(--sh2);border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}}
-input,textarea{border-radius:14px;transition:border-color .15s,box-shadow .15s}
-input:focus,textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 20%,transparent)}
-.g,.ig{border-radius:var(--r);box-shadow:var(--sh1);transition:box-shadow .2s var(--ease),border-color .2s,background .15s}
-.av{background:linear-gradient(135deg,var(--accbg),color-mix(in srgb,var(--acc) 22%,var(--accbg)))}
-.av.sp{background:linear-gradient(135deg,var(--goldbg),color-mix(in srgb,var(--gold) 28%,var(--goldbg)))}
-.tc{border-radius:26px;box-shadow:var(--sh1);transition:transform .22s var(--ease),box-shadow .22s,border-color .2s,background .15s}
-.bar{height:6px;border-radius:3px}.bar i{border-radius:3px;transition:width .35s var(--ease)}
-.tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:var(--sh2);max-width:560px;margin:0 auto}
-.tabs button{border-radius:16px;min-height:46px;transition:background .2s var(--ease),color .2s}
-main{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
-@media(min-width:900px){main{padding-bottom:40px}}
-#toast{bottom:calc(104px + env(safe-area-inset-bottom,0px));box-shadow:var(--sh2)}
-.bd{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
-.pn{border-radius:30px 30px 0 0;box-shadow:0 -20px 50px -20px rgb(0 0 0/.35)}
-@media(min-width:700px){.pn{border-radius:30px}}
-.tag,.ib{letter-spacing:.005em}
-.empty{border:1.5px dashed var(--line);border-radius:var(--r);margin:10px 0;padding:28px 12px}
-html{scroll-behavior:smooth;scrollbar-gutter:stable}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tc:hover{transform:none}}
-@media print{header,.tabs,#toast{display:none}}
+    ::selection {
+        background: var(--accbg)
+    }
 
-/* fix tab bar: sfondo pieno, etichette senza accavallamenti */
-.tabs{z-index:40;background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;gap:4px;isolation:isolate;transform:translateZ(0)}
-.tabs button{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 4px;font-size:14px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tabs span{margin:0;font-size:11px;font-weight:700;padding:1px 6px;border-radius:99px;background:var(--accbg);color:var(--acc)}
-.tabs span:empty{display:none}
-.tabs button.on span{background:var(--card)}
-@media(max-width:380px){.tabs button{font-size:13px;padding:6px 2px}.tabs span{display:none}}
-header{z-index:30}
-</style>
+    h1, h2, h3 {
+        font-family: var(--serif);
+        font-weight: 700;
+        margin: 0
+    }
+
+    h2 {
+        font-size: 27px;
+        line-height:1.1
+    }
+
+    h3 {
+        font-size: 21px;
+        margin: 20px 0 6px
+    }
+
+    button, input, textarea {
+        font: inherit;
+        color: inherit;
+        touch-action: manipulation
+    }
+
+    button {
+        cursor: pointer;
+        border: 1px solid var(--line);
+        background: var(--card);
+        border-radius: 12px;
+        min-height: 44px;
+        padding: 8px 16px;
+        font-weight: 500;
+        transition: background .15s, border-color .15s, transform .1s
+    }
+
+    button:active {
+        background: var(--accbg);
+        transform: scale(.98)
+    }
+
+    @media (hover: hover) {
+        button:hover {
+            border-color: var(--acc)
+        }
+    }
+
+    button.pri {
+        background: var(--acc);
+        color: var(--on);
+        border-color: var(--acc);
+        font-weight: 600
+    }
+
+    button.pri:active {
+        background: var(--acc);
+        filter: brightness(.9)
+    }
+
+    button.dg {
+        color: var(--warn);
+        border-color: var(--warnbg)
+    }
+
+    button:disabled {
+        opacity: .45
+    }
+
+    .wide {
+        width: 100%
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--acc);
+        outline-offset: 2px
+    }
+
+    input, textarea {
+        width: 100%;
+        border: 1px solid var(--line);
+        background: var(--card);
+        border-radius: 12px;
+        min-height: 44px;
+        padding: 8px 12px;
+        font-size: 16px
+    }
+
+    .pn input, .pn textarea {
+        background: var(--bg)
+    }
+
+    input[type=checkbox] {
+        accent-color: var(--acc)
+    }
+
+    textarea {
+        min-height: 90px;
+        resize: vertical
+    }
+
+    .row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin:10px 0
+    }
+
+    .row > * {
+        flex: 1
+    }
+
+    .hint {
+        color: var(--mut);
+        font-size: 13.5px;
+        margin: 6px 0
+    }
+
+    .cap {
+        color: var(--mut);
+        font: 400 15px system-ui, sans-serif
+    }
+
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: calc(env(safe-area-inset-top, 0px) + 12px) 18px 12px;
+        border-bottom: 1px solid var(--line)
+    }
+
+    .ttl {
+        flex: 1;
+        min-width: 0
+    }
+
+    h1 {
+        font-size: 34px;
+        line-height: 1;
+        letter-spacing: .01em
+    }
+
+    .stats {
+        color: var(--mut);
+        font-size: 13px;
+        margin-top:4px
+    }
+
+    .stats b {
+        color: var(--ink)
+    }
+
+    main {
+        padding: 16px 14px calc(92px + env(safe-area-inset-bottom, 0px));
+        max-width: 1240px;
+        margin: 0 auto
+    }
+
+    .view {
+        display:none
+    }
+
+    .view.on {
+        display: block
+    }
+
+    .vh {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px
+    }
+
+    .vh button {
+        min-width: 44px
+    }
+
+    .tabs {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 20;
+        display: flex;
+        gap: 4px;
+        background: var(--card);
+        border-top: 1px solid var(--line);
+        padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px))
+    }
+
+    .tabs button {
+        flex: 1;
+        border: 0;
+        background: none;
+        font-size: 15px;
+        padding: 8px 4px;
+        color: var(--mut)
+    }
+
+    .tabs button.on {
+        background: var(--accbg);
+        color: var(--acc);
+        font-weight: 700
+    }
+
+    .tabs span {
+        font-weight: 400;
+        margin-left: 4px
+    }
+
+    @media (min-width: 900px) {
+        .tabs {
+            display: none
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 390px 1fr;
+            gap: 32px;
+            padding-bottom: 40px;
+            align-items: start
+        }
+
+        .view {
+            display: block
+        }
+
+        #vG {
+            position: sticky;
+            top: 96px;
+            max-height: calc(100vh - 116px);
+            overflow: auto;
+            padding-right: 4px
+        }
+    }
+
+    .g {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        min-height: 64px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--card);
+        margin: 8px 0;
+        cursor: pointer;
+        content-visibility: auto;
+        contain-intrinsic-size: auto 78px
+    }
+
+    .g:active {
+        background: var(--accbg)
+    }
+
+    .g.dis {
+        opacity: .45
+    }
+
+    .av {
+        flex: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--accbg);
+        color: var(--acc);
+        font: 700 18px/1 var(--serif)
+    }
+
+    .av.sp {
+        background: var(--goldbg);
+        color: var(--gold)
+    }
+
+    .gm {
+        flex: 1;
+        min-width:0
+    }
+
+    .gm b {
+        font-weight: 600;
+        margin-right: 4px
+    }
+
+    .n {
+        color: var(--mut);
+        font-size: 13.5px
+    }
+
+    .loc {
+        font-weight: 600;
+        color: var(--acc);
+        margin-right: 6px
+    }
+
+    .chev {
+        color: var(--mut);
+        font-size: 22px;
+        line-height: 1
+    }
+
+    .g button {
+        min-width: 44px;
+        padding: 0 10px
+    }
+
+    .tag {
+        display: inline-block;
+        font-size: 12px;
+        padding: 1px 8px;
+        border-radius: 99px;
+        background: var(--accbg);
+        color: var(--acc);
+        margin-right: 3px
+    }
+
+    .tag.w {
+        background: var(--warnbg);
+        color: var(--warn)
+    }
+
+    .tag.k {
+        background: var(--goldbg);
+        color: var(--gold)
+    }
+
+    .empty {
+        color: var(--mut);
+        padding: 22px 8px;
+        text-align: center
+    }
+
+    .empty button {
+        margin-top: 10px
+    }
+
+    .dz {
+        transition:background .15s
+    }
+
+    .dz.over {
+        background: var(--drop)
+    }
+
+    #tables {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px
+    }
+
+    @media (min-width: 560px) {
+        #tables {
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 14px
+        }
+    }
+
+    .tc {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 12px 8px 14px;
+        text-align: center;
+        cursor: pointer;
+        contain: content;
+        transition: border-color .15s, background .15s
+    }
+
+    .tc:active {
+        background: var(--accbg)
+    }
+
+    .tc.w {
+        border-color:var(--warn)
+    }
+
+    .tc.low {
+        border-color: var(--gold)
+    }
+
+    .tc h3 {
+        margin: 2px 6px;
+        font-size: 22px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
+    }
+
+    .st {
+        font-size: 13px;
+        color:var(--mut)
+    }
+
+    .st.w {
+        color: var(--warn);
+        font-weight:600
+    }
+
+    .st.low {
+        color: var(--gold);
+        font-weight: 600
+    }
+
+    .bar {
+        height: 4px;
+        border-radius: 2px;
+        background: var(--line);
+        margin: 8px 24px 6px;
+        overflow: hidden
+    }
+
+    .bar i {
+        display: block;
+        height: 100%;
+        background: var(--acc);
+        border-radius: 2px
+    }
+
+    .tc.w .bar i {
+        background:var(--warn)
+    }
+
+    .tc.low .bar i {
+        background: var(--gold)
+    }
+
+    svg.rt {
+        display: block;
+        width: 100%;
+        max-width: 176px;
+        height: auto;
+        margin: 0 auto
+    }
+
+    .pn svg.rt {
+        max-width: 250px;
+        margin-bottom: 4px
+    }
+
+    .cloth {
+        fill: none;
+        stroke: var(--line);
+        stroke-width: 1;
+        stroke-dasharray: 1 3;
+        stroke-linecap: round
+    }
+
+    .disc {
+        fill: var(--accbg);
+        stroke: var(--acc);
+        stroke-opacity: .35;
+        stroke-width: 1.2
+    }
+
+    svg.w .disc {
+        stroke: var(--warn);
+        stroke-opacity:1
+    }
+
+    svg.low .disc {
+        stroke: var(--gold);
+        stroke-opacity: 1
+    }
+
+    svg.sp .disc {
+        fill: var(--goldbg);
+        stroke: var(--gold);
+        stroke-opacity: 1
+    }
+
+    .seat {
+        fill: var(--card);
+        stroke: var(--line);
+        stroke-width: 1.4
+    }
+
+    .seat.f {
+        fill: var(--acc);
+        stroke:var(--acc)
+    }
+
+    .seat.k {
+        fill: var(--gold);
+        stroke:var(--gold)
+    }
+
+    .seat.o {
+        fill: var(--warn);
+        stroke: var(--warn)
+    }
+
+    .seat.x {
+        stroke: var(--gold);
+        stroke-dasharray: 2.5 2
+    }
+
+    .si {
+        font: 700 5.4px system-ui, sans-serif;
+        fill: var(--on);
+        pointer-events: none
+    }
+
+    .cn {
+        font: 700 28px var(--serif);
+        fill:var(--ink)
+    }
+
+    .cm {
+        font: 10px system-ui, sans-serif;
+        fill: var(--mut)
+    }
+
+    .sh {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center
+    }
+
+    .bd {
+        position: absolute;
+        inset: 0;
+        background: rgba(32, 12, 22, .5)
+    }
+
+    .pn {
+        position: relative;
+        width: 100%;
+        max-width: 520px;
+        max-height: 90vh;
+        max-height: 90dvh;
+        overflow: auto;
+        overscroll-behavior: contain;
+        background: var(--card);
+        border-radius: 26px 26px 0 0;
+        padding: 8px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+        animation: up .22s ease-out
+    }
+
+    .pn::before {
+        content: "";
+        display: block;
+        width: 40px;
+        height: 5px;
+        border-radius: 3px;
+        background: var(--line);
+        margin: 0 auto 10px
+    }
+
+    @keyframes up {
+        from {
+            transform: translateY(36px);
+            opacity: 0
+        }
+    }
+
+    @media (min-width: 700px) {
+        .sh {
+            align-items:center
+        }
+
+        .pn {
+            border-radius: 26px;
+            padding-bottom: 20px
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            animation: none !important;
+            transition: none !important
+        }
+    }
+
+    .ph {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px
+    }
+
+    .ph h2 {
+        flex:1
+    }
+
+    .ph input {
+        font: 700 24px var(--serif);
+        flex: 1
+    }
+
+    .ph button {
+        flex: none
+    }
+
+    .tb {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        text-align: left;
+        margin: 6px 0;
+        min-height: 50px
+    }
+
+    .tb.cur {
+        border-color: var(--acc);
+        background: var(--accbg)
+    }
+
+    .tb small {
+        color: var(--mut)
+    }
+
+    .row2 {
+        display: flex;
+        gap:10px
+    }
+
+    .row2 label {
+        flex: 1;
+        font-size: 14px;
+        color: var(--mut)
+    }
+
+    .drop {
+        display: block;
+        border: 1.5px dashed var(--line);
+        border-radius: 14px;
+        padding: 16px;
+        text-align: center;
+        color: var(--mut);
+        cursor: pointer
+    }
+
+    #msg {
+        color: var(--acc);
+        font-size: 14px;
+        min-height: 18px;
+        margin-top: 6px
+    }
+
+    #dbp {
+        margin-top: 10px
+    }
+
+    #dbp pre {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px;
+        overflow-x: auto;
+        font-size: 12px
+    }
+
+    #toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
+        z-index: 60;
+        background: var(--ink);
+        color: var(--bg);
+        padding: 10px 18px;
+        border-radius: 99px;
+        font-size: 14px;
+        max-width: 90%;
+        text-align: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .2s
+    }
+
+    #toast.on {
+        opacity: 1
+    }
+
+    .chipb {
+        min-height: 30px;
+        padding: 2px 10px;
+        border-radius: 99px;
+        font-size: 13px;
+        margin-left: 4px;
+        border-color: var(--gold);
+        color: var(--gold);
+        background: var(--goldbg)
+    }
+
+    .chk {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        min-height:44px
+    }
+
+    .chk input {
+        width: 22px;
+        height: 22px;
+        min-height: 0
+    }
+
+    .ib {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.5;
+        padding: 1px 9px;
+        border-radius: 99px;
+        margin: 0 3px 3px 0;
+        background: hsl(var(--h, 340) 40% var(--il));
+        color: hsl(var(--h, 340) 45% var(--ic));
+        border: 1px solid hsl(var(--h, 340) 35% var(--ib))
+    }
+
+    button.ib {
+        min-height: 32px;
+        padding: 2px 12px;
+        cursor: pointer
+    }
+
+    .ib.todo {
+        background: var(--goldbg);
+        color: var(--gold);
+        border: 1px dashed var(--gold)
+    }
+
+    .ib.plain {
+        background: var(--card);
+        color: var(--mut);
+        border: 1px solid var(--line)
+    }
+
+    .ib.sug {
+        background: transparent;
+        border: 1px dashed hsl(var(--h) 35% var(--ib));
+        font-weight: 600
+    }
+
+    button.ib.ibf {
+        font-size: 14px;
+        min-height: 36px;
+        margin: 0 6px 6px 0
+    }
+
+    .ibf b {
+        font-weight: 700
+    }
+
+    .ibf.sel {
+        box-shadow: 0 0 0 2px var(--ink)
+    }
+
+    .ibf.zero {
+        opacity: .55
+    }
+
+    .isum {
+        margin: 6px 0
+    }
+
+    button.ib.tog {
+        font-size: 14px;
+        min-height: 40px;
+        padding: 4px 14px;
+        margin: 0 6px 8px 0;
+        background: var(--card);
+        color: var(--mut);
+        border: 1px dashed var(--line)
+    }
+
+    button.ib.tog.on {
+        background: hsl(var(--h) 40% var(--il));
+        color: hsl(var(--h) 45% var(--ic));
+        border: 1px solid hsl(var(--h) 35% var(--ib));
+        font-weight: 700
+    }
+
+    .ig {
+        border: 1px solid var(--line);
+        border-left-width: 5px;
+        border-radius: 16px;
+        background: var(--card);
+        padding: 10px 12px;
+        cursor: pointer;
+        content-visibility: auto;
+        contain-intrinsic-size: auto 110px
+    }
+
+    .ig.todo {
+        border-left-color:var(--gold)
+    }
+
+    .ig.ok {
+        border-left-color:var(--acc)
+    }
+
+    .ig.none {
+        border-left-color: var(--line)
+    }
+
+    .ig:active {
+        background: var(--accbg)
+    }
+
+    .igh {
+        display: flex;
+        align-items: baseline;
+        gap:8px
+    }
+
+    .igh b {
+        font-weight:600
+    }
+
+    .igh .n {
+        flex:1
+    }
+
+    .igh .chev {
+        align-self: center
+    }
+
+    .ig .note {
+        margin: 4px 0 6px;
+        font-size: 14.5px
+    }
+
+    #iList {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+        gap: 10px;
+        margin-top: 10px
+    }
+
+    .cr {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin:8px 0
+    }
+
+    .cr input {
+        flex:1
+    }
+
+    .cr .n {
+        min-width: 24px;
+        text-align:center
+    }
+
+    .cr button {
+        flex: none
+    }
+
+    .sw {
+        width: 44px;
+        padding: 0;
+        background: hsl(var(--h) 40% var(--il));
+        border: 2px solid hsl(var(--h) 35% var(--ib))
+    }
+
+    .tbb {
+        text-align: center;
+        margin: 0 0 8px
+    }
+
+    @media (min-width: 900px) {
+        #vI {
+            grid-column: 1/-1
+        }
+    }/* ===== restyling ===== */
+    :root {
+        --r: 18px;
+        --sh1: 0 1px 2px rgb(60 20 40/.05), 0 6px 16px -8px rgb(60 20 40/.14);
+        --sh2: 0 2px 4px rgb(60 20 40/.06), 0 18px 36px -14px rgb(60 20 40/.28);
+        --ease: cubic-bezier(.2, .8, .2, 1)
+    }
+
+    :root[data-theme="dark"], :root:not([data-theme="light"]) {
+        --sh1: 0 1px 2px rgb(0 0 0/.3), 0 6px 16px -8px rgb(0 0 0/.5)
+    }
+
+    @media (prefers-color-scheme: light) {
+        :root:not([data-theme="dark"]) {
+            --sh1: 0 1px 2px rgb(60 20 40/.05), 0 6px 16px -8px rgb(60 20 40/.14)
+        }
+    }
+
+    body {
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-variant-numeric: tabular-nums;
+        background: radial-gradient(800px 360px at 90% -60px, color-mix(in srgb, var(--acc) 10%, transparent), transparent) no-repeat, var(--bg);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility
+    }
+
+    header {
+        background: color-mix(in srgb, var(--bg) 78%, transparent);
+        -webkit-backdrop-filter: saturate(1.5) blur(16px);
+        backdrop-filter: saturate(1.5) blur(16px);
+        border-bottom-color: color-mix(in srgb, var(--line) 70%, transparent)
+    }
+
+    h1 {
+        font-size: clamp(26px, 5.5vw, 34px)
+    }
+
+    button {
+        border-radius: 14px;
+        box-shadow: var(--sh1);
+        transition: background .18s var(--ease), border-color .18s, transform .18s var(--ease), box-shadow .18s
+    }
+
+    button.pri {
+        background: linear-gradient(180deg, color-mix(in srgb, var(--acc) 88%, #fff), var(--acc));
+        box-shadow: 0 1px 0 rgb(255 255 255/.18) inset, 0 8px 18px -8px color-mix(in srgb, var(--acc) 70%, transparent)
+    }
+
+    button:active {
+        transform: scale(.97)
+    }
+
+    .tabs button, .ib, button.ib, .chipb, .ph button.bare {
+        box-shadow: none
+    }
+
+    @media (hover: hover) {
+        button:hover {
+            box-shadow:var(--sh2)
+        }
+
+        .tabs button:hover, .ib:hover {
+            box-shadow:none
+        }
+
+        .tc:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--sh2);
+            border-color:color-mix(in srgb, var(--acc) 45%, var(--line))
+        }
+
+        .g:hover, .ig:hover {
+            box-shadow: var(--sh2);
+            border-color: color-mix(in srgb, var(--acc) 35%, var(--line))
+        }
+    }
+
+    input, textarea {
+        border-radius: 14px;
+        transition: border-color .15s, box-shadow .15s
+    }
+
+    input:focus, textarea:focus {
+        outline: 0;
+        border-color: var(--acc);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 20%, transparent)
+    }
+
+    .g, .ig {
+        border-radius: var(--r);
+        box-shadow: var(--sh1);
+        transition: box-shadow .2s var(--ease), border-color .2s, background .15s
+    }
+
+    .av {
+        background: linear-gradient(135deg, var(--accbg), color-mix(in srgb, var(--acc) 22%, var(--accbg)))
+    }
+
+    .av.sp {
+        background: linear-gradient(135deg, var(--goldbg), color-mix(in srgb, var(--gold) 28%, var(--goldbg)))
+    }
+
+    .tc {
+        border-radius: 26px;
+        box-shadow: var(--sh1);
+        transition: transform .22s var(--ease), box-shadow .22s, border-color .2s, background .15s
+    }
+
+    .bar {
+        height: 6px;
+        border-radius:3px
+    }
+
+    .bar i {
+        border-radius: 3px;
+        transition: width .35s var(--ease)
+    }
+
+    .tabs {
+        left: 12px;
+        right: 12px;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        padding: 6px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: color-mix(in srgb, var(--card) 84%, transparent);
+        -webkit-backdrop-filter: blur(18px) saturate(1.5);
+        backdrop-filter: blur(18px) saturate(1.5);
+        box-shadow: var(--sh2);
+        max-width: 560px;
+        margin: 0 auto
+    }
+
+    .tabs button {
+        border-radius: 16px;
+        min-height: 46px;
+        transition: background .2s var(--ease), color .2s
+    }
+
+    main {
+        padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px))
+    }
+
+    @media (min-width: 900px) {
+        main {
+            padding-bottom: 40px
+        }
+    }
+
+    #toast {
+        bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+        box-shadow: var(--sh2)
+    }
+
+    .bd {
+        -webkit-backdrop-filter: blur(5px);
+        backdrop-filter: blur(5px)
+    }
+
+    .pn {
+        border-radius: 30px 30px 0 0;
+        box-shadow: 0 -20px 50px -20px rgb(0 0 0/.35)
+    }
+
+    @media (min-width: 700px) {
+        .pn {
+            border-radius: 30px
+        }
+    }
+
+    .tag, .ib {
+        letter-spacing: .005em
+    }
+
+    .empty {
+        border: 1.5px dashed var(--line);
+        border-radius: var(--r);
+        margin: 10px 0;
+        padding: 28px 12px
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scrollbar-gutter: stable
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior:auto
+        }
+
+        .tc:hover {
+            transform: none
+        }
+    }
+
+    @media print {
+        header, .tabs, #toast {
+            display: none
+        }
+    }/* fix tab bar: sfondo pieno, etichette senza accavallamenti */
+    .tabs {
+        z-index: 40;
+        background: var(--card);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        gap: 4px;
+        isolation: isolate;
+        transform: translateZ(0)
+    }
+
+    .tabs button {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 6px 4px;
+        font-size: 14px;
+        line-height: 1.1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
+    }
+
+    .tabs span {
+        margin: 0;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 1px 6px;
+        border-radius: 99px;
+        background: var(--accbg);
+        color: var(--acc)
+    }
+
+    .tabs span:empty {
+        display: none
+    }
+
+    .tabs button.on span {
+        background: var(--card)
+    }
+
+    @media (max-width: 380px) {
+        .tabs button {
+            font-size: 13px;
+            padding:6px 2px
+        }
+
+        .tabs span {
+            display: none
+        }
+    }
+
+    header {
+        z-index: 30
+    }/* ===== doni ===== */
+
+    #vD .vh {
+        flex-wrap:wrap
+    }
+
+    .vh .acts {
+        display: flex;
+        gap: 6px;
+        flex: none
+    }
+
+    #dList {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+        gap: 10px;
+        margin-top: 10px
+    }
+
+    @media (min-width: 900px) {
+        #vD {
+            grid-column: 1/-1
+        }
+    }
+
+    .igh .amt {
+        font: 700 24px/1.1 var(--serif);
+        color: var(--acc);
+        flex: none
+    }
+
+    .tot {
+        margin: 18px 0 6px;
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        background: var(--card);
+        box-shadow: var(--sh1)
+    }
+
+    .tot .big {
+        font: 700 40px/1.1 var(--serif);
+        color: var(--acc);
+        margin: 2px 0 10px
+    }
+
+    .tot .tr {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 0;
+        border-top: 1px solid var(--line)
+    }
+
+    .tot .tr b {
+        font-weight:700
+    }
+
+    .tot .tr.n {
+        color: var(--mut);
+        font-size: 14px
+    }
+
+    .dgl {
+        max-height: 240px;
+        overflow: auto;
+        margin: 6px 0;
+        padding: 2px
+    }
+    </style>
 </head>
 <body>
-<header>
-  <div class="ttl">
-    <h1>Invitati e tavoli</h1>
-    <div class="stats" id="stats"></div>
-    <div class="stats" id="dbchip"></div>
-  </div>
-  <button data-act="menu" id="menuBtn">Menu</button>
-</header>
-<main>
-  <section class="view on" id="vG">
-    <div class="vh"><h2><span id="gTitle">Senza tavolo</span> <span class="cap" id="ucount"></span></h2><button class="pri" data-act="gnew">+ Nuovo invitato</button></div>
-    <div class="row" style="margin:0 0 8px"><button data-act="flt" data-v="un" id="fUn" class="pri">Senza tavolo</button><button data-act="flt" data-v="all" id="fAll">Tutti gli invitati</button></div>
-    <input id="search" type="search" placeholder="Cerca per nome o nota…" aria-label="Cerca">
-    <div class="dz" data-t="" id="unassigned"></div>
-  </section>
-  <section class="view" id="vT">
-    <div class="vh"><h2>Tavoli</h2><button class="pri" data-act="tnew">+ Nuovo tavolo</button></div>
-    <p class="hint" id="tHint"></p>
-    <div id="tables"></div>
-  </section>
-  <section class="view" id="vI">
-    <div class="vh"><h2>Intolleranze e note <span class="cap" id="iCount"></span></h2><button data-act="ccat">Categorie</button></div>
-    <p class="hint" id="iInfo"></p>
-    <div class="isum" id="iSum"></div>
-    <div class="row" style="margin:8px 0"><button class="pri" data-act="sugall" id="sugAll" hidden></button></div>
-    <input id="isearch" type="search" placeholder="Cerca per nome, nota o intolleranza…" aria-label="Cerca nelle note">
-    <div id="iList"></div>
-  </section>
-</main>
-<nav class="tabs" aria-label="Sezioni">
-  <button class="on" data-act="tab" data-v="vG">Invitati<span id="tbG"></span></button>
-  <button data-act="tab" data-v="vT">Tavoli<span id="tbT"></span></button>
-  <button data-act="tab" data-v="vI">Intolleranze<span id="tbI"></span></button>
-</nav>
+    <header>
+        <div class="ttl">
+            <h1>Invitati e tavoli</h1>
+            <div class="stats" id="stats"></div>
+            <div class="stats" id="dbchip"></div>
+        </div>
+        <button data-act="menu" id="menuBtn">Menu</button>
+    </header>
+    <main>
+        <section class="view on" id="vG">
+            <div class="vh">
+                <h2>
+                    <span id="gTitle">Senza tavolo</span>
+                    <span class="cap" id="ucount"></span>
+                </h2>
+                <button class="pri" data-act="gnew">+ Nuovo invitato</button>
+            </div>
+            <div class="row" style="margin:0 0 8px">
+                <button data-act="flt" data-v="un" id="fUn" class="pri">Senza tavolo</button>
+                <button data-act="flt" data-v="all" id="fAll">Tutti gli invitati</button>
+            </div>
+            <input id="search" type="search" placeholder="Cerca per nome o nota…" aria-label="Cerca">
+            <div class="dz" data-t="" id="unassigned"></div>
+        </section>
+        <section class="view" id="vT">
+            <div class="vh">
+                <h2>Tavoli</h2>
+                <button class="pri" data-act="tnew">+ Nuovo tavolo</button>
+            </div>
+            <p class="hint" id="tHint"></p>
+            <div id="tables"></div>
+        </section>
+        <section class="view" id="vI">
+            <div class="vh">
+                <h2>
+                    Intolleranze e note 
+                    <span class="cap" id="iCount"></span>
+                </h2>
+                <button data-act="ccat">Categorie</button>
+            </div>
+            <p class="hint" id="iInfo"></p>
+            <div class="isum" id="iSum"></div>
+            <div class="row" style="margin:8px 0">
+                <button class="pri" data-act="sugall" id="sugAll" hidden></button>
+            </div>
+            <input id="isearch" type="search" placeholder="Cerca per nome, nota o intolleranza…" aria-label="Cerca nelle note">
+            <div id="iList"></div>
+        </section>
+        <section class="view" id="vD">
+            <div id="dLock" hidden class="tot" style="text-align:center;max-width:420px;margin:30px auto">
+                <h2>Sezione protetta</h2>
+                <p class="hint">Inserisci la password per vedere i doni.</p>
+                <input id="dPw" type="password" inputmode="numeric" autocomplete="off" placeholder="Password" aria-label="Password" style="text-align:center">
+                <div class="row">
+                    <button class="pri" data-act="gf-unlock">Sblocca</button>
+                </div>
+                <div class="hint" id="dPwErr" role="alert"></div>
+            </div>
+            <div id="dBody">
+                <div class="vh">
+                    <h2>
+                        Doni 
+                        <span class="cap" id="dCount"></span>
+                    </h2>
+                    <div class="acts">
+                        <button data-act="gf-lock">Blocca</button>
+                        <button data-act="gf-extra">+ Dono extra</button>
+                        <button class="pri" data-act="gf-new">+ Nuovo dono</button>
+                    </div>
+                </div>
+                <p class="hint" id="dInfo"></p>
+                <div class="isum" id="dSum"></div>
+                <input id="dsearch" type="search" placeholder="Cerca per invitato, nome o nota…" aria-label="Cerca nei doni">
+                <div id="dList"></div>
+                <div id="dTot"></div>
+            </div>
+        </section>
+    </main>
+    <nav class="tabs" aria-label="Sezioni">
+        <button class="on" data-act="tab" data-v="vG">
+            Invitati
+            <span id="tbG"></span>
+        </button>
+        <button data-act="tab" data-v="vT">
+            Tavoli
+            <span id="tbT"></span>
+        </button>
+        <button data-act="tab" data-v="vI">
+            Intolleranze
+            <span id="tbI"></span>
+        </button>
+        <button data-act="tab" data-v="vD">
+            Doni
+            <span id="tbD"></span>
+        </button>
+    </nav>
 
-<div class="sh" id="sMenu" hidden role="dialog" aria-label="Menu">
-  <div class="bd" data-close></div>
-  <div class="pn">
-    <div class="ph"><h2>Menu</h2><button data-close aria-label="Chiudi">Chiudi</button></div>
-    <h3>Capienza dei tavoli rotondi</h3>
-    <div class="row2">
-      <label>Minimo<input id="cMin" type="number" inputmode="numeric" min="1" max="16"></label>
-      <label>Massimo<input id="cMax" type="number" inputmode="numeric" min="1" max="16"></label>
+    <div class="sh" id="sMenu" hidden role="dialog" aria-label="Menu">
+        <div class="bd" data-close></div>
+        <div class="pn">
+            <div class="ph">
+                <h2>Menu</h2>
+                <button data-close aria-label="Chiudi">Chiudi</button>
+            </div>
+            <h3>Capienza dei tavoli rotondi</h3>
+            <div class="row2">
+                <label>
+                    Minimo
+                    <input id="cMin" type="number" inputmode="numeric" min="1" max="16">
+                </label>
+                <label>
+                    Massimo
+                    <input id="cMax" type="number" inputmode="numeric" min="1" max="16">
+                </label>
+            </div>
+            <p class="hint">Se al tavolo c’è un bambino, si può superare il massimo di 1 posto.</p>
+            <h3>Importa gli invitati</h3>
+            <label class="chk">
+                <input type="checkbox" id="replace" checked>
+                 Sostituisci la lista attuale con quella importata
+            </label>
+            <label class="drop" for="file" id="fileDrop">Tocca per scegliere un file Word (.docx) o CSV</label>
+            <input type="file" id="file" accept=".docx,.csv,.tsv,.txt,.pages" hidden>
+            <p class="hint">
+                <b>Da Pages:</b>
+                 esporta in Word (su iPhone: ••• → Esporta → Word) e caricalo qui, oppure copia la tabella e incollala qui sotto.
+            </p>
+            <textarea id="paste" placeholder="Oppure incolla qui la tabella (nome, tavolo, note…)"></textarea>
+            <div class="row">
+                <button id="pasteGo">Importa il testo incollato</button>
+            </div>
+            <p class="hint">
+                Colonne lette: 
+                <b>#</b>
+                 (solo conteggio; “S” = sposi, non viene mostrato), 
+                <b>Cognome e Nome</b>
+                , 
+                <b>Tavolo</b>
+                 (se compilata, crea i tavoli e assegna gli invitati), 
+                <b>Note</b>
+                 (menù, intolleranze…). Se togli la spunta “Sostituisci”, chi è già in lista viene aggiornato, non duplicato.
+            </p>
+            <div id="msg" role="status"></div>
+            <h3>Esporta</h3>
+            <button class="pri wide" id="pdfAll">Scarica il PDF riepilogativo</button>
+            <button class="wide" id="pdfTables" style="margin-top:8px">Tutti i tavoli in un unico PDF (un tavolo per pagina)</button>
+            <button class="wide" data-act="lst" style="margin-top:8px">Lista completa (PDF o CSV)…</button>
+            <button class="wide" data-act="mmsg" style="margin-top:8px">Messaggio da inviare con menù e intolleranze</button>
+            <h3>Database</h3>
+            <div class="stats" id="dbst"></div>
+            <h3>Azioni irreversibili</h3>
+            <button class="dg wide" id="reset">Cancella tutti i dati</button>
+        </div>
     </div>
-    <p class="hint">Se al tavolo c’è un bambino, si può superare il massimo di 1 posto.</p>
-    <h3>Importa gli invitati</h3>
-    <label class="chk"><input type="checkbox" id="replace" checked> Sostituisci la lista attuale con quella importata</label>
-    <label class="drop" for="file" id="fileDrop">Tocca per scegliere un file Word (.docx) o CSV</label>
-    <input type="file" id="file" accept=".docx,.csv,.tsv,.txt,.pages" hidden>
-    <p class="hint"><b>Da Pages:</b> esporta in Word (su iPhone: ••• → Esporta → Word) e caricalo qui, oppure copia la tabella e incollala qui sotto.</p>
-    <textarea id="paste" placeholder="Oppure incolla qui la tabella (nome, tavolo, note…)"></textarea>
-    <div class="row"><button id="pasteGo">Importa il testo incollato</button></div>
-    <p class="hint">Colonne lette: <b>#</b> (solo conteggio; “S” = sposi, non viene mostrato), <b>Cognome e Nome</b>, <b>Tavolo</b> (se compilata, crea i tavoli e assegna gli invitati), <b>Note</b> (menù, intolleranze…). Se togli la spunta “Sostituisci”, chi è già in lista viene aggiornato, non duplicato.</p>
-    <div id="msg" role="status"></div>
-    <h3>Esporta</h3>
-    <button class="pri wide" id="pdfAll">Scarica il PDF riepilogativo</button>
-    <button class="wide" id="pdfTables" style="margin-top:8px">Tutti i tavoli in un unico PDF (un tavolo per pagina)</button>
-    <button class="wide" data-act="lst" style="margin-top:8px">Lista completa (PDF o CSV)…</button>
-    <button class="wide" data-act="mmsg" style="margin-top:8px">Messaggio da inviare con menù e intolleranze</button>
-    <h3>Database</h3>
-    <div class="stats" id="dbst"></div>
-    <h3>Azioni irreversibili</h3>
-    <button class="dg wide" id="reset">Cancella tutti i dati</button>
-  </div>
-</div>
-<div class="sh" id="sDyn" hidden role="dialog">
-  <div class="bd" data-close></div>
-  <div class="pn" id="dynBody"></div>
-</div>
-<div id="toast" role="status"></div>
-<script>
-const $=s=>document.querySelector(s);
-let S={guests:[],tables:[]},editing=null,confirmReset=false,rev=0,D={rev:-1};
-const COL=new Intl.Collator("it",{numeric:true});
-/* ordine fisso: tavolo sposi, poi gli altri in ordine, ultimo il tavolo staff */
-const isSp=t=>!!t.sp||/\bsposi\b/i.test(t.name||"");
-const isStaff=t=>!isSp(t)&&(!!t.staff||/\bstaff\b/i.test(t.name||""));
-const trank=t=>isSp(t)?0:isStaff(t)?2:1;
-const tcmp=(a,b)=>trank(a)-trank(b)||COL.compare(a.name,b.name);
-const gcmp=(a,b)=>COL.compare(a.name,b.name);
-try{const x=JSON.parse(localStorage.getItem("inv-tavoli")||"null");if(x&&x.guests)S=x}catch(e){}
-/* ====== DATABASE FISSO ======
-   Incolla qui sotto Project URL e chiave "anon public" di Supabase.
-   Non esiste più nessun pulsante per cambiarli o scollegarli. */
-const CFG=Object.freeze({url:"https://etldmvxzjkfwjsrxqlag.supabase.co",key:"sb_publishable_rh6W-ouOQue8cX15znMhSA_FACBm_yI"});
-try{localStorage.removeItem("inv-cfg")}catch(e){}
-const DB_OK=/^https:\/\/.+/.test(CFG.url)&&!CFG.url.includes("INSERISCI")&&!CFG.key.includes("INSERISCI")&&CFG.key.length>20;
-const TBL="matrimonio_stato",ROW="principale";let cloudTimer=null;
-const dbst=(t,bad)=>{$("#dbst").textContent=t;$("#dbchip").textContent=(DB_OK&&!bad?"☁ ":"⚠ ")+t};
-const hdr=()=>{const h={apikey:CFG.key,"Content-Type":"application/json"};if(CFG.key.startsWith("eyJ"))h.Authorization="Bearer "+CFG.key;return h};
-let pT=null;
-const persist=()=>{pT=null;try{localStorage.setItem("inv-tavoli",JSON.stringify(S))}catch(e){if(!persist.w){persist.w=1;setTimeout(()=>toast("Memoria del browser non disponibile: i dati restano solo nel database"),0)}}};
-let lastTs=null,pend=false,retryT=null;
-const save=()=>{rev++;pend=true;clearTimeout(pT);pT=setTimeout(persist,200);clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudSave(),900)};
-const flush=()=>{if(pT){clearTimeout(pT);persist()}if(cloudTimer){clearTimeout(cloudTimer);cloudTimer=null;cloudSave(true)}};
-addEventListener("pagehide",flush);
-const errTxt=async r=>{let m="";try{const j=await r.json();m=j.message||j.hint||""}catch(e){}return r.status+(m?" – "+m:"")};
-async function cloudSave(ka){
-  if(!DB_OK)return;
-  clearTimeout(retryT);const r0=rev,ts=new Date().toISOString(),body=JSON.stringify({id:ROW,data:S,updated_at:ts});
-  try{dbst("Salvataggio in corso…");
-    const r=await fetch(`${CFG.url}/rest/v1/${TBL}?on_conflict=id`,{method:"POST",headers:{...hdr(),Prefer:"resolution=merge-duplicates,return=minimal"},keepalive:!!ka&&body.length<60000,body});
-    if(!r.ok)throw new Error(await errTxt(r));
-    lastTs=ts;if(rev===r0)pend=false;
-    dbst("Tutto salvato ✓");
-  }catch(e){dbst("Salvataggio non riuscito ("+(e.message||"rete")+"). Riprovo automaticamente: tieni aperta la pagina.",true);retryT=setTimeout(()=>cloudSave(),8000)}
-}
-async function cloudLoad(){
-  if(!DB_OK){dbst("Database non configurato nel file: i dati restano solo in questo browser.");return}
-  try{dbst("Sincronizzazione in corso…");
-    const r=await fetch(`${CFG.url}/rest/v1/${TBL}?id=eq.${ROW}&select=data,updated_at`,{headers:hdr()});
-    if(!r.ok)throw new Error(await errTxt(r));
-    const j=await r.json();
-    const remote=j.length&&j[0].data&&j[0].data.guests?j[0].data:null;
-    if(remote&&(remote.guests.length||remote.tables.length||!(S.guests.length||S.tables.length))){
-      S=remote;lastTs=j[0].updated_at;rev++;pend=false;ensureCats();editing=null;try{localStorage.setItem("inv-tavoli",JSON.stringify(S))}catch(e){}
-      render();dbst("Dati sincronizzati ✓");
-    }else await cloudSave();
-  }catch(e){dbst("Database non raggiungibile ("+(e.message||"rete")+").",true)}
-}
-/* tornando sulla pagina, se nessuno ha modifiche in sospeso, ricarica quanto salvato da altri dispositivi */
-async function cloudRefresh(){
-  if(!DB_OK||pend||cloudTimer||sh||pT)return;
-  try{const r=await fetch(`${CFG.url}/rest/v1/${TBL}?id=eq.${ROW}&select=data,updated_at`,{headers:hdr()});
-    if(!r.ok)return;const j=await r.json();
-    if(j.length&&j[0].data&&j[0].data.guests&&j[0].updated_at!==lastTs&&!pend&&!cloudTimer&&!sh&&!pT){
-      S=j[0].data;lastTs=j[0].updated_at;rev++;ensureCats();editing=null;try{localStorage.setItem("inv-tavoli",JSON.stringify(S))}catch(e){}
-      render();dbst("Aggiornato con le ultime modifiche ✓")}
-  }catch(e){}
-}
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush();else cloudRefresh()});
-const uid=()=>Math.random().toString(36).slice(2,9);
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const NEG=/\b(no|senza|evita|evitare|non mangia|niente)\s+(carne|pesce|maiale)\b/gi;
-const TAGS=[
-["Bambino",/bambin|\bkid|baby|bimb/i,0,"k"],
-["Neonato / seggiolone",/neonat|seggiolon/i,0,"k"],
-["Carne",/\bcarne\b/i,0,"m"],
-["Pesce",/\bpesce\b/i,0,"m"],
-["Vegetariano",/vegetarian/i,0,"m"],
-["Vegano",/vegan/i,0,"m"],
-["Celiaco / senza glutine",/celiac|glutin/i,1,"i"],
-["Senza lattosio",/lattos/i,1,"i"],
-["Frutta a guscio / arachidi",/\bnoci\b|\bnoce\b|nocciol|mandorl|arachid|pistacch|guscio/i,1,"i"],
-["Crostacei / molluschi",/crostace|frutti di mare|gamber|mollusch|cozz|vongol|scamp/i,1,"i"],
-["Uova",/\buov/i,1,"i"],
-["Soia",/\bsoia\b/i,1,"i"],
-["Nichel",/nichel/i,1,"i"],
-["Diabete",/diabet/i,1,"i"],
-["Altra allergia / intolleranza",/(?!)/,1,"i"]
-];
-const GEN=TAGS[TAGS.length-1];
-const _tc=new Map();
-const tagsOf=n=>{n=n||"";let r=_tc.get(n);if(r)return r;const c=n.replace(NEG," ");
-  r=TAGS.filter(t=>t!==GEN&&t[1].test(t[3]==="m"?c:n));
-  if(/allergi|intoller/i.test(n)&&!r.some(t=>t[3]==="i"))r.push(GEN);
-  if(_tc.size>3000)_tc.clear();_tc.set(n,r);return r};
-const FILL=/(^|\s)(menu|menù|di|il|la|lo|per|con|da|a|al|alla|allergia|allergico|allergica|intolleranza|intollerante|solo|senza|no|non)(?=\s|$)/gi;
-const restOf=n=>{n=n||"";const neg=(n.match(NEG)||[]).map(x=>x.replace(/\s+/g," ").trim());let t=n.replace(NEG,"|");
-  TAGS.forEach(x=>{if(x!==GEN)t=t.replace(new RegExp(x[1].source,"gi"),"|")});
-  const ok=x=>/[a-zà-ù]{3,}/i.test(x);
-  return[...neg,...t.split(/[|·,;\/+\n()]+|\s+e\s+/i).map(x=>x.replace(FILL," ").replace(FILL," ").replace(/\s+/g," ").trim()).filter(ok)]};
-function getD(){
-  if(D.rev===rev)return D;
-  const by=new Map(),tm=new Map(),cm=new Map();
-  S.tables.forEach(t=>{tm.set(t.id,t);by.set(t.id,[])});
-  (S.cats||[]).forEach(c=>cm.set(c.id,c));
-  S.guests.forEach(g=>{const a=by.get(g.table);if(a)a.push(g)});
-  by.forEach(a=>a.sort(gcmp));
-  return D={rev,by,tm,cm,st:new Map(),sg:new Map(),h:new Map()};
-}
-const cnt=id=>(getD().by.get(id)||[]).length;
-const tblOf=g=>g.table?getD().tm.get(g.table):undefined;
-function hay(g,none){const d=getD(),k=g.id+(none?"1":"0");let r=d.h.get(k);
-  if(r===undefined){const t=tblOf(g);r=(g.name+" "+(g.notes||"")+" "+(t?t.name:none||"")+" "+ints(g).map(c=>c.name).join(" ")).toLowerCase();d.h.set(k,r)}return r}
-const msg=t=>{$("#msg").textContent=t};
+    <div class="sh" id="sDyn" hidden role="dialog">
+        <div class="bd" data-close></div>
+        <div class="pn" id="dynBody"></div>
+    </div>
+    <div id="toast" role="status"></div>
+    <script>
+    const $ = s => document.querySelector(s);
+    let S = {
+            guests: [],
+            tables: []
+        },
+        editing = null,
+        confirmReset = false,
+        rev = 0,
+        D = {
+            rev: -1
+        };
+    const COL = new Intl.Collator("it", {
+        numeric: true
+    });
+    /* ordine fisso: tavolo sposi, poi gli altri in ordine, ultimo il tavolo staff */
+    const isSp = t => !!t.sp || /\bsposi\b/i.test(t.name || "");
+    const isStaff = t => !isSp(t) && (!!t.staff || /\bstaff\b/i.test(t.name || ""));
+    const trank = t => isSp(t) ? 0 : isStaff(t) ? 2 : 1;
+    const tcmp = (a, b) => trank(a) - trank(b) || COL.compare(a.name, b.name);
+    const gcmp = (a, b) => COL.compare(a.name, b.name);
+    try {
+        const x = JSON.parse(localStorage.getItem("inv-tavoli") || "null");
+        if (x && x.guests)
+            S = x
+    } catch (e) {}
+    /* ====== DATABASE FISSO ======
+       Incolla qui sotto Project URL e chiave "anon public" di Supabase.
+       Non esiste più nessun pulsante per cambiarli o scollegarli. */
+    const CFG = Object.freeze({
+        url: "https://etldmvxzjkfwjsrxqlag.supabase.co",
+        key: "sb_publishable_rh6W-ouOQue8cX15znMhSA_FACBm_yI"
+    });
+    try {
+        localStorage.removeItem("inv-cfg")
+    } catch (e) {}
+    const DB_OK = /^https:\/\/.+/.test(CFG.url) && !CFG.url.includes("INSERISCI") && !CFG.key.includes("INSERISCI") && CFG.key.length > 20;
+    const TBL = "matrimonio_stato",
+        ROW = "principale";
+    let cloudTimer = null;
+    const dbst = (t, bad) => {
+        $("#dbst").textContent = t;
+        $("#dbchip").textContent = (DB_OK && !bad ? "☁ " : "⚠ ") + t
+    };
+    const hdr = () => {
+        const h = {
+            apikey: CFG.key,
+            "Content-Type": "application/json"
+        };
+        if (CFG.key.startsWith("eyJ"))
+            h.Authorization = "Bearer " + CFG.key;
+        return h
+    };
+    let pT = null;
+    const persist = () => {
+        pT = null;
+        try {
+            localStorage.setItem("inv-tavoli", JSON.stringify(S))
+        } catch (e) {
+            if (!persist.w) {
+                persist.w = 1;
+                setTimeout(() => toast("Memoria del browser non disponibile: i dati restano solo nel database"), 0)
+            }
+        }
+    };
+    let lastTs = null,
+        pend = false,
+        retryT = null;
+    const save = () => {
+        rev++;
+        pend = true;
+        clearTimeout(pT);
+        pT = setTimeout(persist, 200);
+        clearTimeout(cloudTimer);
+        cloudTimer = setTimeout(() => cloudSave(), 900)
+    };
+    const flush = () => {
+        if (pT) {
+            clearTimeout(pT);
+            persist()
+        }
+        if (cloudTimer) {
+            clearTimeout(cloudTimer);
+            cloudTimer = null;
+            cloudSave(true)
+        }
+    };
+    addEventListener("pagehide", flush);
+    const errTxt = async r => {
+        let m = "";
+        try {
+            const j = await r.json();
+            m = j.message || j.hint || ""
+        } catch (e) {}
+        return r.status + (m ? " – " + m : "")
+    };
+    async function cloudSave(ka) {
+        if (!DB_OK)
+            return;
+        clearTimeout(retryT);
+        const r0 = rev,
+            ts = new Date().toISOString(),
+            body = JSON.stringify({
+                id: ROW,
+                data: S,
+                updated_at: ts
+            });
+        try {
+            dbst("Salvataggio in corso…");
+            const r = await fetch(`${CFG.url}/rest/v1/${TBL}?on_conflict=id`, {
+                method: "POST",
+                headers: {
+                    ...hdr(),
+                    Prefer: "resolution=merge-duplicates,return=minimal"
+                },
+                keepalive: !!ka && body.length < 60000,
+                body
+            });
+            if (!r.ok)
+                throw new Error(await errTxt(r));
+            lastTs = ts;
+            if (rev === r0)
+                pend = false;
+            dbst("Tutto salvato ✓");
+        } catch (e) {
+            dbst("Salvataggio non riuscito (" + (e.message || "rete") + "). Riprovo automaticamente: tieni aperta la pagina.", true);
+            retryT = setTimeout(() => cloudSave(), 8000)
+        }
+    }
+    async function cloudLoad() {
+        if (!DB_OK) {
+            dbst("Database non configurato nel file: i dati restano solo in questo browser.");
+            return
+        }
+        try {
+            dbst("Sincronizzazione in corso…");
+            const r = await fetch(`${CFG.url}/rest/v1/${TBL}?id=eq.${ROW}&select=data,updated_at`, {
+                headers: hdr()
+            });
+            if (!r.ok)
+                throw new Error(await errTxt(r));
+            const j = await r.json();
+            const remote = j.length && j[0].data && j[0].data.guests ? j[0].data : null;
+            if (remote && (remote.guests.length || remote.tables.length || !(S.guests.length || S.tables.length))) {
+                S = remote;
+                lastTs = j[0].updated_at;
+                rev++;
+                pend = false;
+                ensureCats();
+                editing = null;
+                try {
+                    localStorage.setItem("inv-tavoli", JSON.stringify(S))
+                } catch (e) {}
+                render();
+                dbst("Dati sincronizzati ✓");
+            } else
+                await cloudSave();
+        } catch (e) {
+            dbst("Database non raggiungibile (" + (e.message || "rete") + ").", true)
+        }
+    }
+    /* tornando sulla pagina, se nessuno ha modifiche in sospeso, ricarica quanto salvato da altri dispositivi */
+    async function cloudRefresh() {
+        if (!DB_OK || pend || cloudTimer || sh || pT)
+            return;
+        try {
+            const r = await fetch(`${CFG.url}/rest/v1/${TBL}?id=eq.${ROW}&select=data,updated_at`, {
+                headers: hdr()
+            });
+            if (!r.ok)
+                return;
+            const j = await r.json();
+            if (j.length && j[0].data && j[0].data.guests && j[0].updated_at !== lastTs && !pend && !cloudTimer && !sh && !pT) {
+                S = j[0].data;
+                lastTs = j[0].updated_at;
+                rev++;
+                ensureCats();
+                editing = null;
+                try {
+                    localStorage.setItem("inv-tavoli", JSON.stringify(S))
+                } catch (e) {}
+                render();
+                dbst("Aggiornato con le ultime modifiche ✓")
+            }
+        } catch (e) {}
+    }
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden")
+            flush();
+        else
+            cloudRefresh()
+    });
+    const uid = () => Math.random().toString(36).slice(2, 9);
+    const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;"
+    }[c]));
+    const NEG = /\b(no|senza|evita|evitare|non mangia|niente)\s+(carne|pesce|maiale)\b/gi;
+    const TAGS = [
+    ["Bambino", /bambin|\bkid|baby|bimb/i, 0, "k"],
+    ["Neonato / seggiolone", /neonat|seggiolon/i, 0, "k"],
+    ["Carne", /\bcarne\b/i, 0, "m"],
+    ["Pesce", /\bpesce\b/i, 0, "m"],
+    ["Vegetariano", /vegetarian/i, 0, "m"],
+    ["Vegano", /vegan/i, 0, "m"],
+    ["Celiaco / senza glutine", /celiac|glutin/i, 1, "i"],
+    ["Senza lattosio", /lattos/i, 1, "i"],
+    ["Frutta a guscio / arachidi", /\bnoci\b|\bnoce\b|nocciol|mandorl|arachid|pistacch|guscio/i, 1, "i"],
+    ["Crostacei / molluschi", /crostace|frutti di mare|gamber|mollusch|cozz|vongol|scamp/i, 1, "i"],
+    ["Uova", /\buov/i, 1, "i"],
+    ["Soia", /\bsoia\b/i, 1, "i"],
+    ["Nichel", /nichel/i, 1, "i"],
+    ["Diabete", /diabet/i, 1, "i"],
+    ["Altra allergia / intolleranza", /(?!)/, 1, "i"]
+    ];
+    const GEN = TAGS[TAGS.length - 1];
+    const _tc = new Map();
+    const tagsOf = n => {
+        n = n || "";
+        let r = _tc.get(n);
+        if (r)
+            return r;
+        const c = n.replace(NEG, " ");
+        r = TAGS.filter(t => t !== GEN && t[1].test(t[3] === "m" ? c : n));
+        if (/allergi|intoller/i.test(n) && !r.some(t => t[3] === "i"))
+            r.push(GEN);
+        if (_tc.size > 3000)
+            _tc.clear();
+        _tc.set(n, r);
+        return r
+    };
+    const FILL = /(^|\s)(menu|menù|di|il|la|lo|per|con|da|a|al|alla|allergia|allergico|allergica|intolleranza|intollerante|solo|senza|no|non)(?=\s|$)/gi;
+    const restOf = n => {
+        n = n || "";
+        const neg = (n.match(NEG) || []).map(x => x.replace(/\s+/g, " ").trim());
+        let t = n.replace(NEG, "|");
+        TAGS.forEach(x => {
+            if (x !== GEN)
+                t = t.replace(new RegExp(x[1].source, "gi"), "|")
+        });
+        const ok = x => /[a-zà-ù]{3,}/i.test(x);
+        return [...neg, ...t.split(/[|·,;\/+\n()]+|\s+e\s+/i).map(x => x.replace(FILL, " ").replace(FILL, " ").replace(/\s+/g, " ").trim()).filter(ok)]
+    };
+    function getD() {
+        if (D.rev === rev)
+            return D;
+        const by = new Map(),
+            tm = new Map(),
+            cm = new Map();
+        S.tables.forEach(t => {
+            tm.set(t.id, t);
+            by.set(t.id, [])
+        });
+        (S.cats || []).forEach(c => cm.set(c.id, c));
+        S.guests.forEach(g => {
+            const a = by.get(g.table);
+            if (a)
+                a.push(g)
+        });
+        by.forEach(a => a.sort(gcmp));
+        const gf = new Map();
+        (S.gifts || []).forEach(x => (x.guests || []).forEach(id => {
+            if (!gf.has(id))
+                gf.set(id, []);
+            gf.get(id).push(x)
+        }));
+        return D = {
+            rev,
+            by,
+            tm,
+            cm,
+            gf,
+            st: new Map(),
+            sg: new Map(),
+            h: new Map()
+        };
+    }
+    const cnt = id => (getD().by.get(id) || []).length;
+    const tblOf = g => g.table ? getD().tm.get(g.table) : undefined;
+    function hay(g, none) {
+        const d = getD(),
+            k = g.id + (none ? "1" : "0");
+        let r = d.h.get(k);
+        if (r === undefined) {
+            const t = tblOf(g);
+            r = (g.name + " " + (g.notes || "") + " " + (t ? t.name : none || "") + " " + ints(g).map(c => c.name).join(" ")).toLowerCase();
+            d.h.set(k, r)
+        }
+        return r
+    }
+    const msg = t => {
+        $("#msg").textContent = t
+    };
 
-/* ---------- Intolleranze: categorie manuali ---------- */
-const PAL=[340,210,28,265,185,48,0,300,235,15,95,152];
-const nrm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
-function ensureCats(){
-  if(!Array.isArray(S.cats)){
-    S.cats=TAGS.filter(t=>t[3]==="i"&&t!==GEN).map((t,i)=>({id:uid(),name:t[0],h:PAL[i%PAL.length],rx:t[1].source}));
-    try{localStorage.setItem("inv-tavoli",JSON.stringify(S))}catch(e){}
-  }
-}
-const ints=g=>{const m=getD().cm;return(g.intol||[]).map(id=>m.get(id)).filter(Boolean)};
-const hasCat=(g,id)=>(g.intol||[]).includes(id);
-const catCount=c=>S.guests.filter(g=>hasCat(g,c.id)).length;
-const ib=(c,x)=>`<span class="ib ${x||""}" style="--h:${c.h}">${esc(c.name)}</span>`;
-/* suggerimenti (mai applicati da soli): categoria con parola chiave presente nella nota */
-const RXC=new Map();
-const rxOf=x=>{let r=RXC.get(x);if(r===undefined){try{r=new RegExp(x,"i")}catch(e){r=null}RXC.set(x,r)}return r};
-function sugg(g){
-  const d=getD();let r=d.sg.get(g.id);if(r)return r;
-  const n=g.notes||"";r=[];
-  if(n.trim()){const nn=nrm(n);r=S.cats.filter(c=>{if(hasCat(g,c.id))return false;const x=c.rx&&rxOf(c.rx);if(x&&x.test(n))return true;const k=nrm(c.name);return k.length>=4&&nn.includes(k)})}
-  d.sg.set(g.id,r);return r;
-}
-/* la nota contiene ancora qualcosa oltre a menù/bambino? */
-function resid(n){
-  let t=(n||"").replace(NEG," ");
-  TAGS.forEach(x=>{if(x[3]!=="i")t=t.replace(new RegExp(x[1].source,"gi")," ")});
-  t=t.replace(FILL," ").replace(FILL," ");
-  return /[a-zà-ù]{3,}/i.test(t);
-}
-/* "ok" = intolleranza assegnata · "todo" = nota da classificare · "none" = solo nota/menù · "" = nessuna nota */
-function status(g){const d=getD();let r=d.st.get(g.id);if(r===undefined){r=stat0(g);d.st.set(g.id,r)}return r}
-function stat0(g){
-  if(ints(g).length)return"ok";
-  if(isNeo(g))return(g.notes||"").trim()?"none":"";
-  if(!(g.notes||"").trim())return"";
-  if(g.noInt)return"none";
-  if(sugg(g).length||/allergi|intoller/i.test(g.notes)||resid(g.notes))return"todo";
-  return"none";
-}
-function addCat(name){
-  name=String(name||"").replace(/\s+/g," ").trim();if(!name)return null;
-  name=name[0].toUpperCase()+name.slice(1);
-  const ex=S.cats.find(c=>nrm(c.name)===nrm(name));
-  if(ex){toast(`«${ex.name}» esiste già: uso quella`);return ex}
-  const used=S.cats.map(c=>c.h),h=PAL.find(x=>!used.includes(x));
-  const c={id:uid(),name,h:h===undefined?PAL[S.cats.length%PAL.length]:h,rx:""};
-  S.cats.push(c);return c;
-}
-function setCat(g,id,on){g.intol=(g.intol||[]).filter(x=>x!==id);if(on){g.intol.push(id);g.noInt=false}}
-function tblBadges(l){
-  const out=[];
-  S.cats.forEach(c=>{const n=l.filter(g=>hasCat(g,c.id)).length;if(n)out.push(`<span class="ib" style="--h:${c.h}">${esc(c.name)} · ${n}</span>`)});
-  const m={};l.forEach(g=>{const k=isNeo(g)?"Neonato / seggiolone":menuOf(g);m[k]=(m[k]||0)+1});
-  Object.entries(m).forEach(([k,v])=>out.push(`<span class="tag">${esc(k)} · ${v}</span>`));
-  const td=l.filter(g=>status(g)==="todo").length;if(td)out.push(`<span class="ib todo">? ${td} da classificare</span>`);
-  return out.length?`<div class="tbb">${out.join("")}</div>`:"";
-}
-let arm=null;
-function confirmTap(key,b,label){
-  if(arm&&arm.key===key){clearTimeout(arm.t);arm=null;return true}
-  if(arm)clearTimeout(arm.t);
-  arm={key,t:setTimeout(()=>{arm=null;render();renderSheet()},4000)};
-  b.textContent=label||"Sicuro? Tocca ancora";dirtyAll();toast("Tocca di nuovo per confermare");return false;
-}
-let iflt="all";
-function renderI(){
-  const q=($("#isearch").value||"").toLowerCase(),tnm=g=>{const t=tblOf(g);return t?t.name:"senza tavolo"};
-  if(!["all","todo","none"].includes(iflt)&&!S.cats.some(c=>c.id===iflt))iflt="all";
-  const W=S.guests.filter(g=>(g.notes||"").trim()||ints(g).length).map(g=>({g,st:status(g)||"ok"}));
-  const todo=W.filter(x=>x.st==="todo"),none=W.filter(x=>x.st==="none"),sgl=todo.filter(x=>sugg(x.g).length);
-  const withI=W.filter(x=>x.st==="ok").length,tot=S.guests.reduce((a,g)=>a+ints(g).length,0);
-  $("#tbI").textContent=todo.length?`(${todo.length})`:"";
-  $("#iCount").textContent=`(${W.length})`;
-  $("#iInfo").innerHTML=`<b>${withI}</b> invitati con almeno un’intolleranza · <b>${tot}</b> assegnazioni · <b>${todo.length}</b> note da assegnare`;
-  const chip=(v,label,n,cls,st)=>`<button class="ib ibf ${cls||""} ${iflt===v?"sel":""} ${n?"":"zero"}" data-act="iflt" data-v="${v}" ${st||""}>${label} <b>${n}</b></button>`;
-  setHTML($("#iSum"),chip("all","Tutti",W.length,"plain")+chip("todo","Da assegnare",todo.length,"todo")+
-    S.cats.map(c=>chip(c.id,esc(c.name),catCount(c),"",`style="--h:${c.h}"`)).join("")+chip("none","Solo nota",none.length,"plain"));
-  const sa=$("#sugAll");sa.hidden=!sgl.length;sa.textContent=`Applica i suggerimenti (${sgl.length} invitati)`;
-  let L=W.filter(x=>iflt==="all"||(iflt==="todo"||iflt==="none"?x.st===iflt:hasCat(x.g,iflt)));
-  if(q)L=L.filter(x=>hay(x.g,"senza tavolo").includes(q));
-  L.sort((a,b)=>(a.st==="todo"?0:1)-(b.st==="todo"?0:1)||COL.compare(a.g.name,b.g.name));
-  setHTML($("#iList"),L.map(({g,st})=>{
-    const sg=sugg(g);
-    return `<div class="ig ${st}" data-act="aopen" data-id="${g.id}">
-      <div class="igh"><b>${esc(g.name)}</b><span class="n">${esc(tnm(g))}</span><span class="chev">›</span></div>
-      ${g.notes?`<div class="note">${esc(g.notes)}</div>`:""}
-      <div>${ints(g).map(c=>ib(c)).join("")}${st==="todo"?'<span class="ib todo">? da assegnare</span>':""}${st==="none"?'<span class="ib plain">Solo nota</span>':""}${sg.map(c=>`<button class="ib sug" style="--h:${c.h}" data-act="asug" data-c="${c.id}" aria-label="Assegna ${esc(c.name)}">+ ${esc(c.name)}</button>`).join("")}</div>
-    </div>`}).join("")||`<div class="empty" style="grid-column:1/-1">${W.length?"Nessun invitato in questo filtro.":"Nessun invitato ha note. Quando ne aggiungi, compaiono qui."}</div>`);
-}
+    /* ---------- Intolleranze: categorie manuali ---------- */
+    const PAL = [340, 210, 28, 265, 185, 48, 0, 300, 235, 15, 95, 152];
+    const nrm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+    function ensureCats() {
+        if (!Array.isArray(S.gifts))
+            S.gifts = [];
+        if (!Array.isArray(S.cats)) {
+            S.cats = TAGS.filter(t => t[3] === "i" && t !== GEN).map((t, i) => ({
+                id: uid(),
+                name: t[0],
+                h: PAL[i % PAL.length],
+                rx: t[1].source
+            }));
+            try {
+                localStorage.setItem("inv-tavoli", JSON.stringify(S))
+            } catch (e) {}
+        }
+    }
+    const ints = g => {
+        const m = getD().cm;
+        return (g.intol || []).map(id => m.get(id)).filter(Boolean)
+    };
+    const hasCat = (g, id) => (g.intol || []).includes(id);
+    const catCount = c => S.guests.filter(g => hasCat(g, c.id)).length;
+    const ib = (c, x) => `<span class="ib ${x || ""}" style="--h:${c.h}">${esc(c.name)}</span>`;
+    /* suggerimenti (mai applicati da soli): categoria con parola chiave presente nella nota */
+    const RXC = new Map();
+    const rxOf = x => {
+        let r = RXC.get(x);
+        if (r === undefined) {
+            try {
+                r = new RegExp(x, "i")
+            } catch (e) {
+                r = null
+            }
+            RXC.set(x, r)
+        }
+        return r
+    };
+    function sugg(g) {
+        const d = getD();
+        let r = d.sg.get(g.id);
+        if (r)
+            return r;
+        const n = g.notes || "";
+        r = [];
+        if (n.trim()) {
+            const nn = nrm(n);
+            r = S.cats.filter(c => {
+                if (hasCat(g, c.id))
+                    return false;
+                const x = c.rx && rxOf(c.rx);
+                if (x && x.test(n))
+                    return true;
+                const k = nrm(c.name);
+                return k.length >= 4 && nn.includes(k)
+            })
+        }
+        d.sg.set(g.id, r);
+        return r;
+    }
+    /* la nota contiene ancora qualcosa oltre a menù/bambino? */
+    function resid(n) {
+        let t = (n || "").replace(NEG, " ");
+        TAGS.forEach(x => {
+            if (x[3] !== "i")
+                t = t.replace(new RegExp(x[1].source, "gi"), " ")
+        });
+        t = t.replace(FILL, " ").replace(FILL, " ");
+        return /[a-zà-ù]{3,}/i.test(t);
+    }
+    /* "ok" = intolleranza assegnata · "todo" = nota da classificare · "none" = solo nota/menù · "" = nessuna nota */
+    function status(g) {
+        const d = getD();
+        let r = d.st.get(g.id);
+        if (r === undefined) {
+            r = stat0(g);
+            d.st.set(g.id, r)
+        }
+        return r
+    }
+    function stat0(g) {
+        if (ints(g).length)
+            return "ok";
+        if (isNeo(g))
+            return (g.notes || "").trim() ? "none" : "";
+        if (!(g.notes || "").trim())
+            return "";
+        if (g.noInt)
+            return "none";
+        if (sugg(g).length || /allergi|intoller/i.test(g.notes) || resid(g.notes))
+            return "todo";
+        return "none";
+    }
+    function addCat(name) {
+        name = String(name || "").replace(/\s+/g, " ").trim();
+        if (!name)
+            return null;
+        name = name[0].toUpperCase() + name.slice(1);
+        const ex = S.cats.find(c => nrm(c.name) === nrm(name));
+        if (ex) {
+            toast(`«${ex.name}» esiste già: uso quella`);
+            return ex
+        }
+        const used = S.cats.map(c => c.h),
+            h = PAL.find(x => !used.includes(x));
+        const c = {
+            id: uid(),
+            name,
+            h: h === undefined ? PAL[S.cats.length % PAL.length] : h,
+            rx: ""
+        };
+        S.cats.push(c);
+        return c;
+    }
+    function setCat(g, id, on) {
+        g.intol = (g.intol || []).filter(x => x !== id);
+        if (on) {
+            g.intol.push(id);
+            g.noInt = false
+        }
+    }
+    function tblBadges(l) {
+        const out = [];
+        S.cats.forEach(c => {
+            const n = l.filter(g => hasCat(g, c.id)).length;
+            if (n)
+                out.push(`<span class="ib" style="--h:${c.h}">${esc(c.name)} · ${n}</span>`)
+        });
+        const m = {};
+        l.forEach(g => {
+            const k = isNeo(g) ? "Neonato / seggiolone" : menuOf(g);
+            m[k] = (m[k] || 0) + 1
+        });
+        Object.entries(m).forEach(([k, v]) => out.push(`<span class="tag">${esc(k)} · ${v}</span>`));
+        const td = l.filter(g => status(g) === "todo").length;
+        if (td)
+            out.push(`<span class="ib todo">? ${td} da classificare</span>`);
+        return out.length ? `<div class="tbb">${out.join("")}</div>` : "";
+    }
+    let arm = null;
+    function confirmTap(key, b, label) {
+        if (arm && arm.key === key) {
+            clearTimeout(arm.t);
+            arm = null;
+            return true
+        }
+        if (arm)
+            clearTimeout(arm.t);
+        arm = {
+            key,
+            t: setTimeout(() => {
+                arm = null;
+                render();
+                renderSheet()
+            }, 4000)
+        };
+        b.textContent = label || "Sicuro? Tocca ancora";
+        dirtyAll();
+        toast("Tocca di nuovo per confermare");
+        return false;
+    }
+    let iflt = "all";
+    function renderI() {
+        const q = ($("#isearch").value || "").toLowerCase(),
+            tnm = g => {
+                const t = tblOf(g);
+                return t ? t.name : "senza tavolo"
+            };
+        if (!["all", "todo", "none"].includes(iflt) && !S.cats.some(c => c.id === iflt))
+            iflt = "all";
+        const W = S.guests.filter(g => (g.notes || "").trim() || ints(g).length).map(g => ({
+            g,
+            st: status(g) || "ok"
+        }));
+        const todo = W.filter(x => x.st === "todo"),
+            none = W.filter(x => x.st === "none"),
+            sgl = todo.filter(x => sugg(x.g).length);
+        const withI = W.filter(x => x.st === "ok").length,
+            tot = S.guests.reduce((a, g) => a + ints(g).length, 0);
+        $("#tbI").textContent = todo.length ? `(${todo.length})` : "";
+        $("#iCount").textContent = `(${W.length})`;
+        $("#iInfo").innerHTML = `<b>${withI}</b> invitati con almeno un’intolleranza · <b>${tot}</b> assegnazioni · <b>${todo.length}</b> note da assegnare`;
+        const chip = (v, label, n, cls, st) => `<button class="ib ibf ${cls || ""} ${iflt === v ? "sel" : ""} ${n ? "" : "zero"}" data-act="iflt" data-v="${v}" ${st || ""}>${label} <b>${n}</b></button>`;
+        setHTML($("#iSum"), chip("all", "Tutti", W.length, "plain") + chip("todo", "Da assegnare", todo.length, "todo") +
+        S.cats.map(c => chip(c.id, esc(c.name), catCount(c), "", `style="--h:${c.h}"`)).join("") + chip("none", "Solo nota", none.length, "plain"));
+        const sa = $("#sugAll");
+        sa.hidden = !sgl.length;
+        sa.textContent = `Applica i suggerimenti (${sgl.length} invitati)`;
+        let L = W.filter(x => iflt === "all" || (iflt === "todo" || iflt === "none" ? x.st === iflt : hasCat(x.g, iflt)));
+        if (q)
+            L = L.filter(x => hay(x.g, "senza tavolo").includes(q));
+        L.sort((a, b) => (a.st === "todo" ? 0 : 1) - (b.st === "todo" ? 0 : 1) || COL.compare(a.g.name, b.g.name));
+        setHTML($("#iList"), L.map(({g, st}) => {
+            const sg = sugg(g);
+            return `<div class="ig ${st}" data-act="aopen" data-id="${g.id}">
+                  <div class="igh"><b>${esc(g.name)}</b><span class="n">${esc(tnm(g))}</span><span class="chev">›</span></div>
+                  ${g.notes ? `<div class="note">${esc(g.notes)}</div>` : ""}
+                  <div>${ints(g).map(c => ib(c)).join("")}${st === "todo" ? '<span class="ib todo">? da assegnare</span>' : ""}${st === "none" ? '<span class="ib plain">Solo nota</span>' : ""}${sg.map(c => `<button class="ib sug" style="--h:${c.h}" data-act="asug" data-c="${c.id}" aria-label="Assegna ${esc(c.name)}">+ ${esc(c.name)}</button>`).join("")}</div>
+                </div>`
+        }).join("") || `<div class="empty" style="grid-column:1/-1">${W.length ? "Nessun invitato in questo filtro." : "Nessun invitato ha note. Quando ne aggiungi, compaiono qui."}</div>`);
+    }
 
-/* ---------- Import ---------- */
-const NAMEH=/^(cognome|nome|invitat|ospite|nominativo)/,NUMH=/^(#|n[.°º]?$|n[.°º]|nr|num)/,TABH=/^tavol/;
-const normT=v=>String(v).toLowerCase().replace(/^\s*tavolo\s*/,"").replace(/^t(?=\d+$)/,"").replace(/\s+/g," ").trim();
-let lastImp="";
-function importRows(rows,replace){
-  rows=rows.map(r=>r.map(c=>(c||"").replace(/\s+/g," ").trim())).filter(r=>r.some(Boolean));
-  if(!rows.length)return 0;
-  if(replace){S.guests=[];S.tables=[]}
-  const isH=r=>r.some(c=>NAMEH.test(c.toLowerCase()));
-  const mk=r=>{const m={n:[],t:-1,u:-1,o:[]};r.forEach((c,i)=>{c=c.toLowerCase();if(NAMEH.test(c))m.n.push(i);else if(TABH.test(c))m.t=i;else if(NUMH.test(c))m.u=i;else m.o.push(i)});return m};
-  const w=Math.max(...rows.map(r=>r.length));
-  let M=null;
-  if(!rows.slice(0,8).some(isH)){
-    M=rows[0].length>=3&&/^(\d+|s)$/i.test(rows[0][0])?{u:0,n:[1],t:2,o:[...Array(w).keys()].slice(3)}:{u:-1,n:[0],t:-1,o:[...Array(w).keys()].slice(1)};
-  }
-  let add=0,upd=0,made=0,placed=0,spouses=0;const seen=new Set();
-  const tbl=v=>{const k=normT(v||"");if(!k||/^[-–—]+$/.test(k))return null;let t=S.tables.find(x=>normT(x.name)===k);
-    if(!t){t={id:uid(),name:/^\d+$/.test(k)?`Tavolo ${k}`:v,seats:0};S.tables.push(t);made++}return t.id};
-  rows.forEach(r=>{
-    if(isH(r)){M=mk(r);return}
-    if(!M)return;
-    const name=M.n.map(i=>r[i]||"").join(" ").trim();
-    if(!name||/^totale\b/i.test(name))return;
-    const u=M.u>=0?(r[M.u]||""):"",spouse=/^(s|s\d+|sposi|sposo|sposa)$/i.test(u),
-      notes=M.o.map(i=>r[i]||"").filter(Boolean).join(" · "),tid=M.t>=0?tbl(r[M.t]):null,key=name.toLowerCase();
-    const g=replace||seen.has(key)?null:S.guests.find(x=>x.name.toLowerCase()===key);
-    if(g){if(notes)g.notes=notes;if(tid)g.table=tid;if(spouse)g.spouse=true;upd++}
-    else{S.guests.push({id:uid(),name,notes,table:tid,spouse,num:/^\d+$/.test(u)?+u:null});add++}
-    seen.add(key);if(tid)placed++;if(spouse)spouses++;
-  });
-  S.tables.sort(tcmp);rev++;
-  const bad=S.tables.filter(t=>{const i=info(t);return i.over||i.under}).length;
-  lastImp=`Invitati nuovi: ${add}${upd?`, aggiornati: ${upd}`:""}${spouses?` (sposi: ${spouses})`:""}.${made?` Tavoli creati: ${made}.`:""}${placed?` Con tavolo assegnato: ${placed}.`:""}${bad?` Attenzione: ${bad} tavoli fuori dai limiti di posti.`:""}`;
-  save();render();return add+upd;
-}
-function textToRows(t){
-  const lines=t.split(/\r?\n/).filter(l=>l.trim());
-  const d=t.includes("\t")?"\t":(t.includes(";")?";":",");
-  return lines.map(l=>l.split(d).map(c=>c.replace(/^"|"$/g,"")));
-}
-async function handleFile(f){
-  if(!f)return;
-  const ext=f.name.split(".").pop().toLowerCase();
-  try{
-    let n=0;
-    if(ext==="docx"){
-      await libs("doc");const r=await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()});
-      const doc=new DOMParser().parseFromString(r.value,"text/html");
-      const trs=[...doc.querySelectorAll("tr")];
-      n=trs.length?importRows(trs.map(tr=>[...tr.children].map(c=>[...c.querySelectorAll("p")].map(p=>p.textContent.trim()).filter(Boolean).join(", ")||c.textContent)),$("#replace").checked):
-        importRows([...doc.querySelectorAll("p")].map(p=>p.textContent.split("\t")),$("#replace").checked);
-    }else if(ext==="pages"){
-      msg("I file .pages non si possono leggere direttamente: in Pages scegli File → Esporta in → Word, oppure copia la tabella e incollala qui sotto.");return;
-    }else n=importRows(textToRows(await f.text()),$("#replace").checked);
-    msg(n?lastImp:"Non ho trovato nessun invitato nel file. Controlla che contenga una tabella.");
-  }catch(e){msg("Impossibile leggere il file. Prova a incollare la tabella nella casella qui sotto.")}
-}
-$("#file").onchange=e=>{handleFile(e.target.files[0]);e.target.value=""};
-const fd=$("#fileDrop");
-fd.ondragover=e=>{e.preventDefault()};
-fd.ondrop=e=>{e.preventDefault();handleFile(e.dataTransfer.files[0])};
-$("#pasteGo").onclick=()=>{const t=$("#paste").value;const n=t.trim()?importRows(textToRows(t),$("#replace").checked):0;
-  msg(n?lastImp:"Incolla prima la tabella.");if(n)$("#paste").value=""};
-/* ---------- Regole tavoli rotondi ---------- */
-const FINE=matchMedia("(hover:hover) and (pointer:fine)").matches;
-const isKid=g=>g.menu==="bambino"||TAGS[0][1].test(g.notes||"");
-const isNeo=g=>!!g.neo;
-const MN={trad:"Tradizionale",carne:"Solo carne",bambino:"Menù bambino"},MORD=Object.values(MN);
-const mord=(a,b)=>{const i=MORD.indexOf(a[0]),j=MORD.indexOf(b[0]);return(i<0?9:i)-(j<0?9:j)};
-function menuOf(g){
-  if(isNeo(g))return"";
-  if(g.menu&&MN[g.menu])return MN[g.menu];
-  const t=tagsOf(g.notes).map(x=>x[0]);
-  return isKid(g)?MN.bambino:t.includes("Carne")?MN.carne:t.includes("Vegano")?"Vegano":t.includes("Vegetariano")?"Vegetariano":t.includes("Pesce")?"Pesce":MN.trad;
-}
-const NEOTXT="Neonato · seggiolone, senza menù";
-const mtag=g=>{if(isNeo(g))return`<span class="tag k">${NEOTXT}</span>`;const m=menuOf(g);return m!==MN.trad?`<span class="tag ${m===MN.bambino?"k":""}">${esc(m)}</span>`:""};
-const menuBtns=sel=>Object.entries(MN).map(([k,v])=>`<button class="ib tog ${sel===k?"on":""}" style="--h:340" data-act="gmenu" data-m="${k}" aria-pressed="${sel===k}">${v}</button>`).join("");
-const cfg=()=>{const c=S.cfg||{};return{min:c.min||8,max:c.max||10}};
-const tcfg=t=>t&&t.sp?{min:Math.min(2,t.size||2),max:t.size||2,bonus:false}:{...cfg(),bonus:true};
-function info(t){
-  const l=getD().by.get(t.id)||[],{min,max,bonus}=tcfg(t),p=l.filter(g=>!isNeo(g)),kids=p.filter(isKid).length,cap=max+(kids&&bonus?1:0);
-  return{l,p,n:p.length,kids,min,max,bonus,cap,under:p.length>0&&p.length<min,over:p.length>cap};
-}
-const capOf=t=>info(t).cap;
-const nInt=t=>(getD().by.get(t.id)||[]).filter(g=>ints(g).length).length;
-const nTodo=t=>(getD().by.get(t.id)||[]).filter(g=>status(g)==="todo").length;
-function canAdd(t,g){if(isNeo(g))return true;
-  const l=(getD().by.get(t.id)||[]).filter(x=>x.id!==g.id&&!isNeo(x));
-  const c=tcfg(t);return l.length+1<=c.max+(c.bonus&&(l.some(isKid)||isKid(g))?1:0);
-}
-function stat(t){
-  const i=info(t);
-  if(i.over)return["w",`Oltre il limite di ${i.n-i.cap}`];
-  if(!i.n)return["","Vuoto"];
-  if(i.under)return["low",`Ne mancano ${i.min-i.n} al minimo`];
-  return["",i.n>=i.cap?"Completo":`${i.cap-i.n} liberi`];
-}
-function tSetup(t){
-  const sz=t.size||2;
-  return `<label class="chk"><input type="checkbox" id="tSp" ${t.sp?"checked":""}> Tavolo sposi</label><label class="chk"><input type="checkbox" id="tStf" ${t.staff?"checked":""}> Tavolo staff (sempre in fondo)</label>`+(t.sp?
-    `<div class="row"><button class="tb ${sz===2?"cur":""}" data-act="tsz2"><span>Solo sposi</span><small>2 posti</small></button><button class="tb ${sz!==2?"cur":""}" data-act="tszbig"><span>Più grande</span><small>${sz!==2?sz+" posti":"da 3 posti"}</small></button></div>`+
-    (sz!==2?`<label class="hint">Posti del tavolo<input id="tSize" type="number" inputmode="numeric" min="3" max="16" value="${sz}"></label>`:""):"");
-}
-function tsvg(t){
-  const i=info(t),m=i.max,seats=Math.max(m+(i.bonus&&(i.kids||i.n>m)?1:0),i.n);
-  const sorted=[...i.p.filter(g=>!isKid(g)),...i.p.filter(isKid)],R=seats>12?49:46,r=seats>12?6.2:7.4;
-  let s=`<svg class="rt ${i.over?"w":i.under?"low":""}${t.sp?" sp":""}" viewBox="0 0 120 120" role="img" aria-label="${esc(t.name)}: ${i.n} invitati"><circle class="cloth" cx="60" cy="60" r="35"/><circle class="disc" cx="60" cy="60" r="29"/>`;
-  for(let j=0;j<seats;j++){
-    const a=-Math.PI/2+2*Math.PI*j/seats,g=sorted[j],x=(60+R*Math.cos(a)).toFixed(1),y=(60+R*Math.sin(a)).toFixed(1);
-    s+=`<circle class="seat ${g?(isKid(g)?"k":j>=i.cap?"o":"f"):(j>=m?"x":"")}" cx="${x}" cy="${y}" r="${r}"/>`+(g?`<text class="si" x="${x}" y="${(+y+2).toFixed(1)}" text-anchor="middle">${esc(ini(g.name))}</text>`:"");
-  }
-  return s+`<text class="cn" x="60" y="64" text-anchor="middle">${i.n}</text><text class="cm" x="60" y="77" text-anchor="middle">su ${m}${i.kids&&i.bonus?"+1":""}</text></svg>`;
-}
+    /* ---------- Import ---------- */
+    const NAMEH = /^(cognome|nome|invitat|ospite|nominativo)/,
+        NUMH = /^(#|n[.°º]?$|n[.°º]|nr|num)/,
+        TABH = /^tavol/;
+    const normT = v => String(v).toLowerCase().replace(/^\s*tavolo\s*/, "").replace(/^t(?=\d+$)/, "").replace(/\s+/g, " ").trim();
+    let lastImp = "";
+    function importRows(rows, replace) {
+        rows = rows.map(r => r.map(c => (c || "").replace(/\s+/g, " ").trim())).filter(r => r.some(Boolean));
+        if (!rows.length)
+            return 0;
+        if (replace) {
+            orphan();
+            S.guests = [];
+            S.tables = []
+        }
+        const isH = r => r.some(c => NAMEH.test(c.toLowerCase()));
+        const mk = r => {
+            const m = {
+                n: [],
+                t: -1,
+                u: -1,
+                o: []
+            };
+            r.forEach((c, i) => {
+                c = c.toLowerCase();
+                if (NAMEH.test(c))
+                    m.n.push(i);
+                else if (TABH.test(c))
+                    m.t = i;
+                else if (NUMH.test(c))
+                    m.u = i;
+                else
+                    m.o.push(i)
+            });
+            return m
+        };
+        const w = Math.max(...rows.map(r => r.length));
+        let M = null;
+        if (!rows.slice(0, 8).some(isH)) {
+            M = rows[0].length >= 3 && /^(\d+|s)$/i.test(rows[0][0]) ? {
+                u: 0,
+                n: [1],
+                t: 2,
+                o: [...Array(w).keys()].slice(3)
+            } : {
+                u: -1,
+                n: [0],
+                t: -1,
+                o: [...Array(w).keys()].slice(1)
+            };
+        }
+        let add = 0,
+            upd = 0,
+            made = 0,
+            placed = 0,
+            spouses = 0;
+        const seen = new Set();
+        const tbl = v => {
+            const k = normT(v || "");
+            if (!k || /^[-–—]+$/.test(k))
+                return null;
+            let t = S.tables.find(x => normT(x.name) === k);
+            if (!t) {
+                t = {
+                    id: uid(),
+                    name: /^\d+$/.test(k) ? `Tavolo ${k}` : v,
+                    seats: 0
+                };
+                S.tables.push(t);
+                made++
+            }
+            return t.id
+        };
+        rows.forEach(r => {
+            if (isH(r)) {
+                M = mk(r);
+                return
+            }
+            if (!M)
+                return;
+            const name = M.n.map(i => r[i] || "").join(" ").trim();
+            if (!name || /^totale\b/i.test(name))
+                return;
+            const u = M.u >= 0 ? (r[M.u] || "") : "",
+                spouse = /^(s|s\d+|sposi|sposo|sposa)$/i.test(u),
+                notes = M.o.map(i => r[i] || "").filter(Boolean).join(" · "),
+                tid = M.t >= 0 ? tbl(r[M.t]) : null,
+                key = name.toLowerCase();
+            const g = replace || seen.has(key) ? null : S.guests.find(x => x.name.toLowerCase() === key);
+            if (g) {
+                if (notes)
+                    g.notes = notes;
+                if (tid)
+                    g.table = tid;
+                if (spouse)
+                    g.spouse = true;
+                upd++
+            }
+            else {
+                S.guests.push({
+                    id: uid(),
+                    name,
+                    notes,
+                    table: tid,
+                    spouse,
+                    num: /^\d+$/.test(u) ? +u : null
+                });
+                add++
+            }
+            seen.add(key);
+            if (tid)
+                placed++;
+            if (spouse)
+                spouses++;
+        });
+        S.tables.sort(tcmp);
+        rev++;
+        const bad = S.tables.filter(t => {
+            const i = info(t);
+            return i.over || i.under
+        }).length;
+        lastImp = `Invitati nuovi: ${add}${upd ? `, aggiornati: ${upd}` : ""}${spouses ? ` (sposi: ${spouses})` : ""}.${made ? ` Tavoli creati: ${made}.` : ""}${placed ? ` Con tavolo assegnato: ${placed}.` : ""}${bad ? ` Attenzione: ${bad} tavoli fuori dai limiti di posti.` : ""}`;
+        save();
+        render();
+        return add + upd;
+    }
+    function textToRows(t) {
+        const lines = t.split(/\r?\n/).filter(l => l.trim());
+        const d = t.includes("\t") ? "\t" : (t.includes(";") ? ";" : ",");
+        return lines.map(l => l.split(d).map(c => c.replace(/^"|"$/g, "")));
+    }
+    async function handleFile(f) {
+        if (!f)
+            return;
+        const ext = f.name.split(".").pop().toLowerCase();
+        try {
+            let n = 0;
+            if (ext === "docx") {
+                await libs("doc");
+                const r = await mammoth.convertToHtml({
+                    arrayBuffer: await f.arrayBuffer()
+                });
+                const doc = new DOMParser().parseFromString(r.value, "text/html");
+                const trs = [...doc.querySelectorAll("tr")];
+                n = trs.length ? importRows(trs.map(tr => [...tr.children].map(c => [...c.querySelectorAll("p")].map(p => p.textContent.trim()).filter(Boolean).join(", ") || c.textContent)), $("#replace").checked) :
+                importRows([...doc.querySelectorAll("p")].map(p => p.textContent.split("\t")), $("#replace").checked);
+            } else if (ext === "pages") {
+                msg("I file .pages non si possono leggere direttamente: in Pages scegli File → Esporta in → Word, oppure copia la tabella e incollala qui sotto.");
+                return;
+            } else
+                n = importRows(textToRows(await f.text()), $("#replace").checked);
+            msg(n ? lastImp : "Non ho trovato nessun invitato nel file. Controlla che contenga una tabella.");
+        } catch (e) {
+            msg("Impossibile leggere il file. Prova a incollare la tabella nella casella qui sotto.")
+        }
+    }
+    $("#file").onchange = e => {
+        handleFile(e.target.files[0]);
+        e.target.value = ""
+    };
+    const fd = $("#fileDrop");
+    fd.ondragover = e => {
+        e.preventDefault()
+    };
+    fd.ondrop = e => {
+        e.preventDefault();
+        handleFile(e.dataTransfer.files[0])
+    };
+    $("#pasteGo").onclick = () => {
+        const t = $("#paste").value;
+        const n = t.trim() ? importRows(textToRows(t), $("#replace").checked) : 0;
+        msg(n ? lastImp : "Incolla prima la tabella.");
+        if (n)
+            $("#paste").value = ""
+    };
+    /* ---------- Regole tavoli rotondi ---------- */
+    const FINE = matchMedia("(hover:hover) and (pointer:fine)").matches;
+    const isKid = g => g.menu === "bambino" || TAGS[0][1].test(g.notes || "");
+    const isNeo = g => !!g.neo;
+    const MN = {
+            trad: "Tradizionale",
+            carne: "Solo carne",
+            bambino: "Menù bambino"
+        },
+        MORD = Object.values(MN);
+    const mord = (a, b) => {
+        const i = MORD.indexOf(a[0]),
+            j = MORD.indexOf(b[0]);
+        return (i < 0 ? 9 : i) - (j < 0 ? 9 : j)
+    };
+    function menuOf(g) {
+        if (isNeo(g))
+            return "";
+        if (g.menu && MN[g.menu])
+            return MN[g.menu];
+        const t = tagsOf(g.notes).map(x => x[0]);
+        return isKid(g) ? MN.bambino : t.includes("Carne") ? MN.carne : t.includes("Vegano") ? "Vegano" : t.includes("Vegetariano") ? "Vegetariano" : t.includes("Pesce") ? "Pesce" : MN.trad;
+    }
+    const NEOTXT = "Neonato · seggiolone, senza menù";
+    const mtag = g => {
+        if (isNeo(g))
+            return `<span class="tag k">${NEOTXT}</span>`;
+        const m = menuOf(g);
+        return m !== MN.trad ? `<span class="tag ${m === MN.bambino ? "k" : ""}">${esc(m)}</span>` : ""
+    };
+    const menuBtns = sel => Object.entries(MN).map(([k, v]) => `<button class="ib tog ${sel === k ? "on" : ""}" style="--h:340" data-act="gmenu" data-m="${k}" aria-pressed="${sel === k}">${v}</button>`).join("");
+    const cfg = () => {
+        const c = S.cfg || {};
+        return {
+            min: c.min || 8,
+            max: c.max || 10
+        }
+    };
+    const tcfg = t => t && t.sp ? {
+        min: Math.min(2, t.size || 2),
+        max: t.size || 2,
+        bonus: false
+    } : {
+        ...cfg(),
+        bonus: true
+    };
+    function info(t) {
+        const l = getD().by.get(t.id) || [],
+            {min, max, bonus} = tcfg(t),
+            p = l.filter(g => !isNeo(g)),
+            kids = p.filter(isKid).length,
+            cap = max + (kids && bonus ? 1 : 0);
+        return {
+            l,
+            p,
+            n: p.length,
+            kids,
+            min,
+            max,
+            bonus,
+            cap,
+            under: p.length > 0 && p.length < min,
+            over: p.length > cap
+        };
+    }
+    const capOf = t => info(t).cap;
+    const nInt = t => (getD().by.get(t.id) || []).filter(g => ints(g).length).length;
+    const nTodo = t => (getD().by.get(t.id) || []).filter(g => status(g) === "todo").length;
+    function canAdd(t, g) {
+        if (isNeo(g))
+            return true;
+        const l = (getD().by.get(t.id) || []).filter(x => x.id !== g.id && !isNeo(x));
+        const c = tcfg(t);
+        return l.length + 1 <= c.max + (c.bonus && (l.some(isKid) || isKid(g)) ? 1 : 0);
+    }
+    function stat(t) {
+        const i = info(t);
+        if (i.over)
+            return ["w", `Oltre il limite di ${i.n - i.cap}`];
+        if (!i.n)
+            return ["", "Vuoto"];
+        if (i.under)
+            return ["low", `Ne mancano ${i.min - i.n} al minimo`];
+        return ["", i.n >= i.cap ? "Completo" : `${i.cap - i.n} liberi`];
+    }
+    function tSetup(t) {
+        const sz = t.size || 2;
+        return `<label class="chk"><input type="checkbox" id="tSp" ${t.sp ? "checked" : ""}> Tavolo sposi</label><label class="chk"><input type="checkbox" id="tStf" ${t.staff ? "checked" : ""}> Tavolo staff (sempre in fondo)</label>` + (t.sp ?
+        `<div class="row"><button class="tb ${sz === 2 ? "cur" : ""}" data-act="tsz2"><span>Solo sposi</span><small>2 posti</small></button><button class="tb ${sz !== 2 ? "cur" : ""}" data-act="tszbig"><span>Più grande</span><small>${sz !== 2 ? sz + " posti" : "da 3 posti"}</small></button></div>` +
+        (sz !== 2 ? `<label class="hint">Posti del tavolo<input id="tSize" type="number" inputmode="numeric" min="3" max="16" value="${sz}"></label>` : "") : "");
+    }
+    function tsvg(t) {
+        const i = info(t),
+            m = i.max,
+            seats = Math.max(m + (i.bonus && (i.kids || i.n > m) ? 1 : 0), i.n);
+        const sorted = [...i.p.filter(g => !isKid(g)), ...i.p.filter(isKid)],
+            R = seats > 12 ? 49 : 46,
+            r = seats > 12 ? 6.2 : 7.4;
+        let s = `<svg class="rt ${i.over ? "w" : i.under ? "low" : ""}${t.sp ? " sp" : ""}" viewBox="0 0 120 120" role="img" aria-label="${esc(t.name)}: ${i.n} invitati"><circle class="cloth" cx="60" cy="60" r="35"/><circle class="disc" cx="60" cy="60" r="29"/>`;
+        for (let j = 0; j < seats; j++) {
+            const a = -Math.PI / 2 + 2 * Math.PI * j / seats,
+                g = sorted[j],
+                x = (60 + R * Math.cos(a)).toFixed(1),
+                y = (60 + R * Math.sin(a)).toFixed(1);
+            s += `<circle class="seat ${g ? (isKid(g) ? "k" : j >= i.cap ? "o" : "f") : (j >= m ? "x" : "")}" cx="${x}" cy="${y}" r="${r}"/>` + (g ? `<text class="si" x="${x}" y="${(+y + 2).toFixed(1)}" text-anchor="middle">${esc(ini(g.name))}</text>` : "");
+        }
+        return s + `<text class="cn" x="60" y="64" text-anchor="middle">${i.n}</text><text class="cm" x="60" y="77" text-anchor="middle">su ${m}${i.kids && i.bonus ? "+1" : ""}</text></svg>`;
+    }
 
-/* ---------- Render ---------- */
-let sh=null,tab="vG",flt="un";
-const tg=g=>(g.spouse?'<span class="tag">Sposi</span>':"")+mtag(g)+ints(g).map(c=>ib(c)).join("")+(status(g)==="todo"?'<span class="ib todo">? da assegnare</span>':"");
-const ini=n=>(String(n).replace(/[^\p{L}\s]/gu,"").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("")||"?").toUpperCase();
-const grow=(g,x)=>`<div class="g ${x&&x.dis?"dis":""}" data-act="${x&&x.act||"gopen"}" data-id="${g.id}"${FINE&&(!x||x.drag)?' draggable="true"':""}><span class="av${g.spouse?" sp":""}" aria-hidden="true">${esc(ini(g.name))}</span><div class="gm"><b>${esc(g.name)}</b>${tg(g)}<div class="n">${x&&x.loc?`<span class="loc">${esc(x.loc)}</span>`:""}${esc(g.notes)}</div></div>${x&&x.btn||'<span class="chev">›</span>'}</div>`;
-function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2400)}
-const HC=new Set(),setHTML=(e,h)=>{if(e._h===h)return;e._h=h;HC.add(e);e.innerHTML=h},dirtyAll=()=>HC.forEach(e=>{e._h=null});
-const wide=matchMedia("(min-width:900px)"),act=v=>wide.matches||tab===v,dirty={G:1,T:1,I:1};
-const paint=()=>{if(dirty.G&&act("vG")){dirty.G=0;renderG()}if(dirty.T&&act("vT")){dirty.T=0;renderT()}if(dirty.I&&act("vI")){dirty.I=0;renderI()}};
-wide.addEventListener("change",paint);
-const ACTS='<span style="display:flex;gap:6px"><button data-act="gopen" aria-label="Modifica">Modifica</button><button class="dg" data-act="gdel2" aria-label="Elimina">Elimina</button></span>';
-function renderG(){
-  const q=$("#search").value.toLowerCase(),all=S.guests.filter(g=>!g.table),src=flt==="all"?S.guests:all,un=q?src.filter(g=>hay(g,"").includes(q)):src;
-  $("#gTitle").textContent=flt==="all"?"Tutti gli invitati":"Senza tavolo";
-  $("#fUn").classList.toggle("pri",flt==="un");$("#fAll").classList.toggle("pri",flt==="all");
-  setHTML($("#unassigned"),un.map(g=>{const t=flt==="all"?tblOf(g):null;return grow(g,{btn:ACTS,drag:1,loc:t&&t.name})}).join("")||`<div class="empty">${S.guests.length?(all.length?"Nessun risultato.":"Tutti gli invitati hanno un tavolo."):"Nessun invitato. Importa gli invitati dal menu o aggiungine uno."}${S.guests.length?"":'<br><button class="pri" data-act="menu">Importa gli invitati</button>'}</div>`);
-  $("#ucount").textContent=flt==="all"?`(${S.guests.filter(g=>!isNeo(g)).length})`:`(${all.filter(g=>!isNeo(g)).length})`;
-}
-function renderT(){
-  const{min,max}=cfg();
-  setHTML($("#tables"),S.tables.map(t=>{
-    const[c,txt]=stat(t),i=info(t),ni=nInt(t),nt=nTodo(t);
-    return `<div class="tc dz ${c}" data-act="topen" data-id="${t.id}" data-t="${t.id}">${tsvg(t)}<h3>${esc(t.name)}</h3><div class="st ${c}">${txt}</div><div class="bar"><i style="width:${Math.min(100,Math.round(100*i.n/i.cap))}%"></i></div>${i.l.length>i.n?`<div class="st">+${i.l.length-i.n} seggiolone</div>`:""}${ni?`<div class="st w">${ni} con intolleranze</div>`:""}${nt?`<div class="st low">${nt} note da classificare</div>`:""}</div>`}).join("")||'<div class="empty">Nessun tavolo ancora: creane uno per iniziare.</div>');
-  $("#tHint").textContent=`Capienza dei tavoli rotondi da ${min} a ${max} posti, +1 se c’è un bambino. Tocca un tavolo per vedere chi c’è${FINE?" o trascina gli invitati sopra":""}.`;
-}
-function render(){
-  S.tables.sort(tcmp);
-  const{min,max}=cfg(),P=S.guests.filter(g=>!isNeo(g)),all=P.filter(g=>!g.table),todoN=S.guests.filter(g=>status(g)==="todo").length;
-  $("#cMin").value=min;$("#cMax").value=max;
-  $("#stats").innerHTML=`<b>${P.length}</b> invitati · <b>${P.length-all.length}</b> a tavola · <b>${S.tables.length}</b> tavoli`+(all.length?`<button class="chipb" data-act="unlist">${all.length} da assegnare</button>`:"")+(todoN?`<button class="chipb" data-act="itab">${todoN} note da classificare</button>`:"");
-  $("#tbG").textContent=all.length||"";$("#tbT").textContent=S.tables.length||"";$("#tbI").textContent=todoN||"";
-  $("#reset").textContent=confirmReset?"Sicuro? Tocca ancora":"Svuota tutto";
-  dirty.G=dirty.T=dirty.I=1;paint();
-}
-function showTab(v){tab=v;["vG","vT","vI"].forEach(k=>$("#"+k).classList.toggle("on",k===v));
-  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));paint();scrollTo(0,0)}
+    /* ---------- Render ---------- */
+    let sh = null,
+        tab = "vG",
+        flt = "un";
+    const tg = g => (g.spouse ? '<span class="tag">Sposi</span>' : "") + mtag(g) + ints(g).map(c => ib(c)).join("") + (status(g) === "todo" ? '<span class="ib todo">? da assegnare</span>' : "") + gtag(g);
+    const ini = n => (String(n).replace(/[^\p{L}\s]/gu, "").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("") || "?").toUpperCase();
+    const grow = (g, x) => `<div class="g ${x && x.dis ? "dis" : ""}" data-act="${x && x.act || "gopen"}" data-id="${g.id}"${FINE && (!x || x.drag) ? ' draggable="true"' : ""}><span class="av${g.spouse ? " sp" : ""}" aria-hidden="true">${esc(ini(g.name))}</span><div class="gm"><b>${esc(g.name)}</b>${tg(g)}<div class="n">${x && x.loc ? `<span class="loc">${esc(x.loc)}</span>` : ""}${esc(g.notes)}</div></div>${x && x.btn || '<span class="chev">›</span>'}</div>`;
+    function toast(m) {
+        const e = $("#toast");
+        e.textContent = m;
+        e.classList.add("on");
+        clearTimeout(toast.t);
+        toast.t = setTimeout(() => e.classList.remove("on"), 2400)
+    }
+    const HC = new Set(),
+        setHTML = (e, h) => {
+            if (e._h === h)
+                return;
+            e._h = h;
+            HC.add(e);
+            e.innerHTML = h
+        },
+        dirtyAll = () => HC.forEach(e => {
+            e._h = null
+        });
+    const wide = matchMedia("(min-width:900px)"),
+        act = v => wide.matches || tab === v,
+        dirty = {
+            G: 1,
+            T: 1,
+            I: 1,
+            D: 1
+        };
+    const paint = () => {
+        if (dirty.G && act("vG")) {
+            dirty.G = 0;
+            renderG()
+        }
+        if (dirty.T && act("vT")) {
+            dirty.T = 0;
+            renderT()
+        }
+        if (dirty.I && act("vI")) {
+            dirty.I = 0;
+            renderI()
+        }
+        if (dirty.D && act("vD")) {
+            dirty.D = 0;
+            renderD()
+        }
+    };
+    wide.addEventListener("change", paint);
+    const ACTS = '<span style="display:flex;gap:6px"><button data-act="gopen" aria-label="Modifica">Modifica</button><button class="dg" data-act="gdel2" aria-label="Elimina">Elimina</button></span>';
+    function renderG() {
+        const q = $("#search").value.toLowerCase(),
+            all = S.guests.filter(g => !g.table),
+            src = flt === "all" ? S.guests : all,
+            un = q ? src.filter(g => hay(g, "").includes(q)) : src;
+        $("#gTitle").textContent = flt === "all" ? "Tutti gli invitati" : "Senza tavolo";
+        $("#fUn").classList.toggle("pri", flt === "un");
+        $("#fAll").classList.toggle("pri", flt === "all");
+        setHTML($("#unassigned"), un.map(g => {
+            const t = flt === "all" ? tblOf(g) : null;
+            return grow(g, {
+                btn: ACTS,
+                drag: 1,
+                loc: t && t.name
+            })
+        }).join("") || `<div class="empty">${S.guests.length ? (all.length ? "Nessun risultato." : "Tutti gli invitati hanno un tavolo.") : "Nessun invitato. Importa gli invitati dal menu o aggiungine uno."}${S.guests.length ? "" : '<br><button class="pri" data-act="menu">Importa gli invitati</button>'}</div>`);
+        $("#ucount").textContent = flt === "all" ? `(${S.guests.filter(g => !isNeo(g)).length})` : `(${all.filter(g => !isNeo(g)).length})`;
+    }
+    function renderT() {
+        const {min, max} = cfg();
+        setHTML($("#tables"), S.tables.map(t => {
+            const [c, txt] = stat(t),
+                i = info(t),
+                ni = nInt(t),
+                nt = nTodo(t);
+            return `<div class="tc dz ${c}" data-act="topen" data-id="${t.id}" data-t="${t.id}">${tsvg(t)}<h3>${esc(t.name)}</h3><div class="st ${c}">${txt}</div><div class="bar"><i style="width:${Math.min(100, Math.round(100 * i.n / i.cap))}%"></i></div>${i.l.length > i.n ? `<div class="st">+${i.l.length - i.n} seggiolone</div>` : ""}${ni ? `<div class="st w">${ni} con intolleranze</div>` : ""}${nt ? `<div class="st low">${nt} note da classificare</div>` : ""}</div>`
+        }).join("") || '<div class="empty">Nessun tavolo ancora: creane uno per iniziare.</div>');
+        $("#tHint").textContent = `Capienza dei tavoli rotondi da ${min} a ${max} posti, +1 se c’è un bambino. Tocca un tavolo per vedere chi c’è${FINE ? " o trascina gli invitati sopra" : ""}.`;
+    }
+    function render() {
+        S.tables.sort(tcmp);
+        const {min, max} = cfg(),
+            P = S.guests.filter(g => !isNeo(g)),
+            all = P.filter(g => !g.table),
+            todoN = S.guests.filter(g => status(g) === "todo").length;
+        $("#cMin").value = min;
+        $("#cMax").value = max;
+        $("#stats").innerHTML = `<b>${P.length}</b> invitati · <b>${P.length - all.length}</b> a tavola · <b>${S.tables.length}</b> tavoli` + (all.length ? `<button class="chipb" data-act="unlist">${all.length} da assegnare</button>` : "") + (todoN ? `<button class="chipb" data-act="itab">${todoN} note da classificare</button>` : "");
+        $("#tbG").textContent = all.length || "";
+        $("#tbD").textContent = (dUnlocked && gifts().length) || "";
+        {
+            const gt = giftTotals();
+            if (gt.tot && dUnlocked)
+                $("#stats").insertAdjacentHTML("beforeend", " · <b>" + esc(eur(gt.tot)) + "</b> di doni")
+        }
+        $("#tbT").textContent = S.tables.length || "";
+        $("#tbI").textContent = todoN || "";
+        $("#reset").textContent = confirmReset ? "Sicuro? Tocca ancora" : "Svuota tutto";
+        dirty.G = dirty.T = dirty.I = dirty.D = 1;
+        paint();
+    }
+    function showTab(v) {
+        tab = v;
+        ["vG", "vT", "vI", "vD"].forEach(k => $("#" + k).classList.toggle("on", k === v));
+        document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+        paint();
+        scrollTo(0, 0)
+    }
 
-/* ---------- Schede (bottom sheet) ---------- */
-function lock(on){document.body.style.overflow=on?"hidden":""}
-function openMenu(){$("#sMenu").hidden=false;lock(1)}
-function closeSheets(){$("#sMenu").hidden=true;$("#sDyn").hidden=true;sh=null;lock(0)}
-function openSheet(s){sh=s;renderSheet();$("#sDyn").hidden=false;lock(1)}
-const X='<button data-close aria-label="Chiudi">Chiudi</button>';
-function renderSheet(){
-  if(!sh)return;const b=$("#dynBody");
-  if(sh.k==="guest"){
-    const g=S.guests.find(x=>x.id===sh.id),n=!g,cur=g&&g.table||"";
-    b.innerHTML=`<div class="ph"><h2>${n?"Nuovo invitato":"Invitato"}</h2>${X}</div>
-    <div class="row"><input id="gName" placeholder="Nome e cognome" value="${esc(g?g.name:"")}" aria-label="Nome" autocomplete="off"></div>
-    <div class="row"><input id="gNotes" placeholder="Note: menù, intolleranze, bambino…" value="${esc(g?g.notes:"")}" aria-label="Note" autocomplete="off"></div>
-    <label class="chk"><input type="checkbox" id="gSp" ${g&&g.spouse?"checked":""}> Sposi</label>
-    <label class="chk"><input type="checkbox" id="gNeo" ${g&&g.neo?"checked":""}> Neonato: solo seggiolone, senza menù (non conteggiato)</label>
-    <h3>Menù</h3><div>${menuBtns(sh.menu!==undefined?sh.menu:g?(Object.keys(MN).find(k=>MN[k]===menuOf(g))||""):"trad")}</div>
-    <p class="hint">Tradizionale è il menù di base. Senza una scelta, il menù si legge dalla nota (carne, vegetariano, bambino…).</p>
-    <h3>Tavolo</h3>`+
-    S.tables.map(t=>{const i=info(t),full=!canAdd(t,g||{id:"_",notes:""})&&t.id!==cur;
-      return `<button class="tb ${t.id===cur?"cur":""}" data-act="gpick" data-t="${t.id}" ${full?"disabled":""}><span>${esc(t.name)}</span><small>${full?"Pieno":i.n+" su "+i.max+(i.kids&&i.bonus?"+1":"")}</small></button>`}).join("")+
-    (S.tables.length?"":'<p class="hint">Non ci sono ancora tavoli: creane uno dalla sezione Tavoli.</p>')+
-    (cur?'<button class="tb" data-act="gpick" data-t="">Togli dal tavolo</button>':"")+
-    `<div class="row"><button class="pri" data-act="gpick" data-t="${cur}">${n?"Aggiungi":"Salva"}</button>${n?"":'<button class="dg" data-act="gdel">Elimina</button>'}</div>`;
-  }else if(sh.k==="table"){
-    const t=S.tables.find(x=>x.id===sh.id);if(!t)return closeSheets();
-    const[c,txt]=stat(t),l=info(t).l;
-    b.innerHTML=`<div class="ph"><input id="tName" value="${esc(t.name)}" aria-label="Nome tavolo">${X}</div>${tsvg(t)}
-    <div class="st ${c}" style="text-align:center;margin:4px 0 8px">${txt}</div>${tblBadges(l)}`+tSetup(t)+
-    (l.map(g=>grow(g,{btn:'<button data-act="un" aria-label="Togli dal tavolo">Togli</button>'})).join("")||'<div class="empty">Nessun invitato a questo tavolo.</div>')+
-    `<div class="row"><button class="pri" data-act="pickopen">+ Aggiungi invitati</button></div>
-    <div class="row"><button data-act="tpdf">PDF del tavolo</button><button class="dg" data-act="tdel">Elimina tavolo</button></div>`;
-  }else if(sh.k==="assign"){
-    const g=S.guests.find(x=>x.id===sh.id);if(!g)return closeSheets();
-    const t=S.tables.find(x=>x.id===g.table),sg=sugg(g).map(c=>c.id);
-    b.innerHTML=`<div class="ph"><h2>${esc(g.name)}</h2><button class="pri" data-act="adone">Fatto</button></div>
-    <div class="n">${t?esc(t.name):"Senza tavolo"}</div>
-    <h3>Nota</h3><input id="aNote" value="${esc(g.notes)}" aria-label="Nota" autocomplete="off">
-    <h3>Intolleranze</h3>
-    <div>${S.cats.map(c=>`<button class="ib tog ${hasCat(g,c.id)?"on":""}" style="--h:${c.h}" data-act="atog" data-c="${c.id}" aria-pressed="${hasCat(g,c.id)}">${hasCat(g,c.id)?"✓ ":sg.includes(c.id)?"💡 ":""}${esc(c.name)}</button>`).join("")||'<p class="hint">Nessuna categoria: creane una qui sotto.</p>'}</div>
-    <div class="row"><input id="aNew" placeholder="Nuova intolleranza (es. Sedano)" aria-label="Nuova intolleranza" autocomplete="off"><button class="pri" data-act="anew" style="flex:none">Crea e assegna</button></div>
-    <p class="hint">💡 = suggerita dalla nota. La nuova categoria diventa subito disponibile per tutti gli invitati, con lo stesso badge e gli stessi conteggi.</p>
-    <label class="chk"><input type="checkbox" id="aNone" ${g.noInt?"checked":""}> Nessuna intolleranza: è solo una nota</label>`;
-  }else if(sh.k==="cats"){
-    b.innerHTML=`<div class="ph"><h2>Categorie</h2><button class="pri" data-close>Fatto</button></div>
-    <p class="hint">Ogni categoria ha un solo nome e un solo colore, usati ovunque: badge, conteggi, PDF e messaggio.</p>
-    <div class="row"><input id="cNew" placeholder="Nuova categoria (es. Sedano)" aria-label="Nuova categoria" autocomplete="off"><button class="pri" data-act="cadd" style="flex:none">Aggiungi</button></div>`+
-    (S.cats.map(c=>`<div class="cr" style="--h:${c.h}"><button class="sw" data-act="ccol" data-c="${c.id}" aria-label="Cambia colore"></button><input data-cren="${c.id}" value="${esc(c.name)}" aria-label="Nome categoria"><span class="n" title="Invitati">${catCount(c)}</span><button class="dg" data-act="cdel" data-c="${c.id}" aria-label="Elimina categoria">✕</button></div>`).join("")||'<div class="empty">Nessuna categoria.</div>');
-  }else if(sh.k==="lst"){
-    const o=sh.ord||"tav",ob=(k,l)=>`<button class="ib tog ${o===k?"on":""}" style="--h:340" data-act="lstord" data-o="${k}" aria-pressed="${o===k}">${l}</button>`;
-    b.innerHTML=`<div class="ph"><h2>Lista completa</h2>${X}</div>
-    <h3>Ordine</h3><div>${ob("tav","Per tavolo")}${ob("alf","Alfabetico")}</div>
-    <p class="hint">In entrambi i casi gli sposi sono sempre in alto e gli invitati del tavolo staff sempre in fondo. ${o==="alf"?"Gli altri sono in ordine alfabetico.":"Gli altri sono raggruppati per tavolo, in ordine alfabetico dentro ogni tavolo."}</p>
-    <div class="row"><button class="pri" data-act="lstpdf">Scarica PDF</button><button data-act="lstcsv">Scarica CSV (Excel)</button></div>`;
-  }else if(sh.k==="msg"){
-    b.innerHTML=`<div class="ph"><h2>Messaggio menù</h2>${X}</div>
-    <label class="chk"><input type="checkbox" id="mNames" ${sh.names?"checked":""}> Includi i nomi</label>
-    ${sh.names?`<label class="chk"><input type="checkbox" id="mTab" ${sh.tab?"checked":""}> Includi il tavolo</label>`:""}
-    <textarea id="mText" rows="12" aria-label="Messaggio">${esc(menuMsg(sh.names,sh.tab))}</textarea>
-    <div class="row"><button class="pri" data-act="mshare">Condividi</button><button data-act="mcopy">Copia</button></div>`;
-  }else{
-    const t=S.tables.find(x=>x.id===sh.id);if(!t)return closeSheets();
-    const[c,txt]=stat(t),un=S.guests.filter(g=>!g.table);
-    b.innerHTML=`<div class="ph"><h2>Aggiungi a ${esc(t.name)}</h2><button class="pri" data-act="back">Fatto</button></div><div class="st ${c}">${txt}</div>`+
-    (un.map(g=>grow(g,{act:"padd",dis:!canAdd(t,g)})).join("")||'<div class="empty">Nessun invitato senza tavolo.</div>');
-  }
-}
-function saveGuest(tid){
-  const name=$("#gName").value.trim(),notes=$("#gNotes").value.trim();
-  if(!name){toast("Scrivi il nome dell’invitato.");return}
-  const g=S.guests.find(x=>x.id===sh.id),tmp={id:sh.id||uid(),name,notes,table:tid,spouse:$("#gSp").checked,neo:$("#gNeo").checked,menu:sh.menu!==undefined?sh.menu:g&&g.menu};
-  if(tid&&!canAdd(S.tables.find(x=>x.id===tid),tmp)){toast("Questo tavolo è al completo.");return}
-  if(g)Object.assign(g,tmp);else S.guests.push(tmp);
-  save();closeSheets();render();
-}
-document.addEventListener("click",e=>{
-  if(e.target.closest("[data-close]")){closeSheets();return}
-  const b=e.target.closest("[data-act]");if(!b)return;
-  const a=b.dataset.act,id=b.dataset.id||(b.closest("[data-id]")||{dataset:{}}).dataset.id;
-  if(a==="menu")openMenu();
-  else if(a==="tab")showTab(b.dataset.v);
-  else if(a==="itab")showTab("vI");
-  else if(a==="tsz2"||a==="tszbig"){const t=S.tables.find(x=>x.id===sh.id);if(t){t.size=a==="tsz2"?2:(t.size>2?t.size:6);save();render();renderSheet()}}
-  else if(a==="iflt"){iflt=b.dataset.v;renderI()}
-  else if(a==="aopen")openSheet({k:"assign",id});
-  else if(a==="adone"){closeSheets();render()}
-  else if(a==="asug"){const g=S.guests.find(x=>x.id===id);if(g){setCat(g,b.dataset.c,true);save();render();if(sh&&sh.k==="assign")renderSheet()}}
-  else if(a==="atog"){const g=S.guests.find(x=>x.id===sh.id);if(g){setCat(g,b.dataset.c,!hasCat(g,b.dataset.c));save();render();renderSheet()}}
-  else if(a==="anew"){const g=S.guests.find(x=>x.id===sh.id),c=g&&addCat($("#aNew").value);if(c){setCat(g,c.id,true);save();render();renderSheet()}}
-  else if(a==="ccat")openSheet({k:"cats"});
-  else if(a==="cadd"){const c=addCat($("#cNew").value);if(c){save();render();renderSheet()}}
-  else if(a==="ccol"){const c=S.cats.find(x=>x.id===b.dataset.c);if(c){c.h=PAL[(PAL.indexOf(c.h)+1)%PAL.length];save();render();renderSheet()}}
-  else if(a==="cdel"){const c=S.cats.find(x=>x.id===b.dataset.c);if(c){const n=catCount(c);
-    if(confirmTap("c"+c.id,b,"Sicuro?")){S.guests.forEach(g=>{g.intol=(g.intol||[]).filter(x=>x!==c.id)});S.cats=S.cats.filter(x=>x.id!==c.id);save();render();renderSheet()}}}
-  else if(a==="sugall"){const L=S.guests.filter(g=>status(g)==="todo"&&sugg(g).length);
-    if(L.length&&confirmTap("sg",b)){L.forEach(g=>sugg(g).forEach(c=>setCat(g,c.id,true)));save();render()}}
-  else if(a==="unlist"){flt="un";$("#search").value="";showTab("vG");render()}
-  else if(a==="flt"){flt=b.dataset.v;render()}
-  else if(a==="gdel2"){const g=S.guests.find(x=>x.id===id);if(g&&confirmTap("g"+id,b,"Sicuro?")){S.guests=S.guests.filter(x=>x.id!==id);save();render()}}
-  else if(a==="gmenu"){sh.menu=b.dataset.m;document.querySelectorAll('[data-act="gmenu"]').forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});
-    const g=S.guests.find(x=>x.id===sh.id);if(g){g.menu=sh.menu;save();render()}}
-  else if(a==="gnew")openSheet({k:"guest",id:null});
-  else if(a==="gopen")openSheet({k:"guest",id});
-  else if(a==="topen")openSheet({k:"table",id});
-  else if(a==="tnew"){const t={id:uid(),name:`Tavolo ${S.tables.length+1}`,seats:0};S.tables.push(t);save();render();openSheet({k:"table",id:t.id})}
-  else if(a==="gpick")saveGuest(b.dataset.t||null);
-  else if(a==="gdel"){if(confirmTap("gd",b)){S.guests=S.guests.filter(x=>x.id!==sh.id);save();closeSheets();render()}}
-  else if(a==="un"){S.guests.find(x=>x.id===id).table=null;save();render();renderSheet()}
-  else if(a==="pickopen")openSheet({k:"pick",id:sh.id});
-  else if(a==="back")openSheet({k:"table",id:sh.id});
-  else if(a==="padd"){const g=S.guests.find(x=>x.id===id),t=S.tables.find(x=>x.id===sh.id);
-    if(!canAdd(t,g)){toast("Tavolo al completo: serve un bambino per il posto in più.");return}
-    g.table=t.id;save();render();renderSheet()}
-  else if(a==="lst"){$("#sMenu").hidden=true;openSheet({k:"lst",ord:"tav"})}
-  else if(a==="lstord"){sh.ord=b.dataset.o;renderSheet()}
-  else if(a==="lstpdf")pdfListGo(sh.ord||"tav");
-  else if(a==="lstcsv")csvListGo(sh.ord||"tav");
-  else if(a==="mmsg"){$("#sMenu").hidden=true;openSheet({k:"msg",names:false})}
-  else if(a==="mshare"){const t=$("#mText").value;if(navigator.share)navigator.share({text:t}).catch(()=>{});else copyTxt(t)}
-  else if(a==="mcopy")copyTxt($("#mText").value);
-  else if(a==="tpdf")pdfTable(S.tables.find(x=>x.id===sh.id));
-  else if(a==="tdel"){if(confirmTap("td",b)){
-    S.guests.forEach(x=>{if(x.table===sh.id)x.table=null});S.tables=S.tables.filter(t=>t.id!==sh.id);save();closeSheets();render()}}
-});
-document.addEventListener("change",e=>{
-  if(e.target.id==="tName"&&sh){const t=S.tables.find(x=>x.id===sh.id);t.name=e.target.value.trim()||t.name;save();render()}
-});
-function setCfg(){
-  let mx=Math.min(16,Math.max(1,parseInt($("#cMax").value)||10)),mn=Math.min(mx,Math.max(1,parseInt($("#cMin").value)||8));
-  S.cfg={min:mn,max:mx};save();render();
-}
-$("#cMin").onchange=$("#cMax").onchange=setCfg;
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheets()});
-const deb=(f,ms=120)=>{let t;return()=>{clearTimeout(t);t=setTimeout(f,ms)}};
-$("#search").oninput=deb(renderG);
-$("#isearch").oninput=deb(renderI);
-document.addEventListener("change",e=>{
-  const t=e.target;if(!t)return;
-  if(t.id==="aNote"&&sh&&sh.k==="assign"){const g=S.guests.find(x=>x.id===sh.id);if(g){g.notes=t.value.trim();save();render()}}
-  else if(t.id==="aNone"&&sh&&sh.k==="assign"){const g=S.guests.find(x=>x.id===sh.id);if(!g)return;
-    if(t.checked&&ints(g).length){t.checked=false;toast("Prima togli le intolleranze assegnate.");return}
-    g.noInt=t.checked;save();render()}
-  else if(t.id==="tSp"&&sh&&sh.k==="table"){const x=S.tables.find(y=>y.id===sh.id);if(x){x.sp=t.checked;if(t.checked){x.size=x.size||2;x.staff=false}save();render();renderSheet()}}
-  else if(t.id==="tStf"&&sh&&sh.k==="table"){const x=S.tables.find(y=>y.id===sh.id);if(x){x.staff=t.checked;if(t.checked)x.sp=false;save();render();renderSheet()}}
-  else if(t.id==="tSize"&&sh&&sh.k==="table"){const x=S.tables.find(y=>y.id===sh.id);if(x){x.size=Math.min(16,Math.max(3,parseInt(t.value)||6));save();render();renderSheet()}}
-  else if(t.dataset&&t.dataset.cren){const c=S.cats.find(x=>x.id===t.dataset.cren);if(!c)return;
-    const v=t.value.replace(/\s+/g," ").trim();
-    if(!v||S.cats.some(x=>x!==c&&nrm(x.name)===nrm(v))){toast(v?"Esiste già una categoria con questo nome":"Il nome non può essere vuoto");t.value=c.name;return}
-    c.name=v[0].toUpperCase()+v.slice(1);save();render()}
-});
-document.addEventListener("keydown",e=>{
-  if(e.key==="Enter"&&(e.target.id==="aNew"||e.target.id==="cNew")){e.preventDefault();
-    document.querySelector(e.target.id==="aNew"?'[data-act="anew"]':'[data-act="cadd"]').click()}
-});
-$("#reset").onclick=()=>{if(!confirmReset){confirmReset=true;render();setTimeout(()=>{confirmReset=false;render()},4000);return}
-  S={guests:[],tables:[],cfg:S.cfg,cats:S.cats};confirmReset=false;save();render()};
+    /* ---------- Schede (bottom sheet) ---------- */
+    function lock(on) {
+        document.body.style.overflow = on ? "hidden" : ""
+    }
+    function openMenu() {
+        $("#sMenu").hidden = false;
+        lock(1)
+    }
+    function closeSheets() {
+        $("#sMenu").hidden = true;
+        $("#sDyn").hidden = true;
+        sh = null;
+        lock(0)
+    }
+    function openSheet(s) {
+        sh = s;
+        renderSheet();
+        $("#sDyn").hidden = false;
+        lock(1)
+    }
+    const X = '<button data-close aria-label="Chiudi">Chiudi</button>';
+    function renderSheet() {
+        if (!sh)
+            return;
+        const b = $("#dynBody");
+        if (sh.k === "guest") {
+            const g = S.guests.find(x => x.id === sh.id),
+                n = !g,
+                cur = g && g.table || "";
+            b.innerHTML = `<div class="ph"><h2>${n ? "Nuovo invitato" : "Invitato"}</h2>${X}</div>
+                <div class="row"><input id="gName" placeholder="Nome e cognome" value="${esc(g ? g.name : "")}" aria-label="Nome" autocomplete="off"></div>
+                <div class="row"><input id="gNotes" placeholder="Note: menù, intolleranze, bambino…" value="${esc(g ? g.notes : "")}" aria-label="Note" autocomplete="off"></div>
+                <label class="chk"><input type="checkbox" id="gSp" ${g && g.spouse ? "checked" : ""}> Sposi</label>
+                <label class="chk"><input type="checkbox" id="gNeo" ${g && g.neo ? "checked" : ""}> Neonato: solo seggiolone, senza menù (non conteggiato)</label>
+                <h3>Menù</h3><div>${menuBtns(sh.menu !== undefined ? sh.menu : g ? (Object.keys(MN).find(k => MN[k] === menuOf(g)) || "") : "trad")}</div>
+                <p class="hint">Tradizionale è il menù di base. Senza una scelta, il menù si legge dalla nota (carne, vegetariano, bambino…).</p>
+                ${giftBlock(g)}<h3>Tavolo</h3>` +
+            S.tables.map(t => {
+                const i = info(t),
+                    full = !canAdd(t, g || {
+                        id: "_",
+                        notes: ""
+                    }) && t.id !== cur;
+                return `<button class="tb ${t.id === cur ? "cur" : ""}" data-act="gpick" data-t="${t.id}" ${full ? "disabled" : ""}><span>${esc(t.name)}</span><small>${full ? "Pieno" : i.n + " su " + i.max + (i.kids && i.bonus ? "+1" : "")}</small></button>`
+            }).join("") +
+            (S.tables.length ? "" : '<p class="hint">Non ci sono ancora tavoli: creane uno dalla sezione Tavoli.</p>') +
+            (cur ? '<button class="tb" data-act="gpick" data-t="">Togli dal tavolo</button>' : "") +
+            `<div class="row"><button class="pri" data-act="gpick" data-t="${cur}">${n ? "Aggiungi" : "Salva"}</button>${n ? "" : '<button class="dg" data-act="gdel">Elimina</button>'}</div>`;
+        } else if (sh.k === "table") {
+            const t = S.tables.find(x => x.id === sh.id);
+            if (!t)
+                return closeSheets();
+            const [c, txt] = stat(t),
+                l = info(t).l;
+            b.innerHTML = `<div class="ph"><input id="tName" value="${esc(t.name)}" aria-label="Nome tavolo">${X}</div>${tsvg(t)}
+                <div class="st ${c}" style="text-align:center;margin:4px 0 8px">${txt}</div>${tblBadges(l)}` + tSetup(t) +
+            (l.map(g => grow(g, {
+                btn: '<button data-act="un" aria-label="Togli dal tavolo">Togli</button>'
+            })).join("") || '<div class="empty">Nessun invitato a questo tavolo.</div>') +
+            `<div class="row"><button class="pri" data-act="pickopen">+ Aggiungi invitati</button></div>
+                <div class="row"><button data-act="tpdf">PDF del tavolo</button><button class="dg" data-act="tdel">Elimina tavolo</button></div>`;
+        } else if (sh.k === "assign") {
+            const g = S.guests.find(x => x.id === sh.id);
+            if (!g)
+                return closeSheets();
+            const t = S.tables.find(x => x.id === g.table),
+                sg = sugg(g).map(c => c.id);
+            b.innerHTML = `<div class="ph"><h2>${esc(g.name)}</h2><button class="pri" data-act="adone">Fatto</button></div>
+                <div class="n">${t ? esc(t.name) : "Senza tavolo"}</div>
+                <h3>Nota</h3><input id="aNote" value="${esc(g.notes)}" aria-label="Nota" autocomplete="off">
+                <h3>Intolleranze</h3>
+                <div>${S.cats.map(c => `<button class="ib tog ${hasCat(g, c.id) ? "on" : ""}" style="--h:${c.h}" data-act="atog" data-c="${c.id}" aria-pressed="${hasCat(g, c.id)}">${hasCat(g, c.id) ? "✓ " : sg.includes(c.id) ? "💡 " : ""}${esc(c.name)}</button>`).join("") || '<p class="hint">Nessuna categoria: creane una qui sotto.</p>'}</div>
+                <div class="row"><input id="aNew" placeholder="Nuova intolleranza (es. Sedano)" aria-label="Nuova intolleranza" autocomplete="off"><button class="pri" data-act="anew" style="flex:none">Crea e assegna</button></div>
+                <p class="hint">💡 = suggerita dalla nota. La nuova categoria diventa subito disponibile per tutti gli invitati, con lo stesso badge e gli stessi conteggi.</p>
+                <label class="chk"><input type="checkbox" id="aNone" ${g.noInt ? "checked" : ""}> Nessuna intolleranza: è solo una nota</label>`;
+        } else if (sh.k === "cats") {
+            b.innerHTML = `<div class="ph"><h2>Categorie</h2><button class="pri" data-close>Fatto</button></div>
+                <p class="hint">Ogni categoria ha un solo nome e un solo colore, usati ovunque: badge, conteggi, PDF e messaggio.</p>
+                <div class="row"><input id="cNew" placeholder="Nuova categoria (es. Sedano)" aria-label="Nuova categoria" autocomplete="off"><button class="pri" data-act="cadd" style="flex:none">Aggiungi</button></div>` +
+            (S.cats.map(c => `<div class="cr" style="--h:${c.h}"><button class="sw" data-act="ccol" data-c="${c.id}" aria-label="Cambia colore"></button><input data-cren="${c.id}" value="${esc(c.name)}" aria-label="Nome categoria"><span class="n" title="Invitati">${catCount(c)}</span><button class="dg" data-act="cdel" data-c="${c.id}" aria-label="Elimina categoria">✕</button></div>`).join("") || '<div class="empty">Nessuna categoria.</div>');
+        } else if (sh.k === "gift") {
+            giftSheet(b);
+        } else if (sh.k === "lst") {
+            const o = sh.ord || "tav",
+                ob = (k, l) => `<button class="ib tog ${o === k ? "on" : ""}" style="--h:340" data-act="lstord" data-o="${k}" aria-pressed="${o === k}">${l}</button>`;
+            b.innerHTML = `<div class="ph"><h2>Lista completa</h2>${X}</div>
+                <h3>Ordine</h3><div>${ob("tav", "Per tavolo")}${ob("alf", "Alfabetico")}</div>
+                <p class="hint">In entrambi i casi gli sposi sono sempre in alto e gli invitati del tavolo staff sempre in fondo. ${o === "alf" ? "Gli altri sono in ordine alfabetico." : "Gli altri sono raggruppati per tavolo, in ordine alfabetico dentro ogni tavolo."}</p>
+                <div class="row"><button class="pri" data-act="lstpdf">Scarica PDF</button><button data-act="lstcsv">Scarica CSV (Excel)</button></div>`;
+        } else if (sh.k === "msg") {
+            b.innerHTML = `<div class="ph"><h2>Messaggio menù</h2>${X}</div>
+                <label class="chk"><input type="checkbox" id="mNames" ${sh.names ? "checked" : ""}> Includi i nomi</label>
+                ${sh.names ? `<label class="chk"><input type="checkbox" id="mTab" ${sh.tab ? "checked" : ""}> Includi il tavolo</label>` : ""}
+                <textarea id="mText" rows="12" aria-label="Messaggio">${esc(menuMsg(sh.names, sh.tab))}</textarea>
+                <div class="row"><button class="pri" data-act="mshare">Condividi</button><button data-act="mcopy">Copia</button></div>`;
+        } else {
+            const t = S.tables.find(x => x.id === sh.id);
+            if (!t)
+                return closeSheets();
+            const [c, txt] = stat(t),
+                un = S.guests.filter(g => !g.table);
+            b.innerHTML = `<div class="ph"><h2>Aggiungi a ${esc(t.name)}</h2><button class="pri" data-act="back">Fatto</button></div><div class="st ${c}">${txt}</div>` +
+            (un.map(g => grow(g, {
+                act: "padd",
+                dis: !canAdd(t, g)
+            })).join("") || '<div class="empty">Nessun invitato senza tavolo.</div>');
+        }
+    }
+    function saveGuest(tid) {
+        const name = $("#gName").value.trim(),
+            notes = $("#gNotes").value.trim();
+        if (!name) {
+            toast("Scrivi il nome dell’invitato.");
+            return
+        }
+        const g = S.guests.find(x => x.id === sh.id),
+            tmp = {
+                id: sh.id || uid(),
+                name,
+                notes,
+                table: tid,
+                spouse: $("#gSp").checked,
+                neo: $("#gNeo").checked,
+                menu: sh.menu !== undefined ? sh.menu : g && g.menu
+            };
+        if (tid && !canAdd(S.tables.find(x => x.id === tid), tmp)) {
+            toast("Questo tavolo è al completo.");
+            return
+        }
+        if (g)
+            Object.assign(g, tmp);
+        else
+            S.guests.push(tmp);
+        save();
+        closeSheets();
+        render();
+    }
+    document.addEventListener("click", e => {
+        if (e.target.closest("[data-close]")) {
+            closeSheets();
+            return
+        }
+        const b = e.target.closest("[data-act]");
+        if (!b)
+            return;
+        const a = b.dataset.act,
+            id = b.dataset.id || (b.closest("[data-id]") || {
+                dataset: {}
+            }).dataset.id;
+        if (a === "menu")
+            openMenu();
+        else if (a.startsWith("gf-"))
+            giftAct(a, b, id);
+        else if (a === "tab")
+            showTab(b.dataset.v);
+        else if (a === "itab")
+            showTab("vI");
+        else if (a === "tsz2" || a === "tszbig") {
+            const t = S.tables.find(x => x.id === sh.id);
+            if (t) {
+                t.size = a === "tsz2" ? 2 : (t.size > 2 ? t.size : 6);
+                save();
+                render();
+                renderSheet()
+            }
+        }
+        else if (a === "iflt") {
+            iflt = b.dataset.v;
+            renderI()
+        }
+        else if (a === "aopen")
+            openSheet({
+                k: "assign",
+                id
+            });
+        else if (a === "adone") {
+            closeSheets();
+            render()
+        }
+        else if (a === "asug") {
+            const g = S.guests.find(x => x.id === id);
+            if (g) {
+                setCat(g, b.dataset.c, true);
+                save();
+                render();
+                if (sh && sh.k === "assign")
+                    renderSheet()
+            }
+        }
+        else if (a === "atog") {
+            const g = S.guests.find(x => x.id === sh.id);
+            if (g) {
+                setCat(g, b.dataset.c, !hasCat(g, b.dataset.c));
+                save();
+                render();
+                renderSheet()
+            }
+        }
+        else if (a === "anew") {
+            const g = S.guests.find(x => x.id === sh.id),
+                c = g && addCat($("#aNew").value);
+            if (c) {
+                setCat(g, c.id, true);
+                save();
+                render();
+                renderSheet()
+            }
+        }
+        else if (a === "ccat")
+            openSheet({
+                k: "cats"
+            });
+        else if (a === "cadd") {
+            const c = addCat($("#cNew").value);
+            if (c) {
+                save();
+                render();
+                renderSheet()
+            }
+        }
+        else if (a === "ccol") {
+            const c = S.cats.find(x => x.id === b.dataset.c);
+            if (c) {
+                c.h = PAL[(PAL.indexOf(c.h) + 1) % PAL.length];
+                save();
+                render();
+                renderSheet()
+            }
+        }
+        else if (a === "cdel") {
+            const c = S.cats.find(x => x.id === b.dataset.c);
+            if (c) {
+                const n = catCount(c);
+                if (confirmTap("c" + c.id, b, "Sicuro?")) {
+                    S.guests.forEach(g => {
+                        g.intol = (g.intol || []).filter(x => x !== c.id)
+                    });
+                    S.cats = S.cats.filter(x => x.id !== c.id);
+                    save();
+                    render();
+                    renderSheet()
+                }
+            }
+        }
+        else if (a === "sugall") {
+            const L = S.guests.filter(g => status(g) === "todo" && sugg(g).length);
+            if (L.length && confirmTap("sg", b)) {
+                L.forEach(g => sugg(g).forEach(c => setCat(g, c.id, true)));
+                save();
+                render()
+            }
+        }
+        else if (a === "unlist") {
+            flt = "un";
+            $("#search").value = "";
+            showTab("vG");
+            render()
+        }
+        else if (a === "flt") {
+            flt = b.dataset.v;
+            render()
+        }
+        else if (a === "gdel2") {
+            const g = S.guests.find(x => x.id === id);
+            if (g && confirmTap("g" + id, b, "Sicuro?")) {
+                dropG(g);
+                S.guests = S.guests.filter(x => x.id !== id);
+                save();
+                render()
+            }
+        }
+        else if (a === "gmenu") {
+            sh.menu = b.dataset.m;
+            document.querySelectorAll('[data-act="gmenu"]').forEach(x => {
+                const on = x === b;
+                x.classList.toggle("on", on);
+                x.setAttribute("aria-pressed", on)
+            });
+            const g = S.guests.find(x => x.id === sh.id);
+            if (g) {
+                g.menu = sh.menu;
+                save();
+                render()
+            }
+        }
+        else if (a === "gnew")
+            openSheet({
+                k: "guest",
+                id: null
+            });
+        else if (a === "gopen")
+            openSheet({
+                k: "guest",
+                id
+            });
+        else if (a === "topen")
+            openSheet({
+                k: "table",
+                id
+            });
+        else if (a === "tnew") {
+            const t = {
+                id: uid(),
+                name: `Tavolo ${S.tables.length + 1}`,
+                seats: 0
+            };
+            S.tables.push(t);
+            save();
+            render();
+            openSheet({
+                k: "table",
+                id: t.id
+            })
+        }
+        else if (a === "gpick")
+            saveGuest(b.dataset.t || null);
+        else if (a === "gdel") {
+            if (confirmTap("gd", b)) {
+                dropG(S.guests.find(x => x.id === sh.id));
+                S.guests = S.guests.filter(x => x.id !== sh.id);
+                save();
+                closeSheets();
+                render()
+            }
+        }
+        else if (a === "un") {
+            S.guests.find(x => x.id === id).table = null;
+            save();
+            render();
+            renderSheet()
+        }
+        else if (a === "pickopen")
+            openSheet({
+                k: "pick",
+                id: sh.id
+            });
+        else if (a === "back")
+            openSheet({
+                k: "table",
+                id: sh.id
+            });
+        else if (a === "padd") {
+            const g = S.guests.find(x => x.id === id),
+                t = S.tables.find(x => x.id === sh.id);
+            if (!canAdd(t, g)) {
+                toast("Tavolo al completo: serve un bambino per il posto in più.");
+                return
+            }
+            g.table = t.id;
+            save();
+            render();
+            renderSheet()
+        }
+        else if (a === "lst") {
+            $("#sMenu").hidden = true;
+            openSheet({
+                k: "lst",
+                ord: "tav"
+            })
+        }
+        else if (a === "lstord") {
+            sh.ord = b.dataset.o;
+            renderSheet()
+        }
+        else if (a === "lstpdf")
+            pdfListGo(sh.ord || "tav");
+        else if (a === "lstcsv")
+            csvListGo(sh.ord || "tav");
+        else if (a === "mmsg") {
+            $("#sMenu").hidden = true;
+            openSheet({
+                k: "msg",
+                names: false
+            })
+        }
+        else if (a === "mshare") {
+            const t = $("#mText").value;
+            if (navigator.share)
+                navigator.share({
+                    text: t
+                }).catch(() => {});
+            else
+                copyTxt(t)
+        }
+        else if (a === "mcopy")
+            copyTxt($("#mText").value);
+        else if (a === "tpdf")
+            pdfTable(S.tables.find(x => x.id === sh.id));
+        else if (a === "tdel") {
+            if (confirmTap("td", b)) {
+                S.guests.forEach(x => {
+                    if (x.table === sh.id)
+                        x.table = null
+                });
+                S.tables = S.tables.filter(t => t.id !== sh.id);
+                save();
+                closeSheets();
+                render()
+            }
+        }
+    });
+    document.addEventListener("change", e => {
+        if (e.target.id === "tName" && sh) {
+            const t = S.tables.find(x => x.id === sh.id);
+            t.name = e.target.value.trim() || t.name;
+            save();
+            render()
+        }
+    });
+    function setCfg() {
+        let mx = Math.min(16, Math.max(1, parseInt($("#cMax").value) || 10)),
+            mn = Math.min(mx, Math.max(1, parseInt($("#cMin").value) || 8));
+        S.cfg = {
+            min: mn,
+            max: mx
+        };
+        save();
+        render();
+    }
+    $("#cMin").onchange = $("#cMax").onchange = setCfg;
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape")
+            closeSheets()
+    });
+    const deb = (f, ms=120) => {
+        let t;
+        return () => {
+            clearTimeout(t);
+            t = setTimeout(f, ms)
+        }
+    };
+    $("#search").oninput = deb(renderG);
+    $("#isearch").oninput = deb(renderI);
+    document.addEventListener("change", e => {
+        const t = e.target;
+        if (!t)
+            return;
+        if (t.id === "aNote" && sh && sh.k === "assign") {
+            const g = S.guests.find(x => x.id === sh.id);
+            if (g) {
+                g.notes = t.value.trim();
+                save();
+                render()
+            }
+        }
+        else if (t.id === "aNone" && sh && sh.k === "assign") {
+            const g = S.guests.find(x => x.id === sh.id);
+            if (!g)
+                return;
+            if (t.checked && ints(g).length) {
+                t.checked = false;
+                toast("Prima togli le intolleranze assegnate.");
+                return
+            }
+            g.noInt = t.checked;
+            save();
+            render()
+        }
+        else if (t.id === "tSp" && sh && sh.k === "table") {
+            const x = S.tables.find(y => y.id === sh.id);
+            if (x) {
+                x.sp = t.checked;
+                if (t.checked) {
+                    x.size = x.size || 2;
+                    x.staff = false
+                }
+                save();
+                render();
+                renderSheet()
+            }
+        }
+        else if (t.id === "tStf" && sh && sh.k === "table") {
+            const x = S.tables.find(y => y.id === sh.id);
+            if (x) {
+                x.staff = t.checked;
+                if (t.checked)
+                    x.sp = false;
+                save();
+                render();
+                renderSheet()
+            }
+        }
+        else if (t.id === "tSize" && sh && sh.k === "table") {
+            const x = S.tables.find(y => y.id === sh.id);
+            if (x) {
+                x.size = Math.min(16, Math.max(3, parseInt(t.value) || 6));
+                save();
+                render();
+                renderSheet()
+            }
+        }
+        else if (t.dataset && t.dataset.cren) {
+            const c = S.cats.find(x => x.id === t.dataset.cren);
+            if (!c)
+                return;
+            const v = t.value.replace(/\s+/g, " ").trim();
+            if (!v || S.cats.some(x => x !== c && nrm(x.name) === nrm(v))) {
+                toast(v ? "Esiste già una categoria con questo nome" : "Il nome non può essere vuoto");
+                t.value = c.name;
+                return
+            }
+            c.name = v[0].toUpperCase() + v.slice(1);
+            save();
+            render()
+        }
+    });
+    document.addEventListener("keydown", e => {
+        if (e.key === "Enter" && (e.target.id === "aNew" || e.target.id === "cNew")) {
+            e.preventDefault();
+            document.querySelector(e.target.id === "aNew" ? '[data-act="anew"]' : '[data-act="cadd"]').click()
+        }
+    });
+    $("#reset").onclick = () => {
+        if (!confirmReset) {
+            confirmReset = true;
+            render();
+            setTimeout(() => {
+                confirmReset = false;
+                render()
+            }, 4000);
+            return
+        }
+        S = {
+            guests: [],
+            tables: [],
+            cfg: S.cfg,
+            cats: S.cats
+        };
+        confirmReset = false;
+        save();
+        render()
+    };
 
-function menuMsg(names,wt){
-  const G=S.guests.filter(g=>!isNeo(g)),NN=S.guests.length-G.length,tn=g=>{const t=S.tables.find(x=>x.id===g.table);return t?t.name:"senza tavolo"},
-    lb=g=>g.name+(wt?` (${tn(g)})`:"");
-  const by=t=>G.filter(g=>tagsOf(g.notes).includes(t));
-  const line=(l,list)=>list.length?`• ${l}: ${list.length}${names?"\n   "+list.map(lb).join(", "):""}`:"";
-  const sec=(ti,gr)=>{const r=TAGS.filter(t=>t[3]===gr).map(t=>line(t[0],by(t))).filter(Boolean);return r.length?`${ti}\n${r.join("\n")}`:""};
-  const ir=S.cats.map(c=>line(c.name,G.filter(g=>hasCat(g,c.id)))).filter(Boolean);
-  const todo=G.filter(g=>status(g)==="todo");
-  const tl=todo.length?`Note da classificare: ${todo.length}${names?"\n"+todo.map(g=>`   ${lb(g)}: ${g.notes}`).join("\n"):""}`:"";
-  const none=G.filter(g=>!(g.notes||"").trim());
-  const mm={};G.forEach(g=>{const k=menuOf(g);(mm[k]=mm[k]||[]).push(g)});
-  const msec=Object.entries(mm).sort(mord).map(([k,l])=>line(k,l)).join("\n");
-  return [`Riepilogo menù e intolleranze\nTotale persone: ${G.length} (adulti ${G.length-G.filter(isKid).length}, bambini ${G.filter(isKid).length})`,msec?`Menù\n${msec}`:"",ir.length?`Intolleranze e allergie\n${ir.join("\n")}`:"",
-    tl,none.length?`Senza indicazioni (menù standard): ${none.length}`:"",NN?`Seggioloni, neonati senza menù (non inclusi nei conteggi): ${NN}\n${S.guests.filter(isNeo).map(g=>`   ${g.name} (${tn(g)})`).join("\n")}`:""].filter(Boolean).join("\n\n");
-}
-async function copyTxt(t){try{await navigator.clipboard.writeText(t);toast("Messaggio copiato")}catch(e){$("#mText").select();toast("Seleziona il testo e copialo")}}
-document.addEventListener("change",e=>{if(e.target.id==="mNames"&&sh){sh.names=e.target.checked;renderSheet()}else if(e.target.id==="mTab"&&sh){sh.tab=e.target.checked;renderSheet()}});
-/* drag & drop (solo desktop) */
-let dragId=null;
-document.addEventListener("dragstart",e=>{const g=e.target.closest&&e.target.closest(".g[draggable]");if(g){dragId=g.dataset.id;e.dataTransfer.setData("text/plain",dragId);e.dataTransfer.effectAllowed="move"}});
-document.addEventListener("dragover",e=>{const z=e.target.closest&&e.target.closest(".dz");if(z&&dragId){e.preventDefault();z.classList.add("over")}});
-document.addEventListener("dragleave",e=>{const z=e.target.closest&&e.target.closest(".dz");if(z)z.classList.remove("over")});
-document.addEventListener("drop",e=>{const z=e.target.closest&&e.target.closest(".dz");if(!z||!dragId)return;e.preventDefault();
-  const g=S.guests.find(x=>x.id===dragId),t=z.dataset.t&&S.tables.find(x=>x.id===z.dataset.t);
-  if(g){if(t&&!canAdd(t,g))toast("Tavolo al completo.");else{g.table=t?t.id:null;save()}}dragId=null;render()});
-document.addEventListener("dragend",()=>{dragId=null;document.querySelectorAll(".dz.over").forEach(z=>z.classList.remove("over"))});
+    function menuMsg(names, wt) {
+        const G = S.guests.filter(g => !isNeo(g)),
+            NN = S.guests.length - G.length,
+            tn = g => {
+                const t = S.tables.find(x => x.id === g.table);
+                return t ? t.name : "senza tavolo"
+            },
+            lb = g => g.name + (wt ? ` (${tn(g)})` : "");
+        const by = t => G.filter(g => tagsOf(g.notes).includes(t));
+        const line = (l, list) => list.length ? `• ${l}: ${list.length}${names ? "\n   " + list.map(lb).join(", ") : ""}` : "";
+        const sec = (ti, gr) => {
+            const r = TAGS.filter(t => t[3] === gr).map(t => line(t[0], by(t))).filter(Boolean);
+            return r.length ? `${ti}\n${r.join("\n")}` : ""
+        };
+        const ir = S.cats.map(c => line(c.name, G.filter(g => hasCat(g, c.id)))).filter(Boolean);
+        const todo = G.filter(g => status(g) === "todo");
+        const tl = todo.length ? `Note da classificare: ${todo.length}${names ? "\n" + todo.map(g => `   ${lb(g)}: ${g.notes}`).join("\n") : ""}` : "";
+        const none = G.filter(g => !(g.notes || "").trim());
+        const mm = {};
+        G.forEach(g => {
+            const k = menuOf(g);
+            (mm[k] = mm[k] || []).push(g)
+        });
+        const msec = Object.entries(mm).sort(mord).map(([k, l]) => line(k, l)).join("\n");
+        return [`Riepilogo menù e intolleranze\nTotale persone: ${G.length} (adulti ${G.length - G.filter(isKid).length}, bambini ${G.filter(isKid).length})`, msec ? `Menù\n${msec}` : "", ir.length ? `Intolleranze e allergie\n${ir.join("\n")}` : "",
+        tl, none.length ? `Senza indicazioni (menù standard): ${none.length}` : "", NN ? `Seggioloni, neonati senza menù (non inclusi nei conteggi): ${NN}\n${S.guests.filter(isNeo).map(g => `   ${g.name} (${tn(g)})`).join("\n")}` : ""].filter(Boolean).join("\n\n");
+    }
+    async function copyTxt(t) {
+        try {
+            await navigator.clipboard.writeText(t);
+            toast("Messaggio copiato")
+        } catch (e) {
+            $("#mText").select();
+            toast("Seleziona il testo e copialo")
+        }
+    }
+    document.addEventListener("change", e => {
+        if (e.target.id === "mNames" && sh) {
+            sh.names = e.target.checked;
+            renderSheet()
+        } else if (e.target.id === "mTab" && sh) {
+            sh.tab = e.target.checked;
+            renderSheet()
+        }
+    });
+    /* drag & drop (solo desktop) */
+    let dragId = null;
+    document.addEventListener("dragstart", e => {
+        const g = e.target.closest && e.target.closest(".g[draggable]");
+        if (g) {
+            dragId = g.dataset.id;
+            e.dataTransfer.setData("text/plain", dragId);
+            e.dataTransfer.effectAllowed = "move"
+        }
+    });
+    document.addEventListener("dragover", e => {
+        const z = e.target.closest && e.target.closest(".dz");
+        if (z && dragId) {
+            e.preventDefault();
+            z.classList.add("over")
+        }
+    });
+    document.addEventListener("dragleave", e => {
+        const z = e.target.closest && e.target.closest(".dz");
+        if (z)
+            z.classList.remove("over")
+    });
+    document.addEventListener("drop", e => {
+        const z = e.target.closest && e.target.closest(".dz");
+        if (!z || !dragId)
+            return;
+        e.preventDefault();
+        const g = S.guests.find(x => x.id === dragId),
+            t = z.dataset.t && S.tables.find(x => x.id === z.dataset.t);
+        if (g) {
+            if (t && !canAdd(t, g))
+                toast("Tavolo al completo.");
+            else {
+                g.table = t ? t.id : null;
+                save()
+            }
+        }
+        dragId = null;
+        render()
+    });
+    document.addEventListener("dragend", () => {
+        dragId = null;
+        document.querySelectorAll(".dz.over").forEach(z => z.classList.remove("over"))
+    });
 
-/* ---------- PDF ---------- */
-const BORD=[138,44,87],GOLD=[143,106,28],INK=[42,28,36],MUT=[118,102,111],ROSE=[250,243,244],LINE=[233,220,221];
-const noLib=()=>{if(window.jspdf&&window.jspdf.jsPDF&&(new window.jspdf.jsPDF()).autoTable)return false;libs("pdf").catch(()=>{});msg("Libreria PDF in caricamento (serve connessione): riprova tra un istante.");return true};
-const menuSummary=list=>{const c={},ic={};
-  list.forEach(g=>{const m=menuOf(g);if(m)c[m]=(c[m]||0)+1;if(m)ints(g).forEach(k=>ic[k.name]=(ic[k.name]||0)+1)});
-  return[...Object.entries(c).sort(mord),...Object.entries(ic)]};
-const menuLine=list=>menuSummary(list).map(([k,v])=>`${k}: ${v}`).join("   ");
-const TS={styles:{font:"helvetica",fontSize:9.5,cellPadding:2.2,textColor:INK,lineColor:LINE,lineWidth:.1,valign:"middle"},headStyles:{fillColor:BORD,textColor:255,fontStyle:"bold"},alternateRowStyles:{fillColor:ROSE},margin:{left:14,right:14,bottom:16},rowPageBreak:"avoid"};
-function newDoc(title,sub,land){
-  const doc=new window.jspdf.jsPDF({orientation:land?"landscape":"portrait",unit:"mm",format:"a4"});
-  head(doc,title,sub);return doc;
-}
-function head(doc,title,sub){
-  const W=doc.internal.pageSize.getWidth();
-  doc.setFont("times","bold");doc.setFontSize(24);doc.setTextColor(...BORD);doc.text(title,14,20);
-  doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(...MUT);doc.text(sub,14,27);
-  doc.setDrawColor(...GOLD);doc.setLineWidth(.4);doc.line(14,30,W-14,30);
-}
-function footers(doc){
-  const n=doc.getNumberOfPages(),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
-  for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(...MUT);
-    doc.text("Invitati e tavoli",14,H-8);doc.text(`${i} / ${n}`,W-14,H-8,{align:"right"})}
-}
-const guestRow=(g,i)=>[i+1,g.name+(g.spouse?" (sposi)":""),menuOf(g)||NEOTXT,
-  [...ints(g).map(c=>c.name),...(status(g)==="todo"?["da classificare"]:[])].join(", ")||"—",g.notes||""];
-function section(doc,title,list,y,seats){
-  list=[...list].sort(gcmp);
-  const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
-  if(y>H-60){doc.addPage();y=20}
-  doc.setFont("times","bold");doc.setFontSize(16);doc.setTextColor(...BORD);doc.text(title,14,y);
-  doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(...MUT);
-  const np=list.filter(g=>!isNeo(g)).length,nn=list.length-np;
-  doc.text(`${np}${seats?" su "+seats:""} invitati${nn?` + ${nn} seggiolone`:""}`,W-14,y,{align:"right"});
-  const m=menuLine(list);if(m)doc.text(m,14,y+5);
-  doc.autoTable({...TS,startY:y+(m?8:4),head:[["#","Invitato","Menù","Intolleranze","Note"]],body:list.length?list.map(guestRow):[["","Nessun invitato","","",""]],
-    columnStyles:{0:{cellWidth:9,halign:"center"},1:{cellWidth:46,fontStyle:"bold"},2:{cellWidth:30},3:{cellWidth:44}}});
-  return doc.lastAutoTable.finalY+12;
-}
-const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"tavolo";
-function tablePage(doc,t){
-  const l=getD().by.get(t.id)||[];
-  head(doc,t.name,`${l.filter(g=>!isNeo(g)).length} invitati · ${t.sp?`tavolo sposi, ${tcfg(t).max} posti`:`tavolo rotondo, ${cfg().min}-${cfg().max} posti`}`);
-  section(doc,"Invitati",l,40,capOf(t));
-}
-function pdfTable(t){
-  if(noLib())return;
-  const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
-  tablePage(doc,t);footers(doc);doc.save(`tavolo-${slug(t.name)}.pdf`);
-}
-$("#pdfTables").onclick=()=>{
-  if(noLib())return;
-  if(!S.tables.length){msg("Non ci sono tavoli da esportare.");return}
-  S.tables.sort(tcmp);
-  const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
-  S.tables.forEach((t,i)=>{if(i)doc.addPage();tablePage(doc,t)});
-  footers(doc);doc.save("tavoli-tutti.pdf");
-};
-/* pagina finale: elenco menù, elenco intolleranze, conteggi adulti/bambini */
-function finale(doc){
-  const H=doc.internal.pageSize.getHeight(),P=S.guests.filter(g=>!isNeo(g)),NN=S.guests.length-P.length,kids=P.filter(isKid).length;
-  const nm=l=>[...l].sort((a,b)=>COL.compare(a.name,b.name)).map(g=>{const t=tblOf(g);return g.name+" ("+(t?t.name:"senza tavolo")+")"}).join(", ");
-  doc.addPage();let y=20;
-  const blk=(t,head,body,cs,extra)=>{
-    if(y>H-50){doc.addPage();y=20}
-    doc.setFont("times","bold");doc.setFontSize(16);doc.setTextColor(...BORD);doc.text(t,14,y);
-    doc.autoTable({...TS,startY:y+4,head:[head],body,columnStyles:cs,...extra});y=doc.lastAutoTable.finalY+14};
-  const cs={0:{cellWidth:42,fontStyle:"bold"},1:{cellWidth:20,halign:"center"}};
-  const mm={};P.forEach(g=>{const k=menuOf(g);(mm[k]=mm[k]||[]).push(g)});
-  blk("Elenco menù",["Menù","Persone","Invitati (tavolo)"],Object.entries(mm).sort(mord).map(([k,l])=>[k,l.length,nm(l)]),cs);
-  const ir=S.cats.map(c=>[c,P.filter(g=>hasCat(g,c.id))]).filter(x=>x[1].length).map(([c,l])=>[c.name,l.length,nm(l)]);
-  const td=P.filter(g=>status(g)==="todo");if(td.length)ir.push(["Note da classificare",td.length,nm(td)]);
-  blk("Elenco intolleranze",["Intolleranza","Persone","Invitati (tavolo)"],ir.length?ir:[["Nessuna intolleranza segnalata","0",""]],cs);
-  const rows=[["Adulti",P.length-kids],["Bambini",kids],["Totale (adulti + bambini)",P.length]];
-  blk("Conteggi finali",["","Persone"],rows,{0:{cellWidth:80,fontStyle:"bold"},1:{cellWidth:24,halign:"center"}},
-    {tableWidth:104,didParseCell:h=>{if(h.section==="body"&&h.row.index===2){h.cell.styles.fillColor=[243,228,233];h.cell.styles.textColor=BORD}}});
-  const ne=S.guests.filter(isNeo).sort((a,b)=>COL.compare(a.name,b.name));
-  if(ne.length)blk("Seggioloni (non inclusi nei conteggi)",["Neonato","Tavolo"],ne.map(g=>{const t=tblOf(g);return[g.name,t?t.name:"senza tavolo"]}),{0:{fontStyle:"bold"}},{tableWidth:104});
-}
-$("#pdfAll").onclick=()=>{
-  if(noLib())return;
-  const G=S.guests.filter(g=>!isNeo(g)),NN=S.guests.length-G.length,un=S.guests.filter(g=>!g.table),d=getD();
-  const doc=newDoc("Riepilogo matrimonio",`${G.length} invitati · ${S.tables.length} tavoli · ${un.filter(g=>!isNeo(g)).length} senza tavolo`);
-  let y=40;const mc=menuSummary(G);
-  if(mc.length){doc.autoTable({...TS,startY:y,head:[["Menù e intolleranze","Persone"]],body:mc.map(([k,v])=>[k,v]),tableWidth:90,columnStyles:{1:{halign:"center",cellWidth:24}}});y=doc.lastAutoTable.finalY+14}
-  S.tables.forEach(t=>{y=section(doc,t.name,d.by.get(t.id)||[],y,capOf(t))});
-  if(un.length)y=section(doc,"Senza tavolo",un,y);
-  finale(doc);footers(doc);doc.save("riepilogo-matrimonio.pdf");
-};
-function fullRows(ord){
-  const d=getD(),ix=new Map(S.tables.map((t,i)=>[t.id,i])),ti=g=>ix.has(g.table)?ix.get(g.table):1e6;
-  const rk=g=>{const t=d.tm.get(g.table);return g.spouse?0:t&&isStaff(t)?2:1};
-  return[...S.guests].sort((a,b)=>rk(a)-rk(b)||(ord==="alf"?0:ti(a)-ti(b))||COL.compare(a.name,b.name)).map((g,i)=>{
-    const t=d.tm.get(g.table),tg=tagsOf(g.notes);
-    return[i+1,g.name+(g.spouse?" (sposi)":""),t?t.name:"Da assegnare",
-      menuOf(g)||NEOTXT,
-      [...ints(g).map(c=>c.name),...(status(g)==="todo"?["(da classificare)"]:[])].join(", ")||"—",g.notes||""]});
-}
-const FH=["#","Cognome e nome","Tavolo","Menù","Intolleranze / allergie / altro","Note"];
-function pdfListGo(ord){
-  if(noLib()){toast("Libreria PDF in caricamento: riprova tra un istante");return}
-  const doc=newDoc("Lista invitati completa",`${S.guests.filter(g=>!isNeo(g)).length} invitati · ${S.tables.length} tavoli · ${S.guests.filter(g=>!g.table&&!isNeo(g)).length} da assegnare · ordinata ${ord==="alf"?"in ordine alfabetico":"per tavolo"}`,true);
-  doc.autoTable({...TS,startY:36,head:[FH],body:fullRows(ord),
-    columnStyles:{0:{cellWidth:10,halign:"center"},1:{cellWidth:58,fontStyle:"bold"},2:{cellWidth:32},3:{cellWidth:34},4:{cellWidth:50}},
-    didParseCell:h=>{if(h.section==="body"&&h.column.index===2){h.cell.styles.fontStyle="bold";h.cell.styles.textColor=h.cell.raw==="Da assegnare"?GOLD:BORD}}});
-  finale(doc);footers(doc);doc.save(`lista-invitati-${ord==="alf"?"alfabetica":"per-tavolo"}.pdf`);
-}
-function csvListGo(ord){
-  const q=v=>`"${String(v).replace(/"/g,'""')}"`;
-  const csv="\uFEFF"+[FH,...fullRows(ord)].map(r=>r.map(q).join(";")).join("\r\n");
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
-  a.download=`lista-invitati-${ord==="alf"?"alfabetica":"per-tavolo"}.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-}
-ensureCats();render();cloudLoad();
+    /* ---------- PDF ---------- */
+    const BORD = [138, 44, 87],
+        GOLD = [143, 106, 28],
+        INK = [42, 28, 36],
+        MUT = [118, 102, 111],
+        ROSE = [250, 243, 244],
+        LINE = [233, 220, 221];
+    const noLib = () => {
+        if (window.jspdf && window.jspdf.jsPDF && (new window.jspdf.jsPDF()).autoTable)
+            return false;
+        libs("pdf").catch(() => {});
+        msg("Libreria PDF in caricamento (serve connessione): riprova tra un istante.");
+        return true
+    };
+    const menuSummary = list => {
+        const c = {},
+            ic = {};
+        list.forEach(g => {
+            const m = menuOf(g);
+            if (m)
+                c[m] = (c[m] || 0) + 1;
+            if (m)
+                ints(g).forEach(k => ic[k.name] = (ic[k.name] || 0) + 1)
+        });
+        return [...Object.entries(c).sort(mord), ...Object.entries(ic)]
+    };
+    const menuLine = list => menuSummary(list).map(([k, v]) => `${k}: ${v}`).join("   ");
+    const TS = {
+        styles: {
+            font: "helvetica",
+            fontSize: 9.5,
+            cellPadding: 2.2,
+            textColor: INK,
+            lineColor: LINE,
+            lineWidth: .1,
+            valign: "middle"
+        },
+        headStyles: {
+            fillColor: BORD,
+            textColor: 255,
+            fontStyle: "bold"
+        },
+        alternateRowStyles: {
+            fillColor: ROSE
+        },
+        margin: {
+            left: 14,
+            right: 14,
+            bottom: 16
+        },
+        rowPageBreak: "avoid"
+    };
+    function newDoc(title, sub, land) {
+        const doc = new window.jspdf.jsPDF({
+            orientation: land ? "landscape" : "portrait",
+            unit: "mm",
+            format: "a4"
+        });
+        head(doc, title, sub);
+        return doc;
+    }
+    function head(doc, title, sub) {
+        const W = doc.internal.pageSize.getWidth();
+        doc.setFont("times", "bold");
+        doc.setFontSize(24);
+        doc.setTextColor(...BORD);
+        doc.text(title, 14, 20);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(10);
+        doc.setTextColor(...MUT);
+        doc.text(sub, 14, 27);
+        doc.setDrawColor(...GOLD);
+        doc.setLineWidth(.4);
+        doc.line(14, 30, W - 14, 30);
+    }
+    function footers(doc) {
+        const n = doc.getNumberOfPages(),
+            W = doc.internal.pageSize.getWidth(),
+            H = doc.internal.pageSize.getHeight();
+        for (let i = 1; i <= n; i++) {
+            doc.setPage(i);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(8);
+            doc.setTextColor(...MUT);
+            doc.text("Invitati e tavoli", 14, H - 8);
+            doc.text(`${i} / ${n}`, W - 14, H - 8, {
+                align: "right"
+            })
+        }
+    }
+    const guestRow = (g, i) => [i + 1, g.name + (g.spouse ? " (sposi)" : ""), menuOf(g) || NEOTXT,
+    [...ints(g).map(c => c.name), ...(status(g) === "todo" ? ["da classificare"] : [])].join(", ") || "—", g.notes || ""];
+    function section(doc, title, list, y, seats) {
+        list = [...list].sort(gcmp);
+        const W = doc.internal.pageSize.getWidth(),
+            H = doc.internal.pageSize.getHeight();
+        if (y > H - 60) {
+            doc.addPage();
+            y = 20
+        }
+        doc.setFont("times", "bold");
+        doc.setFontSize(16);
+        doc.setTextColor(...BORD);
+        doc.text(title, 14, y);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9);
+        doc.setTextColor(...MUT);
+        const np = list.filter(g => !isNeo(g)).length,
+            nn = list.length - np;
+        doc.text(`${np}${seats ? " su " + seats : ""} invitati${nn ? ` + ${nn} seggiolone` : ""}`, W - 14, y, {
+            align: "right"
+        });
+        const m = menuLine(list);
+        if (m)
+            doc.text(m, 14, y + 5);
+        doc.autoTable({
+            ...TS,
+            startY: y + (m ? 8 : 4),
+            head: [["#", "Invitato", "Menù", "Intolleranze", "Note"]],
+            body: list.length ? list.map(guestRow) : [["", "Nessun invitato", "", "", ""]],
+            columnStyles: {
+                0: {
+                    cellWidth: 9,
+                    halign: "center"
+                },
+                1: {
+                    cellWidth: 46,
+                    fontStyle: "bold"
+                },
+                2: {
+                    cellWidth: 30
+                },
+                3: {
+                    cellWidth: 44
+                }
+            }
+        });
+        return doc.lastAutoTable.finalY + 12;
+    }
+    const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "tavolo";
+    function tablePage(doc, t) {
+        const l = getD().by.get(t.id) || [];
+        head(doc, t.name, `${l.filter(g => !isNeo(g)).length} invitati · ${t.sp ? `tavolo sposi, ${tcfg(t).max} posti` : `tavolo rotondo, ${cfg().min}-${cfg().max} posti`}`);
+        section(doc, "Invitati", l, 40, capOf(t));
+    }
+    function pdfTable(t) {
+        if (noLib())
+            return;
+        const doc = new window.jspdf.jsPDF({
+            unit: "mm",
+            format: "a4"
+        });
+        tablePage(doc, t);
+        footers(doc);
+        doc.save(`tavolo-${slug(t.name)}.pdf`);
+    }
+    $("#pdfTables").onclick = () => {
+        if (noLib())
+            return;
+        if (!S.tables.length) {
+            msg("Non ci sono tavoli da esportare.");
+            return
+        }
+        S.tables.sort(tcmp);
+        const doc = new window.jspdf.jsPDF({
+            unit: "mm",
+            format: "a4"
+        });
+        S.tables.forEach((t, i) => {
+            if (i)
+                doc.addPage();
+            tablePage(doc, t)
+        });
+        footers(doc);
+        doc.save("tavoli-tutti.pdf");
+    };
+    /* pagina finale: elenco menù, elenco intolleranze, conteggi adulti/bambini */
+    function finale(doc) {
+        const H = doc.internal.pageSize.getHeight(),
+            P = S.guests.filter(g => !isNeo(g)),
+            NN = S.guests.length - P.length,
+            kids = P.filter(isKid).length;
+        const nm = l => [...l].sort((a, b) => COL.compare(a.name, b.name)).map(g => {
+            const t = tblOf(g);
+            return g.name + " (" + (t ? t.name : "senza tavolo") + ")"
+        }).join(", ");
+        doc.addPage();
+        let y = 20;
+        const blk = (t, head, body, cs, extra) => {
+            if (y > H - 50) {
+                doc.addPage();
+                y = 20
+            }
+            doc.setFont("times", "bold");
+            doc.setFontSize(16);
+            doc.setTextColor(...BORD);
+            doc.text(t, 14, y);
+            doc.autoTable({
+                ...TS,
+                startY: y + 4,
+                head: [head],
+                body,
+                columnStyles: cs,
+                ...extra
+            });
+            y = doc.lastAutoTable.finalY + 14
+        };
+        const cs = {
+            0: {
+                cellWidth: 42,
+                fontStyle: "bold"
+            },
+            1: {
+                cellWidth: 20,
+                halign: "center"
+            }
+        };
+        const mm = {};
+        P.forEach(g => {
+            const k = menuOf(g);
+            (mm[k] = mm[k] || []).push(g)
+        });
+        blk("Elenco menù", ["Menù", "Persone", "Invitati (tavolo)"], Object.entries(mm).sort(mord).map(([k, l]) => [k, l.length, nm(l)]), cs);
+        const ir = S.cats.map(c => [c, P.filter(g => hasCat(g, c.id))]).filter(x => x[1].length).map(([c, l]) => [c.name, l.length, nm(l)]);
+        const td = P.filter(g => status(g) === "todo");
+        if (td.length)
+            ir.push(["Note da classificare", td.length, nm(td)]);
+        blk("Elenco intolleranze", ["Intolleranza", "Persone", "Invitati (tavolo)"], ir.length ? ir : [["Nessuna intolleranza segnalata", "0", ""]], cs);
+        const rows = [["Adulti", P.length - kids], ["Bambini", kids], ["Totale (adulti + bambini)", P.length]];
+        blk("Conteggi finali", ["", "Persone"], rows, {
+            0: {
+                cellWidth: 80,
+                fontStyle: "bold"
+            },
+            1: {
+                cellWidth: 24,
+                halign: "center"
+            }
+        },
+        {
+            tableWidth: 104,
+            didParseCell: h => {
+                if (h.section === "body" && h.row.index === 2) {
+                    h.cell.styles.fillColor = [243, 228, 233];
+                    h.cell.styles.textColor = BORD
+                }
+            }
+        });
+        if (gifts().length && dUnlocked) {
+            const g = giftTotals(),
+                f = n => eur(n).replace(/\u00a0/g, " ");
+            blk("Riepilogo doni", ["", "Importo"], [["Contanti", f(g.cash)], ["Assegno", f(g.cheque)], ["Bonifico", f(g.transfer)], ["Totale doni", f(g.tot)]], {
+                0: {
+                    cellWidth: 80,
+                    fontStyle: "bold"
+                },
+                1: {
+                    cellWidth: 34,
+                    halign: "right"
+                }
+            },
+            {
+                tableWidth: 114,
+                didParseCell: h => {
+                    if (h.section === "body" && h.row.index === 3) {
+                        h.cell.styles.fillColor = [243, 228, 233];
+                        h.cell.styles.textColor = BORD
+                    }
+                }
+            })
+        }
+        const ne = S.guests.filter(isNeo).sort((a, b) => COL.compare(a.name, b.name));
+        if (ne.length)
+            blk("Seggioloni (non inclusi nei conteggi)", ["Neonato", "Tavolo"], ne.map(g => {
+                const t = tblOf(g);
+                return [g.name, t ? t.name : "senza tavolo"]
+            }), {
+                0: {
+                    fontStyle: "bold"
+                }
+            }, {
+                tableWidth: 104
+            });
+    }
+    $("#pdfAll").onclick = () => {
+        if (noLib())
+            return;
+        const G = S.guests.filter(g => !isNeo(g)),
+            NN = S.guests.length - G.length,
+            un = S.guests.filter(g => !g.table),
+            d = getD();
+        const doc = newDoc("Riepilogo matrimonio", `${G.length} invitati · ${S.tables.length} tavoli · ${un.filter(g => !isNeo(g)).length} senza tavolo`);
+        let y = 40;
+        const mc = menuSummary(G);
+        if (mc.length) {
+            doc.autoTable({
+                ...TS,
+                startY: y,
+                head: [["Menù e intolleranze", "Persone"]],
+                body: mc.map(([k, v]) => [k, v]),
+                tableWidth: 90,
+                columnStyles: {
+                    1: {
+                        halign: "center",
+                        cellWidth: 24
+                    }
+                }
+            });
+            y = doc.lastAutoTable.finalY + 14
+        }
+        S.tables.forEach(t => {
+            y = section(doc, t.name, d.by.get(t.id) || [], y, capOf(t))
+        });
+        if (un.length)
+            y = section(doc, "Senza tavolo", un, y);
+        finale(doc);
+        footers(doc);
+        doc.save("riepilogo-matrimonio.pdf");
+    };
+    function fullRows(ord) {
+        const d = getD(),
+            ix = new Map(S.tables.map((t, i) => [t.id, i])),
+            ti = g => ix.has(g.table) ? ix.get(g.table) : 1e6;
+        const rk = g => {
+            const t = d.tm.get(g.table);
+            return g.spouse ? 0 : t && isStaff(t) ? 2 : 1
+        };
+        return [...S.guests].sort((a, b) => rk(a) - rk(b) || (ord === "alf" ? 0 : ti(a) - ti(b)) || COL.compare(a.name, b.name)).map((g, i) => {
+            const t = d.tm.get(g.table),
+                tg = tagsOf(g.notes);
+            return [i + 1, g.name + (g.spouse ? " (sposi)" : ""), t ? t.name : "Da assegnare",
+            menuOf(g) || NEOTXT,
+            [...ints(g).map(c => c.name), ...(status(g) === "todo" ? ["(da classificare)"] : [])].join(", ") || "—", g.notes || ""]
+        });
+    }
+    const FH = ["#", "Cognome e nome", "Tavolo", "Menù", "Intolleranze / allergie / altro", "Note"];
+    function pdfListGo(ord) {
+        if (noLib()) {
+            toast("Libreria PDF in caricamento: riprova tra un istante");
+            return
+        }
+        const doc = newDoc("Lista invitati completa", `${S.guests.filter(g => !isNeo(g)).length} invitati · ${S.tables.length} tavoli · ${S.guests.filter(g => !g.table && !isNeo(g)).length} da assegnare · ordinata ${ord === "alf" ? "in ordine alfabetico" : "per tavolo"}`, true);
+        doc.autoTable({
+            ...TS,
+            startY: 36,
+            head: [FH],
+            body: fullRows(ord),
+            columnStyles: {
+                0: {
+                    cellWidth: 10,
+                    halign: "center"
+                },
+                1: {
+                    cellWidth: 58,
+                    fontStyle: "bold"
+                },
+                2: {
+                    cellWidth: 32
+                },
+                3: {
+                    cellWidth: 34
+                },
+                4: {
+                    cellWidth: 50
+                }
+            },
+            didParseCell: h => {
+                if (h.section === "body" && h.column.index === 2) {
+                    h.cell.styles.fontStyle = "bold";
+                    h.cell.styles.textColor = h.cell.raw === "Da assegnare" ? GOLD : BORD
+                }
+            }
+        });
+        finale(doc);
+        footers(doc);
+        doc.save(`lista-invitati-${ord === "alf" ? "alfabetica" : "per-tavolo"}.pdf`);
+    }
+    function csvListGo(ord) {
+        const q = v => `"${String(v).replace(/"/g, '""')}"`;
+        const csv = "\uFEFF" + [FH, ...fullRows(ord)].map(r => r.map(q).join(";")).join("\r\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([csv], {
+            type: "text/csv;charset=utf-8"
+        }));
+        a.download = `lista-invitati-${ord === "alf" ? "alfabetica" : "per-tavolo"}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+    /* ---------- Doni ---------- */
+    /* Protezione di sola interfaccia: nasconde i doni a chi usa l'app, non è crittografia. */
+    const PWH = 2108837307568546;
+    const hsh = (s, seed=0) => {
+        let h1 = 0xdeadbeef ^ seed,
+            h2 = 0x41c6ce57 ^ seed;
+        for (let i = 0, ch; i < s.length; i++) {
+            ch = s.charCodeAt(i);
+            h1 = Math.imul(h1 ^ ch, 2654435761);
+            h2 = Math.imul(h2 ^ ch, 1597334677)
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return 4294967296 * (2097151 & h2) + (h1 >>> 0)
+    };
+    let dUnlocked = false;
+    function unlock() {
+        const i = $("#dPw");
+        if (hsh(i.value.trim()) === PWH) {
+            dUnlocked = true;
+            i.value = "";
+            $("#dPwErr").textContent = "";
+            render()
+        }
+        else {
+            $("#dPwErr").textContent = "Password errata.";
+            i.value = "";
+            i.focus()
+        }
+    }
+    document.addEventListener("keydown", e => {
+        if (e.key === "Enter" && e.target.id === "dPw") {
+            e.preventDefault();
+            unlock()
+        }
+    });
+    const GT = {
+            cash: "Contanti",
+            cheque: "Assegno",
+            transfer: "Bonifico"
+        },
+        GH = {
+            cash: 152,
+            cheque: 48,
+            transfer: 210
+        };
+    const gifts = () => S.gifts || (S.gifts = []);
+    const eur = n => new Intl.NumberFormat("it-IT", {
+        style: "currency",
+        currency: "EUR"
+    }).format(n || 0);
+    const gname = id => {
+        const g = S.guests.find(x => x.id === id);
+        return g ? g.name : ""
+    };
+    const giftLabel = x => [...(x.guests || []).map(gname).filter(Boolean).sort(COL.compare), ...(x.from && x.from.trim() ? [x.from.trim()] : [])].join(", ");
+    function giftTotals() {
+        const r = {
+            cash: 0,
+            cheque: 0,
+            transfer: 0,
+            tot: 0,
+            extra: 0
+        };
+        gifts().forEach(x => {
+            const a = +x.amount || 0,
+                t = GT[x.type] ? x.type : "cash";
+            r[t] += a;
+            r.tot += a;
+            if (!(x.guests || []).length)
+                r.extra += a
+        });
+        Object.keys(r).forEach(k => {
+            r[k] = Math.round(r[k] * 100) / 100
+        });
+        return r;
+    }
+    function gtag(g) {
+        const l = getD().gf.get(g.id);
+        if (!l || !dUnlocked)
+            return "";
+        const t = l.reduce((a, x) => a + (+x.amount || 0), 0);
+        return `<span class="tag k">🎁 ${esc(eur(t))}${l.some(x => x.guests.length > 1) ? " · condiviso" : ""}</span>`;
+    }
+    function giftBlock(g) {
+        if (!g || !dUnlocked)
+            return "";
+        const l = getD().gf.get(g.id) || [];
+        return "<h3>Dono</h3>" + l.map(x => {
+            const o = x.guests.filter(i => i !== g.id).map(gname).filter(Boolean);
+            return `<button class="tb" data-act="gf-open" data-id="${x.id}"><span>${esc(eur(x.amount))} · ${GT[x.type] || GT.cash}${o.length ? `<br><small>insieme a ${esc(o.join(", "))}</small>` : ""}</span><small>Modifica</small></button>`
+        }).join("") +
+        `<button class="tb" data-act="gf-new" data-g="${g.id}"><span>+ Aggiungi dono</span><small></small></button>`;
+    }
+    function dropG(g) {
+        if (!g)
+            return;
+        gifts().forEach(x => {
+            if (x.guests.includes(g.id)) {
+                x.guests = x.guests.filter(i => i !== g.id);
+                if (!x.guests.length)
+                    x.from = [g.name, x.from].filter(Boolean).join(", ")
+            }
+        });
+    }
+    function orphan() {
+        gifts().forEach(x => {
+            if (x.guests.length) {
+                x.from = [...x.guests.map(gname).filter(Boolean), x.from].filter(Boolean).join(", ");
+                x.guests = []
+            }
+        });
+    }
+    let dflt = "all";
+    function renderD() {
+        $("#dLock").hidden = dUnlocked;
+        $("#dBody").hidden = !dUnlocked;
+        if (!dUnlocked)
+            return;
+        const q = ($("#dsearch").value || "").toLowerCase(),
+            all = gifts(),
+            t = giftTotals(),
+            cov = new Set();
+        all.forEach(x => x.guests.forEach(id => cov.add(id)));
+        const P = S.guests.filter(g => !isNeo(g)),
+            miss = P.filter(g => !cov.has(g.id)).length;
+        $("#dCount").textContent = `(${all.length})`;
+        $("#dInfo").innerHTML = `<b>${P.length - miss}</b> invitati con un dono · <b>${miss}</b> senza dono`;
+        const n = k => all.filter(x => k === "extra" ? !x.guests.length : x.type === k).length;
+        const chip = (v, l, c, h) => `<button class="ib ibf ${dflt === v ? "sel" : ""} ${c ? "" : "zero"}" style="--h:${h}" data-act="gf-flt" data-v="${v}">${l} <b>${c}</b></button>`;
+        setHTML($("#dSum"), chip("all", "Tutti", all.length, 340) + Object.keys(GT).map(k => chip(k, GT[k], n(k), GH[k])).join("") + chip("extra", "Solo non invitati", n("extra"), 28));
+        let L = all.filter(x => dflt === "all" || (dflt === "extra" ? !x.guests.length : x.type === dflt)).map(x => ({
+            x,
+            lb: giftLabel(x)
+        }));
+        if (q)
+            L = L.filter(o => (o.lb + " " + (o.x.note || "")).toLowerCase().includes(q));
+        L.sort((a, b) => COL.compare(a.lb, b.lb));
+        setHTML($("#dList"), L.map(({x, lb}) => `<div class="ig ok" data-act="gf-open" data-id="${x.id}">
+            <div class="igh"><b class="amt">${esc(eur(x.amount))}</b><span class="n"></span><span class="ib" style="--h:${GH[x.type] || 152}">${GT[x.type] || GT.cash}</span><span class="chev">›</span></div>
+            <div class="note">${esc(lb) || "—"}</div>
+            <div>${x.guests.length ? "" : '<span class="ib plain">Extra · non invitato</span>'}${x.guests.length > 1 ? `<span class="ib plain">${x.guests.length} invitati collegati</span>` : ""}</div>
+            ${x.note ? `<div class="n">${esc(x.note)}</div>` : ""}</div>`).join("") ||
+        `<div class="empty" style="grid-column:1/-1">${all.length ? "Nessun dono in questo filtro." : "Ancora nessun dono. Aggiungine uno, anche da persone non invitate."}</div>`);
+        setHTML($("#dTot"), `<div class="tot"><div class="n">Totale doni · ${all.length} ${all.length === 1 ? "dono" : "doni"}</div><div class="big">${esc(eur(t.tot))}</div>` +
+        Object.keys(GT).map(k => `<div class="tr"><span>${GT[k]}</span><b>${esc(eur(t[k]))}</b></div>`).join("") +
+        `<div class="tr n"><span>di cui da non invitati</span><span>${esc(eur(t.extra))}</span></div></div>`);
+    }
+    function giftSheet(b) {
+        const x = sh.id && gifts().find(y => y.id === sh.id);
+        if (sh.id && !x)
+            return closeSheets();
+        const d = sh.d;
+        if (sh.live && $("#dAmt")) {
+            d.amt = $("#dAmt").value;
+            d.from = $("#dFrom").value;
+            d.note = $("#dNote").value
+        }
+        sh.live = 1;
+        const gs = [...S.guests].sort(gcmp).map(g => `<button class="ib tog ${d.guests.includes(g.id) ? "on" : ""}" style="--h:340" data-act="gf-g" data-id="${g.id}" data-n="${esc(g.name.toLowerCase())}" aria-pressed="${d.guests.includes(g.id)}">${esc(g.name)}</button>`).join("");
+        b.innerHTML = `<div class="ph"><h2>${x ? "Dono" : "Nuovo dono"}</h2>${X}</div>
+          <label class="hint">Importo in euro<input id="dAmt" type="text" inputmode="decimal" placeholder="0,00" value="${esc(d.amt)}" autocomplete="off"></label>
+          <h3>Tipo</h3><div>${Object.keys(GT).map(k => `<button class="ib tog ${d.type === k ? "on" : ""}" style="--h:${GH[k]}" data-act="gf-type" data-m="${k}" aria-pressed="${d.type === k}">${GT[k]}</button>`).join("")}</div>
+          <h3>Da parte di invitati</h3>
+          <p class="hint">Seleziona più invitati per collegarli allo stesso dono: l’importo viene contato una sola volta.</p>
+          <input id="dq" type="search" placeholder="Cerca invitato…" aria-label="Cerca invitato" autocomplete="off">
+          <div class="n" id="dSel" style="margin-top:6px">${d.guests.length} selezionati</div>
+          <div class="dgl" id="dGuests">${gs || '<p class="hint">Nessun invitato in elenco.</p>'}</div>
+          <h3>Da persone non invitate</h3>
+          <input id="dFrom" placeholder="Es. Zia Maria, Famiglia Rossi" value="${esc(d.from)}" aria-label="Persone non invitate" autocomplete="off">
+          <h3>Nota</h3>
+          <input id="dNote" placeholder="Facoltativa" value="${esc(d.note)}" aria-label="Nota" autocomplete="off">
+          <div class="row"><button class="pri" data-act="gf-save">Salva</button>${x ? '<button class="dg" data-act="gf-del">Elimina</button>' : ""}</div>`;
+    }
+    function giftAct(a, b, id) {
+        if (a === "gf-unlock")
+            unlock();
+        else if (a === "gf-lock") {
+            dUnlocked = false;
+            closeSheets();
+            $("#dPw").value = "";
+            $("#dPwErr").textContent = "";
+            render()
+        }
+        else if (a === "gf-new" || a === "gf-extra") {
+            openSheet({
+                k: "gift",
+                id: null,
+                d: {
+                    amt: "",
+                    type: "cash",
+                    guests: b.dataset.g ? [b.dataset.g] : [],
+                    from: "",
+                    note: ""
+                }
+            });
+            if (a === "gf-extra")
+                setTimeout(() => {
+                    const f = $("#dFrom");
+                    if (f)
+                        f.focus()
+                }, 80);
+        } else if (a === "gf-open") {
+            const x = gifts().find(y => y.id === id);
+            if (x)
+                openSheet({
+                    k: "gift",
+                    id,
+                    d: {
+                        amt: String(x.amount).replace(".", ","),
+                        type: x.type,
+                        guests: [...x.guests],
+                        from: x.from || "",
+                        note: x.note || ""
+                    }
+                });
+        } else if (a === "gf-type") {
+            sh.d.type = b.dataset.m;
+            document.querySelectorAll('[data-act="gf-type"]').forEach(y => {
+                const on = y === b;
+                y.classList.toggle("on", on);
+                y.setAttribute("aria-pressed", on)
+            });
+        } else if (a === "gf-g") {
+            const i = sh.d.guests.indexOf(b.dataset.id);
+            if (i < 0)
+                sh.d.guests.push(b.dataset.id);
+            else
+                sh.d.guests.splice(i, 1);
+            b.classList.toggle("on", i < 0);
+            b.setAttribute("aria-pressed", i < 0);
+            $("#dSel").textContent = sh.d.guests.length + " selezionati";
+        } else if (a === "gf-flt") {
+            dflt = b.dataset.v;
+            renderD()
+        }
+        else if (a === "gf-save") {
+            let v = $("#dAmt").value.replace(/[\s€]/g, "");
+            if (v.includes(","))
+                v = v.replace(/\./g, "").replace(",", ".");
+            else if (/^\d{1,3}(\.\d{3})+$/.test(v))
+                v = v.replace(/\./g, "");
+            const amount = Math.round(parseFloat(v) * 100) / 100,
+                from = $("#dFrom").value.trim();
+            if (!(amount > 0)) {
+                toast("Inserisci un importo valido.");
+                return
+            }
+            if (!sh.d.guests.length && !from) {
+                toast("Scegli almeno un invitato o scrivi chi ha fatto il dono.");
+                return
+            }
+            const o = {
+                    amount,
+                    type: sh.d.type,
+                    guests: [...sh.d.guests],
+                    from,
+                    note: $("#dNote").value.trim()
+                },
+                x = sh.id && gifts().find(y => y.id === sh.id);
+            if (x)
+                Object.assign(x, o);
+            else
+                gifts().push({
+                    id: uid(),
+                    ...o
+                });
+            save();
+            closeSheets();
+            render();
+        } else if (a === "gf-del") {
+            if (confirmTap("gf" + sh.id, b)) {
+                S.gifts = gifts().filter(y => y.id !== sh.id);
+                save();
+                closeSheets();
+                render()
+            }
+        }
+    }
+    document.addEventListener("input", e => {
+        if (e.target.id === "dq" && sh && sh.k === "gift") {
+            const q = e.target.value.toLowerCase();
+            document.querySelectorAll("#dGuests [data-n]").forEach(c => {
+                c.hidden = !c.dataset.n.includes(q)
+            })
+        }
+    });
+    $("#dsearch").oninput = deb(renderD);
 
-/* ---------- librerie on-demand, affidabilità ---------- */
-const LIBS={doc:["https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"],pdf:["https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js","https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"]},LP={};
-function libs(k){return LP[k]||(LP[k]=LIBS[k].reduce((p,u)=>p.then(()=>new Promise((ok,ko)=>{const e=document.createElement("script");e.src=u;e.onload=ok;e.onerror=()=>ko(new Error("lib"));document.head.appendChild(e)})),Promise.resolve()).catch(e=>{delete LP[k];throw e}))}
-$("#menuBtn").addEventListener("click",()=>{libs("pdf").catch(()=>{});libs("doc").catch(()=>{})},{once:true});
-addEventListener("beforeunload",e=>{if(DB_OK&&(pend||cloudTimer)){e.preventDefault();e.returnValue=""}});
-addEventListener("online",()=>{if(pend)cloudSave();else cloudRefresh()});
-addEventListener("offline",()=>dbst("Offline: le modifiche restano sul dispositivo e si sincronizzano al ritorno della rete.",true));
-</script>
+    ensureCats();
+    render();
+    cloudLoad();
+
+    /* ---------- librerie on-demand, affidabilità ---------- */
+    const LIBS = {
+            doc: ["https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"],
+            pdf: ["https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", "https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"]
+        },
+        LP = {};
+    function libs(k) {
+        return LP[k] || (LP[k] = LIBS[k].reduce((p, u) => p.then(() => new Promise((ok, ko) => {
+                const e = document.createElement("script");
+                e.src = u;
+                e.onload = ok;
+                e.onerror = () => ko(new Error("lib"));
+                document.head.appendChild(e)
+            })), Promise.resolve()).catch(e => {
+                delete LP[k];
+                throw e
+            }))
+    }
+    $("#menuBtn").addEventListener("click", () => {
+        libs("pdf").catch(() => {});
+        libs("doc").catch(() => {})
+    }, {
+        once: true
+    });
+    addEventListener("beforeunload", e => {
+        if (DB_OK && (pend || cloudTimer)) {
+            e.preventDefault();
+            e.returnValue = ""
+        }
+    });
+    addEventListener("online", () => {
+        if (pend)
+            cloudSave();
+        else
+            cloudRefresh()
+    });
+    addEventListener("offline", () => dbst("Offline: le modifiche restano sul dispositivo e si sincronizzano al ritorno della rete.", true));
+    </script>
 </body>
 </html>

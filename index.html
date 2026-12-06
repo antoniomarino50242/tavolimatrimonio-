@@ -312,28 +312,9 @@
     }
 
     @media (min-width: 900px) {
-        .tabs {
-            display: none
-        }
-
-        main {
-            display: grid;
-            grid-template-columns: 390px 1fr;
-            gap: 32px;
-            padding-bottom: 40px;
-            align-items: start
-        }
-
-        .view {
-            display: block
-        }
-
         #vG {
-            position: sticky;
-            top: 96px;
-            max-height: calc(100vh - 116px);
-            overflow: auto;
-            padding-right: 4px
+            max-width: 760px;
+            margin: 0 auto
         }
     }
 
@@ -970,12 +951,6 @@
     .tbb {
         text-align: center;
         margin: 0 0 8px
-    }
-
-    @media (min-width: 900px) {
-        #vI {
-            grid-column: 1/-1
-        }
     }/* ===== restyling ===== */
     :root {
         --r: 18px;
@@ -1119,12 +1094,6 @@
         padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px))
     }
 
-    @media (min-width: 900px) {
-        main {
-            padding-bottom: 40px
-        }
-    }
-
     #toast {
         bottom: calc(104px + env(safe-area-inset-bottom, 0px));
         box-shadow: var(--sh2)
@@ -1250,12 +1219,6 @@
         grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
         gap: 10px;
         margin-top: 10px
-    }
-
-    @media (min-width: 900px) {
-        #vD {
-            grid-column: 1/-1
-        }
     }
 
     .igh .amt {
@@ -2273,7 +2236,7 @@
             e._h = null
         });
     const wide = matchMedia("(min-width:900px)"),
-        act = v => wide.matches || tab === v,
+        act = v => tab === v,
         dirty = {
             G: 1,
             T: 1,
@@ -3374,7 +3337,7 @@
     }
     /* ---------- Doni ---------- */
     /* Protezione di sola interfaccia: nasconde i doni a chi usa l'app, non è crittografia. */
-    const PWH = 2108837307568546;
+    const PWH = 1896640079513414;
     const hsh = (s, seed=0) => {
         let h1 = 0xdeadbeef ^ seed,
             h2 = 0x41c6ce57 ^ seed;

@@ -3537,25 +3537,40 @@
             lb: giftLabel(x) || "—"
         })).sort((a, b) => COL.compare(a.lb, b.lb));
         const doc = newDoc("Doni ricevuti", `${L.length} ${L.length === 1 ? "dono" : "doni"}`);
-        doc.autoTable({
-            ...TS,
-            startY: 36,
-            head: [["#", "Da parte di", "Importo"]],
-            body: L.map(({x, lb}, i) => [i + 1, lb, eur(x.amount).replace(/\u00a0/g, " ")]),
-            columnStyles: {
-                0: {
-                    cellWidth: 12,
-                    halign: "center"
-                },
-                2: {
-                    cellWidth: 36,
-                    halign: "right"
-                }
-            },
-            didParseCell: h => {
-                if (h.section === "head" && h.column.index === 2)
-                    h.cell.styles.halign = "right"
+        const H = doc.internal.pageSize.getHeight();
+        let y = 40;
+        [["Invitati", L.filter(o => o.x.guests.length)], ["Non invitati (solo regalo)", L.filter(o => !o.x.guests.length)]].forEach(([title, list]) => {
+            if (!list.length)
+                return;
+            if (y > H - 50) {
+                doc.addPage();
+                y = 20
             }
+            doc.setFont("times", "bold");
+            doc.setFontSize(16);
+            doc.setTextColor(...BORD);
+            doc.text(title, 14, y);
+            doc.autoTable({
+                ...TS,
+                startY: y + 4,
+                head: [["#", "Da parte di", "Importo"]],
+                body: list.map(({x, lb}, i) => [i + 1, lb, eur(x.amount).replace(/\u00a0/g, " ")]),
+                columnStyles: {
+                    0: {
+                        cellWidth: 12,
+                        halign: "center"
+                    },
+                    2: {
+                        cellWidth: 36,
+                        halign: "right"
+                    }
+                },
+                didParseCell: h => {
+                    if (h.section === "head" && h.column.index === 2)
+                        h.cell.styles.halign = "right"
+                }
+            });
+            y = doc.lastAutoTable.finalY + 14
         });
         footers(doc);
         doc.save("doni-ricevuti.pdf");

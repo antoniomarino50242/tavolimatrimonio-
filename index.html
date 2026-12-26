@@ -1340,6 +1340,7 @@
                 </div>
                 <p class="hint" id="dInfo"></p>
                 <div class="isum" id="dSum"></div>
+                <div class="row"><button data-act="gf-pdf">Scarica PDF dei doni</button></div>
                 <input id="dsearch" type="search" placeholder="Cerca per invitato, nome o nota…" aria-label="Cerca nei doni">
                 <div id="dList"></div>
                 <div id="dTot"></div>
@@ -3515,9 +3516,55 @@
           <input id="dNote" placeholder="Facoltativa" value="${esc(d.note)}" aria-label="Nota" autocomplete="off">
           <div class="row"><button class="pri" data-act="gf-save">Salva</button>${x ? '<button class="dg" data-act="gf-del">Elimina</button>' : ""}</div>`;
     }
+    /* elenco dei doni in PDF: una riga per dono, senza totali */
+    async function pdfGifts() {
+        if (!dUnlocked)
+            return;
+        if (!gifts().length) {
+            toast("Non ci sono doni da esportare.");
+            return
+        }
+        try {
+            await libs("pdf")
+        } catch (e) {
+            toast("PDF non disponibile: controlla la connessione e riprova");
+            return
+        }
+        if (!dUnlocked)
+            return;
+        const L = gifts().map(x => ({
+            x,
+            lb: giftLabel(x) || "—"
+        })).sort((a, b) => COL.compare(a.lb, b.lb));
+        const doc = newDoc("Doni ricevuti", `${L.length} ${L.length === 1 ? "dono" : "doni"}`);
+        doc.autoTable({
+            ...TS,
+            startY: 36,
+            head: [["#", "Da parte di", "Importo"]],
+            body: L.map(({x, lb}, i) => [i + 1, lb, eur(x.amount).replace(/\u00a0/g, " ")]),
+            columnStyles: {
+                0: {
+                    cellWidth: 12,
+                    halign: "center"
+                },
+                2: {
+                    cellWidth: 36,
+                    halign: "right"
+                }
+            },
+            didParseCell: h => {
+                if (h.section === "head" && h.column.index === 2)
+                    h.cell.styles.halign = "right"
+            }
+        });
+        footers(doc);
+        doc.save("doni-ricevuti.pdf");
+    }
     function giftAct(a, b, id) {
         if (a === "gf-unlock")
             unlock();
+        else if (a === "gf-pdf")
+            pdfGifts();
         else if (a === "gf-lock") {
             dUnlocked = false;
             closeSheets();
